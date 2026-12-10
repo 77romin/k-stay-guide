@@ -1,11 +1,53 @@
+<div align="center">
+
+<img src="src/kstay/web/brand/icon-512.png" alt="K-Stay Guide 로고" width="160" />
+
 # K-Stay Guide
 
-**외국인 근로자(E-9)·유학생(D-2)을 위한 모국어 체류 Q&A**: AutoRAG Agent가 공식 매뉴얼과
-커뮤니티 경험담을 한 번에 찾고, Qwen이 사용자의 언어로 **근거 조항을 인용해** 답합니다.
+**모국어로 묻고, 한국 공식 문서로 답하는 체류 Q&A**
 
-> Build with Qwen: AutoRAG Hackathon 2026 · Track 2 (자유 아이디어)
->
-> **데모 영상**: https://youtu.be/FD0byvUiD2c
+외국인 근로자(E-9)·유학생(D-2)의 체류 질문에 베트남어·영어·중국어·한국어로 답하고,
+모든 문장에 공식 문서 근거를 달아 원본 위에 하이라이트하는 RAG 서비스
+
+`다국어 RAG` · `AutoRAG Agent` · `Qwen` · `근거 인용` · `원본 PDF·HWP 하이라이트` · `반자동 수집`
+
+![Python](https://img.shields.io/badge/Python_3.12-3776AB?logo=python&logoColor=white)
+![uv](https://img.shields.io/badge/uv-DE5FE9?logo=uv&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![AutoRAG Agent](https://img.shields.io/badge/AutoRAG_Agent_2.x-1F2937)
+![Bun](https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white)
+![Qwen](https://img.shields.io/badge/Qwen_API-615CED)
+![Qwen3 Embedding](https://img.shields.io/badge/Qwen3--Embedding--0.6B-615CED)
+![pdf.js](https://img.shields.io/badge/pdf.js-E34F26?logo=mozilla&logoColor=white)
+![hwp.js](https://img.shields.io/badge/hwp.js-2B6CB0)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white)
+
+Build with Qwen: AutoRAG Hackathon 2026 · Track 2 (자유 아이디어) · [데모 영상 (YouTube)](https://youtu.be/FD0byvUiD2c)
+
+<img src="docs/screenshots/qa-answer.png" alt="베트남어 질문에 공식 근거를 인용해 답한 화면" />
+
+</div>
+
+## 왜 만들었나
+
+한국에서 일하는 E-9 근로자와 D-2 유학생은 시간제취업 허가, 사업장 변경 횟수, 체류지 변경 신고,
+체류기간 연장 같은 규칙을 지켜야 합니다. 그런데 규칙은 한국어로 된 수백 쪽짜리 하이코리아
+매뉴얼(배포용 HWP)과 법령 PDF에만 있습니다. 그래서 SNS나 지인의 부정확한 정보에 기대게 되고,
+신고 기한을 놓치거나 허가 없이 일해 과태료나 체류 불이익을 받습니다. 공식 문서에는 규정만 있고
+"실제로 얼마나 걸렸는지" 같은 경험은 커뮤니티에 흩어져 있습니다.
+
+K-Stay Guide는 이 문제를 이렇게 풉니다.
+
+- **모국어로 묻고 같은 언어로 답합니다.** Qwen이 질문을 한국 행정 용어로 바꿔 AutoRAG로 찾습니다.
+  외국어 질문을 그대로 검색할 때 0.15였던 recall@5가 0.50으로 오릅니다.
+- **지어내지 않습니다.** 모든 문장에 문서명·쪽·기준일이 달린 근거를 붙이고, 근거가 없으면
+  1345·하이코리아로 안내합니다.
+- **근거를 직접 확인할 수 있습니다.** 근거를 누르면 원본 PDF·HWP 위에 해당 문장이 표시됩니다.
+- **경험담은 비공식으로 분리합니다.** Reddit·X·Threads 글은 가명 처리·개인정보 마스킹 후 따로
+  보여 주고, 공식 규정과 다르면 공식 규정이 우선임을 표시합니다.
+- **새 공지를 놓치지 않습니다.** 매일 하이코리아·법무부 공지와 첨부를 Qwen이 요약해 제안하고,
+  사람이 승인한 것만 다시 색인합니다.
 
 ## 사용 흐름
 
@@ -32,21 +74,6 @@ Qwen API(qwen3.8-flash / qwen3.7-plus / qwen3.8-max) · pdf.js · hwp.js · Play
 수집(매일 공지 스캔 → Qwen 요약 제안 → 사람 승인 → 재색인) → AutoRAG 하이브리드 인덱스 →
 질문 처리(전처리·가드·lite 검색 → 약 10초 안에 DRAFT → Agent 정제·rerank → FINAL) → 근거 뷰어·평가.
 ([diagram-design](https://github.com/cathrynlavery/diagram-design) 스타일로 제작)
-
-## 해결하려는 문제
-
-- 한국 체류 외국인 근로자(E-9)와 유학생(D-2)은 시간제 취업 허가, 사업장 변경, 체류지 변경
-  신고, 체류기간 연장 같은 규정을 지켜야 합니다. 원문은 한국어로 된 수백 쪽짜리 정부 매뉴얼과
-  법령에만 있습니다.
-- 그래서 SNS나 지인의 부정확한 정보에 기대게 되고, 신고 기한을 놓치거나 허가 없이 일해 과태료나
-  체류 불이익을 받습니다.
-- 공식 문서에는 "규정"만 있고 "실제로 얼마나 걸렸는지" 같은 경험은 커뮤니티에만 흩어져 있습니다.
-
-**K-Stay Guide**는 한국어·영어·베트남어·중국어 질문에 대해 다음을 보여줍니다.
-1. **공식 근거 답변**: 질문한 언어로 답하고, 근거가 된 한국어 원문 구절을 문서명·쪽·기준일과
-   함께 인용합니다. 근거가 없으면 지어내지 않고 1345·하이코리아로 안내합니다.
-2. **커뮤니티 경험담 (비공식)**: X·Threads 등의 공개 경험담을 가명 처리·개인정보 마스킹 후
-   요약해 공식 답변과 분리해 보여주고, 공식 규정과 다르면 공식 규정이 우선함을 표시합니다.
 
 ## 데모
 
