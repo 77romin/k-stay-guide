@@ -15,7 +15,7 @@ from .qwen import chat
 from .retriever import Passage
 
 COMMUNITY_PREFIX = "data/community/"
-_HANDLE = re.compile(r"(?<![\w/])(?:u/|@)[A-Za-z0-9_.-]{2,}")
+_HANDLE = re.compile(r"(?<![\w])(?:u/|@)[A-Za-z0-9_.-]{2,}")  # also inside URLs (threads.com/@handle)
 
 
 @dataclass
@@ -136,7 +136,7 @@ def summarize(passages: list[Passage], question: str, lang: str, official_answer
             conflicts_official=bool(out.get("conflicts_official")),
             link=link,
             path=p.source if not p.source.startswith("/discord/") else "",
-            excerpt=p.excerpt[:400],
+            excerpt=clean(p.excerpt[:400]),  # pseudonymized + PII-masked like the summary
         )
 
     seen: set[str] = set()

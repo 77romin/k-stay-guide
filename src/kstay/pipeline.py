@@ -13,6 +13,7 @@ import yaml
 from . import community, guard, messages, retriever
 from . import lang as lang_mod
 from .answer import grounded_answer
+from .qwen import chat
 from .config import ROOT, get_settings
 
 
@@ -212,6 +213,26 @@ def ask(question: str, visa_type: str | None = None, with_community: bool = True
             "trace": trace}
 
 
+RERANK = ("Rank Korean immigration-manual excerpts by how directly they answer the question (the rule, "
+          "number, condition). Ignore tables of contents, form fields, addresses. Return JSON "
+          "{\"order\": [ids best first]} with the 10 best ids.")
+
+
+def rerank(query: str, passages: list) -> list:
+    """Listwise Qwen rerank (eval: recall@5 0.50 → 0.60 with qwen3.7-plus, +2.4 s). Falls back to input order."""
+    if len(passages) < 3:
+        return passages
+    listing = "\n".join(f"[{i}] {p.excerpt[:350]}" for i, p in enumerate(passages))
+    try:
+        out = chat(get_settings().chat_model, [{"role": "system", "content": RERANK},
+                   {"role": "user", "content": f"Question: {query}\n\nExcerpts:\n{listing}"}], json_mode=True)
+        ids = [int(x) for x in out.get("order", []) if str(x).isdigit() and int(x) < len(passages)]
+    except Exception:
+        return passages
+    ids = list(dict.fromkeys(ids)) + [i for i in range(len(passages)) if i not in ids]
+    return [passages[i] for i in ids]
+
+
 def _key(p) -> tuple:
     return (p.source, p.line_start)
 
@@ -246,6 +267,9 @@ def refine(question: str, visa_type: str | None, draft: dict, on_event=None) -> 
                 seen.add(_key(p))
                 merged.append(p)
     agent_keys = {_key(p) for p in (agent.passages if agent else [])}
+    t_r = time.monotonic()
+    merged = rerank(masked_q + " / " + ko_query, merged[:16])
+    timings["rerank"] = int((time.monotonic() - t_r) * 1000)
     passages = _visa_rank(merged[:10], visa_type)
     for n, p in enumerate(passages, start=1):
         p.number = n
