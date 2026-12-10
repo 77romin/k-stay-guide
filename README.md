@@ -5,7 +5,7 @@
 
 > Build with Qwen: AutoRAG Hackathon 2026 · Track 2 (자유 아이디어)
 >
-> **데모 영상**: https://youtu.be/XQwOiCh0j80
+> **데모 영상**: https://youtu.be/FD0byvUiD2c
 
 ## 기술 스택
 
@@ -40,7 +40,7 @@ Qwen API(qwen3.8-flash / qwen3.7-plus / qwen3.8-max) · pdf.js · hwp.js · Play
 
 ## 데모
 
-데모 영상(3분 이하): [https://youtu.be/XQwOiCh0j80](https://youtu.be/XQwOiCh0j80)
+데모 영상(3분 이하): [https://youtu.be/FD0byvUiD2c](https://youtu.be/FD0byvUiD2c)
 
 `http://localhost:8000`에서 질문 → 답변 카드(인용) → 커뮤니티 카드 → **AutoRAG Agent trace**
 패널(검색 엔진, 한국어/영어 질의, 사용 모델, 단계별 시간)을 확인할 수 있습니다.
