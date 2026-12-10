@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 700" width="1080" height="700" role="img" aria-label="K-Stay Guide RAG 아키텍처">
+<title>K-Stay Guide RAG 아키텍처</title><defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker></defs><rect width="100%" height="100%" fill="#f5f5f5"/><rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+<text x="20" y="26" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif">K-Stay Guide · RAG 아키텍처</text>
+<rect x="20" y="40" width="1040" height="150" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="0.8"/>
+<text x="32" y="56" fill="rgba(45,49,66,0.55)" font-size="9" font-family="'Geist Mono','SF Mono',Menlo,monospace" letter-spacing="0.12em">1 · 수집 — 매일, 사람 승인 후 반영</text>
+<rect x="40" y="90" width="170" height="60" rx="6" fill="#f5f5f5"/><rect x="40" y="90" width="170" height="60" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="125.0" y="118.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">HiKorea · 법무부 공지</text>
+<text x="125.0" y="134.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">robots 확인 · PDF/HWP</text>
+<rect x="250" y="90" width="170" height="60" rx="6" fill="#f5f5f5"/><rect x="250" y="90" width="170" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="335.0" y="118.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">Qwen 요약 제안</text>
+<text x="335.0" y="134.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">qwen3.8-flash · 제안표</text>
+<rect x="460" y="90" width="160" height="60" rx="6" fill="#f5f5f5"/><rect x="460" y="90" width="160" height="60" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="540.0" y="118.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">사람 승인</text>
+<text x="540.0" y="134.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">inbox → data/archive</text>
+<rect x="660" y="90" width="150" height="60" rx="6" fill="#f5f5f5"/><rect x="660" y="90" width="150" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="735.0" y="118.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">autorag refresh</text>
+<text x="735.0" y="134.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">재색인</text>
+<rect x="850" y="90" width="190" height="60" rx="6" fill="#f5f5f5"/><rect x="850" y="90" width="190" height="60" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="945.0" y="118.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">커뮤니티 스냅샷</text>
+<text x="945.0" y="134.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">X·Threads·Reddit · 가명화</text>
+<path d="M210 120 H246" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M420 120 H456" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M620 120 H656" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="20" y="210" width="1040" height="110" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="0.8"/>
+<text x="32" y="226" fill="rgba(45,49,66,0.55)" font-size="9" font-family="'Geist Mono','SF Mono',Menlo,monospace" letter-spacing="0.12em">2 · 인덱스 — AutoRAG MinSync</text>
+<rect x="330" y="240" width="420" height="60" rx="6" fill="#f5f5f5"/><rect x="330" y="240" width="420" height="60" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="540.0" y="268.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">AutoRAG 하이브리드 인덱스</text>
+<text x="540.0" y="284.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">dense(Qwen3-Embedding-0.6B) + BM25 · 공식 corpus · archive · community</text>
+<path d="M735 150 V236" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="745" y="200" fill="#4f5d75" font-size="9" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="start" paint-order="stroke" stroke="#f5f5f5" stroke-width="4">mirror</text>
+<path d="M945 150 V270 H754" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="955" y="200" fill="#4f5d75" font-size="9" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="start" paint-order="stroke" stroke="#f5f5f5" stroke-width="4">승인분만</text>
+<rect x="20" y="340" width="1040" height="220" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="0.8"/>
+<text x="32" y="356" fill="rgba(45,49,66,0.55)" font-size="9" font-family="'Geist Mono','SF Mono',Menlo,monospace" letter-spacing="0.12em">3 · 질문 — /api/ask/stream (SSE)</text>
+<rect x="40" y="380" width="120" height="60" rx="6" fill="#f5f5f5"/><rect x="40" y="380" width="120" height="60" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="100.0" y="408.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">질문</text>
+<text x="100.0" y="424.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">vi · en · zh · ko</text>
+<rect x="195" y="380" width="190" height="60" rx="6" fill="#f5f5f5"/><rect x="195" y="380" width="190" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="290.0" y="408.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">전처리</text>
+<text x="290.0" y="424.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">flash · 언어·PII·한국어 질의</text>
+<rect x="420" y="380" width="130" height="60" rx="6" fill="#f5f5f5"/><rect x="420" y="380" width="130" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="485.0" y="408.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">가드</text>
+<text x="485.0" y="424.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">불법 요청 거절</text>
+<rect x="585" y="380" width="170" height="60" rx="6" fill="#f5f5f5"/><rect x="585" y="380" width="170" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="670.0" y="408.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">lite retrieve</text>
+<text x="670.0" y="424.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">hybrid top-16 · 문자 필터</text>
+<rect x="790" y="380" width="250" height="60" rx="6" fill="#f5f5f5"/><rect x="790" y="380" width="250" height="60" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="915.0" y="408.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">근거 답변 DRAFT</text>
+<text x="915.0" y="424.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">qwen3.7-plus · [n] 원문 대조 · ~10초</text>
+<rect x="790" y="475" width="250" height="60" rx="6" fill="#f5f5f5"/><rect x="790" y="475" width="250" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="915.0" y="503.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">Agent 정제</text>
+<text x="915.0" y="519.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">autorag search + lite ko/en · 진행 이벤트</text>
+<rect x="565" y="475" width="190" height="60" rx="6" fill="#f5f5f5"/><rect x="565" y="475" width="190" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="660.0" y="503.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">병합 · rerank</text>
+<text x="660.0" y="519.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">qwen3.7-plus listwise</text>
+<rect x="300" y="475" width="230" height="60" rx="6" fill="#f5f5f5"/><rect x="300" y="475" width="230" height="60" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="415.0" y="503.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">FINAL 답변</text>
+<text x="415.0" y="519.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">공식 우선 · 커뮤니티는 "비공식" 분리</text>
+<path d="M160 410 H191" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+<path d="M385 410 H416" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<path d="M550 410 H581" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<path d="M755 410 H786" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<path d="M670 300 V376" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<text x="680" y="345" fill="#bf4520" font-size="9" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="start" paint-order="stroke" stroke="#f5f5f5" stroke-width="4">검색</text>
+<path d="M915 440 V471" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<text x="925" y="459" fill="#bf4520" font-size="9" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="start" paint-order="stroke" stroke="#f5f5f5" stroke-width="4">refine</text>
+<path d="M790 505 H759" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<path d="M565 505 H534" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<rect x="20" y="580" width="1040" height="100" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="0.8"/>
+<text x="32" y="596" fill="rgba(45,49,66,0.55)" font-size="9" font-family="'Geist Mono','SF Mono',Menlo,monospace" letter-spacing="0.12em">4 · 근거 확인 · 평가</text>
+<rect x="40" y="605" width="360" height="60" rx="6" fill="#f5f5f5"/><rect x="40" y="605" width="360" height="60" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="220.0" y="633.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">근거 뷰어 /api/evidence</text>
+<text x="220.0" y="649.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">원문 PDF(pdf.js) · HWP(hwp.js) 하이라이트</text>
+<rect x="440" y="605" width="600" height="60" rx="6" fill="#f5f5f5"/><rect x="440" y="605" width="600" height="60" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="740.0" y="633.0" fill="#2d3142" font-size="12.5" font-weight="600" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">평가 scripts/eval.py — 30문항 · 4개 언어</text>
+<text x="740.0" y="649.0" fill="#4f5d75" font-size="9.5" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle">recall@5 0.15 → 0.50 · 답변 정확도 0.85 · 거절 1.0 · 개인정보 유출 0</text>
+<path d="M415 535 V560 H220 V601" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="320" y="554" fill="#4f5d75" font-size="9" font-family="'Geist Mono','SF Mono',Menlo,monospace" text-anchor="middle" paint-order="stroke" stroke="#f5f5f5" stroke-width="4">[n] 클릭</text>
+</svg>

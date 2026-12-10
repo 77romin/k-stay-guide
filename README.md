@@ -5,6 +5,22 @@
 
 > Build with Qwen: AutoRAG Hackathon 2026 · Track 2 (자유 아이디어)
 
+## 기술 스택
+
+![K-Stay Guide 기술 스택](docs/diagrams/stack.png)
+
+Python 3.12 + uv · FastAPI/uvicorn(SSE) · vanilla HTML/JS(taste-skill 디자인) · AutoRAG Agent 2.x CLI(Bun) ·
+Qwen API(qwen3.8-flash / qwen3.7-plus / qwen3.8-max) · pdf.js · hwp.js · Playwright · pytest · ruff · Penpot.
+그림 원본: [`docs/diagrams/stack.html`](docs/diagrams/stack.html) ([stack-diagram](https://github.com/caru-ini/stack-diagram)으로 제작)
+
+## RAG 아키텍처
+
+![K-Stay Guide RAG 아키텍처](docs/diagrams/architecture.svg)
+
+수집(매일 공지 스캔 → Qwen 요약 제안 → 사람 승인 → 재색인) → AutoRAG 하이브리드 인덱스 →
+질문 처리(전처리·가드·lite 검색 → 약 10초 안에 DRAFT → Agent 정제·rerank → FINAL) → 근거 뷰어·평가.
+([diagram-design](https://github.com/cathrynlavery/diagram-design) 스타일로 제작)
+
 ## 해결하려는 문제
 
 - 한국 체류 외국인 근로자(E-9)와 유학생(D-2)은 시간제 취업 허가, 사업장 변경, 체류지 변경
