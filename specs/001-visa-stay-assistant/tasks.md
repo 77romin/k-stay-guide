@@ -154,3 +154,16 @@ collected by a separate session) indexed by AutoRAG as a second local search pat
 2. Add US2 and eval (target 15:40) → first accuracy numbers.
 3. Add US4 community (target 16:15), Discord only if ready.
 4. US3 only if time remains; freeze 16:30; video and submission.
+
+## Phase 8: User Story 5 - 반자동 수집함 (Priority: P5)
+
+**Goal**: 공식 공지 자동 후보 + 커뮤니티 바로가기·붙여넣기 + 파일 업로드 → 사용자 승인 → 아카이브 → 재색인.
+**Independent Test**: "지금 찾기" → 후보 승인 → 아카이브 목록 → 재색인 후 질문에서 인용.
+
+- [X] T041 [P] [US5] Official board and shortcut config in data/collect_sources.yaml
+- [X] T042 [US5] Candidate scan (robots, Qwen triage + summary), paste/upload preview, approve/reject, archive writer, background re-index in src/kstay/collector.py
+- [X] T043 [US5] Collect endpoints + daily scan loop in src/kstay/server.py
+- [X] T044 [US5] Collect page (candidate table with approve/reject, paste, upload, archive list) in src/kstay/web/collect.html
+- [X] T045 [US5] Archive wiring: data/archive in searchPaths (scripts/make_autorag_config.py); archive official → citations, archive community → experience cards (src/kstay/pipeline.py, src/kstay/community.py)
+- [X] T046 [P] [US5] Unit tests for board parsing, approve/reject, PII masking on save in tests/unit/test_collector.py
+- [X] T047 [US5] README section "데이터 수집 (반자동)" and demo-script update

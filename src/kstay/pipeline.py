@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
@@ -21,12 +22,35 @@ def _sources() -> dict[str, dict]:
     return {s["file"]: s for s in data["sources"]}
 
 
+ARCHIVE_OFFICIAL = "data/archive/official/"
+
+
+def _archive_meta(source: str) -> dict:
+    """Front matter (or sidecar .meta.yaml) of an approved archive item."""
+    path = ROOT / source
+    side = path.with_name(path.name + ".meta.yaml")
+    try:
+        if side.exists():
+            meta = yaml.safe_load(side.read_text(encoding="utf-8")) or {}
+        else:
+            m = re.match(r"---\n(.*?)\n---", path.read_text(encoding="utf-8"), re.DOTALL)
+            meta = (yaml.safe_load(m.group(1)) if m else {}) or {}
+    except OSError:
+        return {}
+    ref = meta.get("effective_date") or meta.get("date") or meta.get("collected_at")
+    by = "AI 자동 수집·사용자 승인" if meta.get("collected_by") == "ai" else "사용자 수집"
+    return {"title": f"{meta.get('title', '')} ({meta.get('publisher') or by})", "url": meta.get("url"),
+            "reference_date": str(ref or ""), "visa_types": meta.get("visa_types") or []}
+
+
 def _source_meta(source: str) -> dict:
+    if source.startswith(ARCHIVE_OFFICIAL):
+        return _archive_meta(source)
     return _sources().get(source.rsplit("/", 1)[-1], {})
 
 
 def _is_official(source: str) -> bool:
-    return source.startswith("data/corpus/official/")
+    return source.startswith(("data/corpus/official/", ARCHIVE_OFFICIAL))
 
 
 def _visa_rank(passages, visa_type):

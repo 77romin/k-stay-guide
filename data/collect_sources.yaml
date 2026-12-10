@@ -1,0 +1,40 @@
+# Semi-automatic collection (US5). Official boards are scanned for NEW posts only; nothing is saved
+# until a user approves it. Community platforms are never fetched: we only build search shortcuts.
+official_boards:
+  - id: hikorea-notice
+    name: 하이코리아 공지사항
+    publisher: 법무부 출입국·외국인정책본부 (HiKorea)
+    list_url: https://www.hikorea.go.kr/board/BoardNtcListR.pt?BBS_GB_CD=BS10&BBS_SEQ=1&page=1
+    parser: hikorea
+    detail_url: https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ={id}
+    enabled: true
+  - id: immigration-press
+    name: 법무부 출입국·외국인정책본부 보도자료
+    publisher: 법무부 출입국·외국인정책본부
+    list_url: https://www.immigration.go.kr/immigration/1502/subview.do
+    parser: kcms
+    enabled: true
+  - id: immigration-notice
+    name: 법무부 출입국·외국인정책본부 본부 공지
+    publisher: 법무부 출입국·외국인정책본부
+    list_url: https://www.immigration.go.kr/immigration/1500/subview.do
+    parser: kcms
+    enabled: true
+  - id: embassy-vn-visa
+    name: 주베트남 대한민국 대사관 비자 공지
+    publisher: 주베트남 대한민국 대사관
+    list_url: https://overseas.mofa.go.kr/vn-ko/brd/m_2198/list.do
+    parser: mofa
+    enabled: false   # timed out from the venue network on 2026-12-10; enable when reachable
+
+community_topics:
+  - {topic: "D-2 시간제취업", en: "D-2 part time work permit korea", ko: "D-2 시간제취업 허가"}
+  - {topic: "D-2 → D-10/E-7", en: "D-2 to D-10 visa korea", ko: "D-10 구직비자 변경"}
+  - {topic: "외국인등록증(ARC)", en: "ARC card korea how long", ko: "외국인등록증 발급 기간"}
+  - {topic: "체류기간 연장", en: "korea visa extension immigration office", ko: "체류기간 연장 하이코리아 예약"}
+  - {topic: "E-9 사업장 변경", en: "E-9 workplace change korea", ko: "E-9 사업장 변경"}
+
+community_platforms:
+  x: "https://x.com/search?q={q}&f=live"
+  threads: "https://www.threads.com/search?q={q}"
+  reddit: "https://www.reddit.com/r/Living_in_Korea/search/?q={q}&sort=new"

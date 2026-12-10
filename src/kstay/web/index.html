@@ -12,6 +12,7 @@
          background:var(--bg); color:var(--ink); line-height:1.55; }
   header { padding:28px 24px 8px; max-width:920px; margin:0 auto; }
   header h1 { margin:0; font-size:26px; }
+  .tabs { display:flex; gap:6px; margin-bottom:10px; } .tabs a { font-size:13px; padding:4px 12px; border-radius:999px; border:1px solid var(--line); color:var(--muted); text-decoration:none; background:#fff; } .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
   header p { margin:4px 0 0; color:var(--muted); }
   main { max-width:920px; margin:0 auto; padding:12px 24px 60px; }
   .ask { display:flex; gap:8px; flex-wrap:wrap; }
@@ -42,6 +43,7 @@
 </head>
 <body>
 <header>
+  <nav class="tabs"><a class="on" href="/">질문하기</a><a href="/collect">수집함</a></nav>
   <h1>K-Stay Guide</h1>
   <p>외국인 근로자(E-9)·유학생(D-2)을 위한 모국어 체류 Q&amp;A · Ask in your language — answers cite official Korean manuals</p>
 </header>

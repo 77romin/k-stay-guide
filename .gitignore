@@ -37,3 +37,7 @@ data/community/
 .autorag/
 results/
 data/corpus/
+
+# Collection inbox and approved archive (third-party content, never published)
+data/archive/
+data/collect_inbox/

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Stay Guide · 수집함</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#5b6470; --line:#e3e6ea;
+          --accent:#1f5eff; --warn:#b45309; --ok:#0f766e; --bad:#b42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+         background:var(--bg); color:var(--ink); line-height:1.5; }
+  header { padding:28px 24px 8px; max-width:1120px; margin:0 auto; }
+  header h1 { margin:0; font-size:26px; }
+  header p { margin:4px 0 0; color:var(--muted); }
+  .tabs { display:flex; gap:6px; margin-bottom:10px; }
+  .tabs a { font-size:13px; padding:4px 12px; border-radius:999px; border:1px solid var(--line); color:var(--muted);
+            text-decoration:none; background:#fff; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  main { max-width:1120px; margin:0 auto; padding:8px 24px 60px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .card h2 { font-size:16px; margin:0 0 4px; }
+  .card .sub { font-size:13px; color:var(--muted); margin:0 0 12px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  button { padding:7px 14px; font-size:14px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button.okb { background:var(--ok); color:#fff; border-color:var(--ok); }
+  button:disabled { opacity:.5; cursor:default; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12.5px; }
+  td.sum { color:#333; max-width:420px; }
+  td:nth-child(5) { white-space:nowrap; }
+  .badge { display:inline-block; font-size:11.5px; padding:1px 8px; border-radius:999px; border:1px solid var(--line);
+           color:var(--muted); white-space:nowrap; margin:1px 2px 1px 0; }
+  .b-official { color:var(--accent); border-color:#b7c8ff; } .b-community { color:var(--warn); border-color:#f3c88b; }
+  .b-ai { color:var(--ok); border-color:#99d5cf; } .b-user { color:#6d28d9; border-color:#d6c7fb; }
+  .b-risk { color:var(--bad); border-color:#f4b7b1; }
+  textarea, input[type=text], input[type=url], select { width:100%; padding:8px 10px; font-size:14px; border:1px solid var(--line);
+           border-radius:8px; font-family:inherit; }
+  textarea { min-height:110px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:860px) { .grid2 { grid-template-columns:1fr; } }
+  .muted { color:var(--muted); font-size:13px; }
+  .status { font-size:13px; color:var(--muted); margin-left:6px; }
+  a { color:var(--accent); }
+  .empty { color:var(--muted); font-size:13px; padding:10px 0; }
+</style>
+</head>
+<body>
+<header>
+  <nav class="tabs"><a href="/">질문하기</a><a class="on" href="/collect">수집함</a></nav>
+  <h1>수집함 <span class="muted" style="font-size:15px">제안 → 승인 → 아카이브 → AutoRAG 재색인</span></h1>
+  <p>AI가 찾은 공식 공지와 내가 찾은 글·파일을 표로 검토하고, 승인한 것만 저장해 검색에 씁니다.</p>
+</header>
+<main>
+
+<section class="card">
+  <div class="row" style="justify-content:space-between">
+    <div><h2>오늘의 후보</h2>
+      <p class="sub" id="scanInfo">매일 08:00에 공식 게시판(하이코리아·법무부 출입국)의 새 글을 찾아 Qwen이 관련성·주제·요약을 붙여 제안합니다.</p></div>
+    <div class="row"><button class="primary" id="scanBtn">지금 찾기</button><span class="status" id="scanStatus"></span></div>
+  </div>
+  <div class="row" style="margin-bottom:8px">
+    <button class="okb" id="approveBtn" disabled>선택 승인·저장</button>
+    <button id="rejectBtn" disabled>선택 거절</button>
+    <span class="status" id="reindex"></span>
+  </div>
+  <table>
+    <thead><tr><th><input type="checkbox" id="all"></th><th>출처</th><th>제목 · 요약</th><th>주제</th><th>날짜</th><th>표시</th></tr></thead>
+    <tbody id="cands"></tbody>
+  </table>
+</section>
+
+<section class="grid2">
+  <div class="card">
+    <h2>커뮤니티 검색 바로가기</h2>
+    <p class="sub">X·Threads·Reddit은 자동으로 긁어오지 않습니다. 직접 열어 보고, 남길 글만 오른쪽에 붙여넣으세요.</p>
+    <table><thead><tr><th>주제</th><th>X</th><th>Threads</th><th>Reddit</th></tr></thead><tbody id="shortcuts"></tbody></table>
+  </div>
+  <div class="card">
+    <h2>직접 추가</h2>
+    <p class="sub">글을 붙여넣거나 파일(PDF·HWP·TXT·MD)을 올리면, 개인정보를 가린 뒤 Qwen이 정리한 후보가 위 표에 추가됩니다.</p>
+    <div class="row" style="margin-bottom:6px">
+      <select id="ptype" style="width:auto"><option value="community">커뮤니티 경험담</option><option value="official">공식 문서·공지</option></select>
+      <input type="url" id="purl" placeholder="원문 URL (선택)" style="flex:1">
+    </div>
+    <textarea id="ptext" placeholder="게시글 본문을 붙여넣으세요"></textarea>
+    <div class="row" style="margin-top:6px">
+      <button class="primary" id="pasteBtn">미리보기 만들기</button>
+      <input type="file" id="pfile" accept=".pdf,.hwp,.hwpx,.docx,.txt,.md" style="width:auto">
+      <span class="status" id="pasteStatus"></span>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>아카이브 <span class="muted" id="archCount"></span></h2>
+  <p class="sub">승인된 자료와 기존 커뮤니티 스냅샷입니다. 공식 유형은 답변 근거로, 커뮤니티 유형은 "비공식 경험담"으로 검색됩니다.</p>
+  <table><thead><tr><th>유형</th><th>수집</th><th>제목</th><th>플랫폼</th><th>게시일</th><th>수집일</th></tr></thead><tbody id="archive"></tbody></table>
+</section>
+
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TYPE = {official:'<span class="badge b-official">공식</span>', community:'<span class="badge b-community">커뮤니티</span>'};
+const BY = {ai:'<span class="badge b-ai">AI 자동</span>', user:'<span class="badge b-user">사용자 수동</span>'};
+const PLAT = {x:"X", threads:"Threads", reddit:"Reddit", discord:"Discord", official:"공식 게시판", file:"파일", blog:"블로그", other:"기타"};
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.status);
+  return r.json();
+}
+
+function selected() { return [...document.querySelectorAll(".pick:checked")].map((x) => x.value); }
+function syncButtons() { const n = selected().length; $("approveBtn").disabled = $("rejectBtn").disabled = !n;
+  $("approveBtn").textContent = n ? `선택 ${n}건 승인·저장` : "선택 승인·저장"; }
+
+async function loadInbox() {
+  const d = await api("/api/collect/inbox");
+  const rows = d.candidates.map((c) => {
+    const risks = (c.risks || []).map((r) => `<span class="badge b-risk">${esc(r)}</span>`).join("")
+      + (c.relevant === false ? '<span class="badge b-risk">관련성 낮음</span>' : "")
+      + (c.fetch_error ? '<span class="badge b-risk">본문 못 가져옴</span>' : "");
+    const src = c.board || PLAT[c.platform] || c.platform;
+    const title = c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a>` : esc(c.title);
+    return `<tr><td><input type="checkbox" class="pick" value="${esc(c.id)}"></td>
+      <td>${TYPE[c.source_type] || ""}${BY[c.collected_by] || ""}<div class="muted">${esc(src)}</div></td>
+      <td class="sum"><b>${title}</b><div>${esc(c.summary)}</div></td>
+      <td>${esc(c.topic)}<div>${(c.visa_types || []).map((v) => `<span class="badge">${esc(v)}</span>`).join("")}</div></td>
+      <td>${esc(c.date || "-")}</td><td>${risks || '<span class="muted">-</span>'}</td></tr>`;
+  });
+  $("cands").innerHTML = rows.join("") || '<tr><td colspan="6" class="empty">검토할 후보가 없습니다. "지금 찾기"를 누르거나 직접 추가하세요.</td></tr>';
+  document.querySelectorAll(".pick").forEach((x) => x.addEventListener("change", syncButtons));
+  $("all").checked = false; syncButtons();
+  if (d.last_scan) {
+    const b = d.last_scan.boards.map((x) => x.status === "ok" ? `${x.board} ${x.relevant}/${x.listed}` : `${x.board}: ${x.status === "disabled" ? "꺼짐" : "오류"}`).join(" · ");
+    $("scanInfo").textContent = `마지막 탐색 ${d.last_scan.at.replace("T", " ")} — ${b} (관련/전체)`;
+  }
+  const ri = d.reindex;
+  $("reindex").textContent = ri.state === "running" ? "AutoRAG 재색인 중…" : ri.state === "done" ? `AutoRAG 재색인 완료 ${ri.finished_at?.slice(11) || ""}` : ri.state === "error" ? "재색인 실패" : "";
+  if (ri.state === "running") setTimeout(() => { loadInbox(); loadArchive(); }, 4000);
+}
+
+async function loadShortcuts() {
+  const rows = await api("/api/collect/shortcuts");
+  $("shortcuts").innerHTML = rows.map((r) => `<tr><td>${esc(r.topic)}</td>` +
+    ["x", "threads", "reddit"].map((p) => `<td><a href="${esc(r.links[p])}" target="_blank" rel="noopener">열기</a></td>`).join("") + "</tr>").join("");
+}
+
+async function loadArchive() {
+  const rows = await api("/api/collect/archive");
+  $("archCount").textContent = `${rows.length}건`;
+  $("archive").innerHTML = rows.map((r) => `<tr><td>${TYPE[r.source_type] || ""}</td><td>${BY[r.collected_by] || ""}</td>
+    <td>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}</td>
+    <td>${esc(PLAT[r.platform] || r.platform || "")}</td><td>${esc(r.date || "")}</td><td>${esc(r.collected_at || "")}</td></tr>`).join("")
+    || '<tr><td colspan="6" class="empty">아직 저장된 자료가 없습니다.</td></tr>';
+}
+
+$("all").addEventListener("change", (e) => { document.querySelectorAll(".pick").forEach((x) => x.checked = e.target.checked); syncButtons(); });
+$("scanBtn").addEventListener("click", async () => {
+  $("scanBtn").disabled = true; $("scanStatus").textContent = "공식 게시판 확인 중… (약 30초)";
+  try { const r = await api("/api/collect/scan", {}); $("scanStatus").textContent = `새 후보 ${r.added}건`; }
+  catch (e) { $("scanStatus").textContent = "탐색 실패: " + e.message; }
+  $("scanBtn").disabled = false; loadInbox();
+});
+$("approveBtn").addEventListener("click", async () => {
+  const r = await api("/api/collect/approve", {ids: selected()});
+  $("reindex").textContent = `${r.saved.length}건 저장 · AutoRAG 재색인 시작`; loadInbox(); loadArchive();
+});
+$("rejectBtn").addEventListener("click", async () => { await api("/api/collect/reject", {ids: selected()}); loadInbox(); });
+$("pasteBtn").addEventListener("click", async () => {
+  const text = $("ptext").value.trim();
+  if (text.length < 20) { $("pasteStatus").textContent = "본문을 20자 이상 붙여넣으세요"; return; }
+  $("pasteBtn").disabled = true; $("pasteStatus").textContent = "개인정보 마스킹 후 Qwen이 정리 중…";
+  try { await api("/api/collect/paste", {text, url: $("purl").value.trim() || null, source_type: $("ptype").value});
+        $("ptext").value = ""; $("purl").value = ""; $("pasteStatus").textContent = "후보 표에 추가됨 — 검토 후 승인하세요"; }
+  catch (e) { $("pasteStatus").textContent = "실패: " + e.message; }
+  $("pasteBtn").disabled = false; loadInbox();
+});
+$("pfile").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  $("pasteStatus").textContent = "파일 올리는 중…";
+  const b64 = await new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result.split(",")[1]); fr.readAsDataURL(f); });
+  try { await api("/api/collect/upload", {filename: f.name, content_b64: b64, source_type: $("ptype").value,
+                                          title: f.name.replace(/\.[^.]+$/, ""), url: $("purl").value.trim() || null});
+        $("pasteStatus").textContent = "후보 표에 추가됨"; }
+  catch (err) { $("pasteStatus").textContent = "실패: " + err.message; }
+  e.target.value = ""; loadInbox();
+});
+loadInbox(); loadShortcuts(); loadArchive();
+</script>
+</body>
+</html>

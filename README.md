@@ -59,6 +59,24 @@
   목표(0.80)에는 아직 못 미칩니다. 답변 정확도는 qwen3.8-max 채점으로 0.85입니다.
 - 실행 기록: [`experiments/LOG.md`](experiments/LOG.md)
 
+## 데이터 수집 (반자동: 제안 → 승인 → 아카이브)
+
+`http://localhost:8000/collect` 수집함에서 일반 사용자도 자료를 계속 쌓을 수 있습니다.
+**어떤 자료도 사용자가 승인하기 전에는 저장·색인되지 않습니다.**
+
+| 출처 | 수집 방식 | 흐름 |
+|---|---|---|
+| 하이코리아 공지사항, 법무부 출입국 보도자료·본부 공지 ([`data/collect_sources.yaml`](data/collect_sources.yaml)) | **AI 자동 후보** | 매일 08:00(또는 "지금 찾기") 새 글 목록 확인(robots.txt 준수) → Qwen이 E-9/D-2 관련성 판정·주제·요약 → 후보 표 |
+| X · Threads · Reddit | **사용자 수동** | 주제별 검색 바로가기 제공(자동 수집 안 함) → 남길 글의 URL·본문 붙여넣기 → 개인정보 마스킹 후 Qwen이 플랫폼·날짜·주제·요약·위험 표시 → 후보 표 |
+| 내가 모은 파일(PDF·HWP·TXT·MD), 메모 | **사용자 수동** | 업로드 → 후보 표 |
+| 공식 매뉴얼·법령 ([`data/sources.yaml`](data/sources.yaml)) | 초기 구축 | `scripts/build_corpus.py` |
+
+승인하면 `data/archive/{official,community}/`에 출처 유형·수집 방식(AI 자동/사용자 수동)·원문 링크·
+게시일·수집일과 함께 저장되고, AutoRAG가 자동으로 다시 색인합니다. 공식 유형은 답변 근거로
+인용되고, 커뮤니티 유형은 "비공식 경험담"으로만 나옵니다. 승인 전 후보는 AutoRAG 검색 경로
+밖(`data/collect_inbox/`)에 두어 색인되지 않으며, 거절한 후보는 다시 제안하지 않습니다.
+코드: [`src/kstay/collector.py`](src/kstay/collector.py).
+
 ## 실행 방법
 
 ```bash

@@ -1,16 +1,44 @@
 """FastAPI app: demo page + /api/ask + /api/health (contracts/http-api.md)."""
 
+import asyncio
+import os
+from contextlib import asynccontextmanager
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field, field_validator
 
-from . import pipeline
+from . import collector, pipeline
 from .retriever import RetrievalUnavailable
 
-app = FastAPI(title="K-Stay Guide")
+
+async def _daily_scan():
+    """Propose (never save) new official notices every morning at KSTAY_SCAN_TIME (default 08:00)."""
+    hh, mm = (int(x) for x in os.environ.get("KSTAY_SCAN_TIME", "08:00").split(":"))
+    while True:
+        now = datetime.now()
+        nxt = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        if nxt <= now:
+            nxt += timedelta(days=1)
+        await asyncio.sleep((nxt - now).total_seconds())
+        try:
+            await asyncio.to_thread(collector.scan)
+        except Exception:  # keep the loop alive; the next morning retries
+            pass
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    task = asyncio.create_task(_daily_scan()) if os.environ.get("KSTAY_DAILY_SCAN", "1") == "1" else None
+    yield
+    if task:
+        task.cancel()
+
+
+app = FastAPI(title="K-Stay Guide", lifespan=lifespan)
 WEB = Path(__file__).parent / "web"
 
 
@@ -40,6 +68,72 @@ def ask(req: AskRequest):
         return pipeline.ask(req.question, req.visa_type, req.with_community, req.mode)
     except RetrievalUnavailable:
         return JSONResponse(status_code=503, content={"error": "retrieval_unavailable"})
+
+
+class PasteRequest(BaseModel):
+    text: str = Field(min_length=20, max_length=20000)
+    url: str | None = Field(default=None, max_length=500)
+    source_type: Literal["community", "official"] = "community"
+
+
+class UploadRequest(BaseModel):
+    filename: str = Field(min_length=1, max_length=200)
+    content_b64: str
+    source_type: Literal["community", "official"] = "official"
+    title: str = Field(default="", max_length=200)
+    url: str | None = Field(default=None, max_length=500)
+
+
+class IdsRequest(BaseModel):
+    ids: list[str] = Field(min_length=1, max_length=100)
+
+
+@app.get("/collect")
+def collect_page():
+    return FileResponse(WEB / "collect.html")
+
+
+@app.get("/api/collect/inbox")
+def collect_inbox():
+    return collector.inbox()
+
+
+@app.post("/api/collect/scan")
+def collect_scan():
+    return collector.scan()
+
+
+@app.get("/api/collect/shortcuts")
+def collect_shortcuts():
+    return collector.shortcuts()
+
+
+@app.post("/api/collect/paste")
+def collect_paste(req: PasteRequest):
+    return collector.preview_paste(req.text, req.url, req.source_type)
+
+
+@app.post("/api/collect/upload")
+def collect_upload(req: UploadRequest):
+    try:
+        return collector.preview_upload(req.filename, req.content_b64, req.source_type, req.title, req.url)
+    except ValueError as err:
+        raise HTTPException(status_code=400, detail=str(err)) from err
+
+
+@app.post("/api/collect/approve")
+def collect_approve(req: IdsRequest):
+    return collector.approve(req.ids)
+
+
+@app.post("/api/collect/reject")
+def collect_reject(req: IdsRequest):
+    return collector.reject(req.ids)
+
+
+@app.get("/api/collect/archive")
+def collect_archive():
+    return collector.archive_list()
 
 
 @app.get("/api/health")

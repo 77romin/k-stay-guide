@@ -29,12 +29,15 @@ class Snippet:
     link: str | None
 
 
+ARCHIVE_COMMUNITY = "data/archive/community/"
+
+
 def is_community(source: str) -> bool:
-    return source.startswith(COMMUNITY_PREFIX) or source.startswith("/discord/")
+    return source.startswith((COMMUNITY_PREFIX, ARCHIVE_COMMUNITY, "/discord/"))
 
 
 def _front_matter(source: str) -> dict:
-    if not source.startswith(COMMUNITY_PREFIX):
+    if not source.startswith((COMMUNITY_PREFIX, ARCHIVE_COMMUNITY)):
         return {"platform": "discord"}
     path = ROOT / source
     try:

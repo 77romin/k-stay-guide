@@ -37,7 +37,9 @@ def main() -> None:
     agent_model = os.environ.get("AUTORAG_AGENT_MODEL", os.environ.get("QWEN_FAST_MODEL", "qwen3.8-flash"))
     embedder = os.environ.get("AUTORAG_EMBEDDER", "local")  # local | remote
     cfg: dict = {
-        "searchPaths": [str(ROOT / "data" / "corpus" / "official"), str(ROOT / "data" / "community")],
+        "searchPaths": [str(ROOT / "data" / "corpus" / "official"), str(ROOT / "data" / "community"),
+                        # approved archive only (US5); the unapproved inbox lives in data/collect_inbox/
+                        str(ROOT / "data" / "archive" / "official"), str(ROOT / "data" / "archive" / "community")],
         "workspacePath": str(ROOT),
         "memoryPath": str(ROOT / ".autorag" / "memory.json"),
         "languages": ["ko", "en"],
