@@ -15,7 +15,8 @@ Rules:
 - Cite every factual sentence with [n] using the excerpt numbers. Never cite numbers not given.
 - If the excerpts do not contain the answer, set found=false and answer="".
 - No speculation, no advice beyond the excerpts. Keep it under 120 words, short bullet points ok.
-Return JSON: {{"found": true|false, "answer": "...", "citations": [n, ...]}}"""
+- key_fact: the single most important figure or conclusion, at most 6 words, in {lang_name} (e.g. "25 hours/week").
+Return JSON: {{"found": true|false, "key_fact": "...", "answer": "...", "citations": [n, ...]}}"""
 
 
 def _format(passages: list[Passage]) -> str:
@@ -28,7 +29,7 @@ def _format(passages: list[Passage]) -> str:
 
 def grounded_answer(question: str, lang: str, passages: list[Passage], visa_type: str | None = None):
     if not passages:
-        return {"found": False, "answer": "", "citations": []}
+        return {"found": False, "answer": "", "citations": [], "key_fact": ""}
     hint = f"\nThe user's visa type is {visa_type}; prefer rules for it." if visa_type else ""
     out = chat(
         get_settings().chat_model,
@@ -41,7 +42,8 @@ def grounded_answer(question: str, lang: str, passages: list[Passage], visa_type
     valid = {p.number for p in passages}
     answer = str(out.get("answer") or "")
     used = {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
-    cited = sorted((set(int(c) for c in out.get("citations") or [] if str(c).isdigit()) | used) & valid)
+    cited = sorted(({int(c) for c in out.get("citations") or [] if str(c).isdigit()} | used) & valid)
     answer = re.sub(r"\[(\d+)\]", lambda m: m.group(0) if int(m.group(1)) in valid else "", answer)
     found = bool(out.get("found")) and bool(answer.strip()) and bool(cited)
-    return {"found": found, "answer": answer if found else "", "citations": cited if found else []}
+    return {"found": found, "answer": answer if found else "", "citations": cited if found else [],
+            "key_fact": str(out.get("key_fact") or "")[:60] if found else ""}

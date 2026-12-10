@@ -33,8 +33,7 @@ def _archive_meta(source: str) -> dict:
         if side.exists():
             meta = yaml.safe_load(side.read_text(encoding="utf-8")) or {}
         else:
-            m = re.match(r"---\n(.*?)\n---", path.read_text(encoding="utf-8"), re.DOTALL)
-            meta = (yaml.safe_load(m.group(1)) if m else {}) or {}
+            meta = community.parse_front_matter(path.read_text(encoding="utf-8"))
     except OSError:
         return {}
     ref = meta.get("effective_date") or meta.get("date") or meta.get("collected_at")
@@ -60,6 +59,26 @@ def _visa_rank(passages, visa_type):
         types = _source_meta(p.source).get("visa_types", [])
         return 0 if visa_type in types or visa_type in p.excerpt else 1
     return sorted(passages, key=key)
+
+
+def _brief(p) -> dict:
+    meta = _source_meta(p.source)
+    return {"title": meta.get("title", p.title), "page": p.page_start, "section": p.section,
+            "excerpt": " ".join(p.excerpt.split())[:160], "key": f"{p.source}:{p.page_start}"}
+
+
+def _comparison(baseline, ours: list, cited: list, raw_q: str, ko_q: str) -> dict | None:
+    """Baseline RAG (question as typed) vs K-Stay (Qwen Korean query) on the same AutoRAG index."""
+    if baseline is None:
+        return None
+    base_off = [p for p in baseline.passages if _is_official(p.source)][:3]
+    cited_keys = {f"{p.source}:{p.page_start}" for p in cited}
+    base_rows = [{**_brief(p), "is_evidence": f"{p.source}:{p.page_start}" in cited_keys} for p in base_off]
+    our_rows = [{**_brief(p), "is_evidence": p in cited} for p in ours[:3]]
+    return {"baseline_query": raw_q, "kstay_query": ko_q, "baseline": base_rows, "kstay": our_rows,
+            "baseline_hit": any(r["is_evidence"] for r in base_rows),
+            "baseline_official": len([p for p in baseline.passages if _is_official(p.source)]),
+            "baseline_community": len([p for p in baseline.passages if not _is_official(p.source)])}
 
 
 def _retrieve(query: str, mode: str):
@@ -107,8 +126,10 @@ def ask(question: str, visa_type: str | None = None, with_community: bool = True
 
     ko_query = f"{visa_type} {prep['ko']}" if visa_type and visa_type not in prep["ko"] else prep["ko"]
     t1 = time.monotonic()
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         f_off = pool.submit(_retrieve, ko_query, mode)
+        # Baseline for the side-by-side view: the same AutoRAG index searched with the question as typed.
+        f_base = pool.submit(retriever.lite_retrieve, masked_q, 8) if prep["lang"] != "ko" else None
         f_com = pool.submit(retriever.lite_retrieve, prep["en"], 8) if with_community else None
         official = f_off.result()  # RetrievalUnavailable propagates → 503
         com_result, com_error = None, False
@@ -117,6 +138,10 @@ def ask(question: str, visa_type: str | None = None, with_community: bool = True
                 com_result = f_com.result()
             except retriever.RetrievalUnavailable:
                 com_error = True
+        try:
+            baseline = f_base.result() if f_base is not None else None
+        except retriever.RetrievalUnavailable:
+            baseline = None
     timings["retrieve"] = int((time.monotonic() - t1) * 1000)
 
     off_passages = _visa_rank([p for p in official.passages if _is_official(p.source)], visa_type)
@@ -152,6 +177,8 @@ def ask(question: str, visa_type: str | None = None, with_community: bool = True
         base["community"] = snippets
         base["community_status"] = "ok" if snippets else "none"
 
+    base["comparison"] = _comparison(baseline, off_passages, cited, masked_q, ko_query)
+    base["key_fact"] = ans.get("key_fact", "")
     timings["total"] = int((time.monotonic() - t0) * 1000)
     trace["timings_ms"] = timings
     if not ans["found"]:

@@ -9,6 +9,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 from . import collector, pipeline
@@ -40,6 +41,7 @@ async def lifespan(_app):
 
 app = FastAPI(title="K-Stay Guide", lifespan=lifespan)
 WEB = Path(__file__).parent / "web"
+app.mount("/static", StaticFiles(directory=WEB), name="static")
 
 
 class AskRequest(BaseModel):
@@ -58,7 +60,13 @@ class AskRequest(BaseModel):
 
 
 @app.get("/")
-def index():
+def landing():
+    page = WEB / "landing" / "index.html"
+    return FileResponse(page if page.exists() else WEB / "index.html")
+
+
+@app.get("/app")
+def qa_app():
     return FileResponse(WEB / "index.html")
 
 
@@ -136,6 +144,18 @@ def collect_archive():
     return collector.archive_list()
 
 
+@app.get("/api/evidence")
+def evidence(mirror: str, start: int, end: int):
+    from .retriever import evidence_window
+
+    if not mirror.split("/", 1)[0].startswith("official") or ".." in mirror:
+        raise HTTPException(status_code=403, detail="only official evidence can be previewed")
+    try:
+        return evidence_window(mirror, start, max(start, end))
+    except FileNotFoundError as err:
+        raise HTTPException(status_code=404, detail="evidence not found") from err
+
+
 @app.get("/api/health")
 def health():
     from .config import get_settings
@@ -143,5 +163,6 @@ def health():
     s = get_settings()
     docs = len(list(s.official_dir.glob("*"))) if s.official_dir.exists() else 0
     snaps = len(list(s.community_dir.rglob("*.md"))) if s.community_dir.exists() else 0
-    return {"ok": docs > 0, "documents": docs, "community_snapshots": snaps,
+    archive = len(list((collector.ARCHIVE).glob("*/*.md"))) + len(list(collector.ARCHIVE.glob("*/*.meta.yaml")))
+    return {"ok": docs > 0, "documents": docs, "community_snapshots": snaps, "archive": archive,
             "qwen": "configured" if s.qwen_api_key else "missing"}

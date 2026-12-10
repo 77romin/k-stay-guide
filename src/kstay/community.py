@@ -32,6 +32,25 @@ class Snippet:
 ARCHIVE_COMMUNITY = "data/archive/community/"
 
 
+def parse_front_matter(text: str) -> dict:
+    """YAML front matter, tolerant of hand-written lines that are not valid YAML (key: free text)."""
+    m = re.match(r"---\n(.*?)\n---", text, re.DOTALL)
+    if not m:
+        return {}
+    try:
+        meta = yaml.safe_load(m.group(1))
+        if isinstance(meta, dict):
+            return meta
+    except yaml.YAMLError:
+        pass
+    meta = {}
+    for line in m.group(1).splitlines():
+        key, sep, value = line.partition(":")
+        if sep and re.fullmatch(r"[A-Za-z_][\w-]*", key.strip()):
+            meta[key.strip()] = value.strip().strip('"')
+    return meta
+
+
 def is_community(source: str) -> bool:
     return source.startswith((COMMUNITY_PREFIX, ARCHIVE_COMMUNITY, "/discord/"))
 
@@ -44,9 +63,7 @@ def _front_matter(source: str) -> dict:
         text = path.read_text(encoding="utf-8")
     except OSError:
         return {}
-    m = re.match(r"---\n(.*?)\n---", text, re.DOTALL)
-    meta = yaml.safe_load(m.group(1)) if m else {}
-    meta = meta or {}
+    meta = parse_front_matter(text)
     meta.setdefault("platform", Path(source).parts[2] if len(Path(source).parts) > 2 else "community")
     return meta
 

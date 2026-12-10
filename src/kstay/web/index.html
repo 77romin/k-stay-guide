@@ -1,130 +1,232 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>K-Stay Guide</title>
-<style>
-  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#5b6470; --line:#e3e6ea;
-          --accent:#1f5eff; --warn:#b45309; --ok:#0f766e; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
-         background:var(--bg); color:var(--ink); line-height:1.55; }
-  header { padding:28px 24px 8px; max-width:920px; margin:0 auto; }
-  header h1 { margin:0; font-size:26px; }
-  .tabs { display:flex; gap:6px; margin-bottom:10px; } .tabs a { font-size:13px; padding:4px 12px; border-radius:999px; border:1px solid var(--line); color:var(--muted); text-decoration:none; background:#fff; } .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
-  header p { margin:4px 0 0; color:var(--muted); }
-  main { max-width:920px; margin:0 auto; padding:12px 24px 60px; }
-  .ask { display:flex; gap:8px; flex-wrap:wrap; }
-  .ask textarea { flex:1 1 520px; min-height:64px; padding:12px; font-size:16px; border:1px solid var(--line);
-                  border-radius:10px; resize:vertical; }
-  .ask select, .ask button { padding:10px 14px; font-size:15px; border-radius:10px; border:1px solid var(--line); }
-  .ask button { background:var(--accent); color:#fff; border:none; cursor:pointer; min-width:96px; }
-  .ask button:disabled { opacity:.5; }
-  .examples { margin:8px 0 18px; display:flex; gap:6px; flex-wrap:wrap; }
-  .examples button { font-size:13px; padding:5px 10px; border-radius:999px; border:1px solid var(--line);
-                     background:#fff; cursor:pointer; color:var(--muted); }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:14px 0; }
-  .card h2 { font-size:15px; margin:0 0 10px; color:var(--muted); font-weight:600; }
-  .answer { font-size:17px; white-space:pre-wrap; }
-  .badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; margin-right:6px;
-           border:1px solid var(--line); color:var(--muted); }
-  .badge.ok { color:var(--ok); border-color:#99d5cf; } .badge.warn { color:var(--warn); border-color:#f3c88b; }
-  .cite { border-left:3px solid var(--accent); padding:8px 12px; margin:10px 0; background:#f8faff; border-radius:6px; }
-  .cite .meta { font-size:13px; color:var(--muted); margin-bottom:4px; }
-  .cite .ex { font-size:14px; white-space:pre-wrap; }
-  .com { border-left:3px solid var(--warn); padding:8px 12px; margin:10px 0; background:#fffaf2; border-radius:6px; }
-  .com .meta { font-size:13px; color:var(--muted); }
-  .note { font-size:13px; color:var(--muted); margin-top:10px; }
-  details { font-size:13px; color:var(--muted); }
-  details pre { white-space:pre-wrap; background:#0f172a; color:#d1e7ff; padding:12px; border-radius:8px; font-size:12px; }
-  .spinner { color:var(--muted); font-size:14px; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K-Stay Guide · 체류 질문</title>
+<meta name="description" content="E-9 근로자와 D-2 유학생이 모국어로 묻고, 한국 공식 문서를 인용한 답을 받는 체류 Q&A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Noto+Sans+KR:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-<header>
-  <nav class="tabs"><a class="on" href="/">질문하기</a><a href="/collect">수집함</a></nav>
-  <h1>K-Stay Guide</h1>
-  <p>외국인 근로자(E-9)·유학생(D-2)을 위한 모국어 체류 Q&amp;A · Ask in your language — answers cite official Korean manuals</p>
-</header>
-<main>
-  <div class="ask">
-    <textarea id="q" placeholder="Ask in any language · 어떤 언어로든 질문하세요 · Hãy hỏi bằng tiếng Việt · 用中文提问"></textarea>
-    <select id="visa">
-      <option value="">체류자격 선택 안 함</option>
-      <option value="D-2">D-2 (유학)</option>
-      <option value="E-9">E-9 (비전문취업)</option>
-    </select>
-    <button id="go">Ask</button>
+<header class="topbar">
+  <div class="in">
+    <a class="skip-link" href="#top">본문으로 건너뛰기</a>
+    <a class="brand" href="/"><span class="mark">K</span>K-Stay Guide <span class="badge ai">AutoRAG Agent × Qwen</span></a>
+    <nav class="tabs" aria-label="화면"><a href="/app" aria-current="page">질문하기</a><a href="/collect">수집함</a></nav>
+    <span class="status" id="status">색인 확인 중…</span>
   </div>
-  <div class="examples" id="examples"></div>
+</header>
+<main id="top">
+  <section class="hero">
+    <h1 data-enter>모국어로 묻고, 공식 근거로 답합니다</h1>
+    <p data-enter="2">E-9 근로자·D-2 유학생 체류 Q&amp;A · Hỏi bằng tiếng Việt · Ask in English · 用中文提问</p>
+  </section>
+
+  <section class="card ask" data-enter="3" aria-label="질문">
+    <label for="q" class="note" style="display:block;margin-bottom:8px">질문 (어떤 언어든 · ⌘/Ctrl + Enter로 보내기)</label>
+    <textarea id="q" placeholder="예: Visa D-2 được làm thêm bao nhiêu giờ mỗi tuần?"></textarea>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="체류자격" id="visa">
+        <button type="button" data-v="" aria-pressed="true">전체</button>
+        <button type="button" data-v="E-9" aria-pressed="false">E-9 근로자</button>
+        <button type="button" data-v="D-2" aria-pressed="false">D-2 유학생</button>
+      </div>
+      <div class="seg light" role="group" aria-label="검색 방식" id="mode">
+        <button type="button" data-v="fast" aria-pressed="true">빠른 검색 · 약 8초</button>
+        <button type="button" data-v="agent" aria-pressed="false">Agent 탐색 · 약 50초</button>
+      </div>
+      <span class="grow"></span>
+      <button class="btn primary" id="go" style="height:44px;padding:0 24px;font-size:15px">질문 보내기 →</button>
+    </div>
+    <div class="examples" id="examples"><span>예시</span></div>
+  </section>
+
   <div id="out"></div>
 </main>
+<div class="viewer" id="viewer" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+    <header>
+      <div class="row"><h3 id="vTitle"></h3><button class="btn sm" data-close>닫기</button></div>
+      <div class="meta" id="vMeta"></div>
+      <div class="row" style="align-items:center"><span class="legend"><i></i>답변 근거로 쓰인 구절 (AutoRAG가 찾은 줄 범위)</span><a id="vUrl" target="_blank" rel="noopener">공식 원문 열기 ↗</a></div>
+    </header>
+    <div class="doc" id="vDoc"></div>
+  </aside>
+</div>
 <script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const EXAMPLES = [
-  "Visa D-2 được làm thêm bao nhiêu giờ mỗi tuần?",
-  "How many times can an E-9 worker change workplaces?",
-  "申请打工许可一般需要几天？",
-  "체류기간 연장은 언제부터 신청할 수 있나요?",
+  ["VI", "Visa D-2 được làm thêm bao nhiêu giờ mỗi tuần?"],
+  ["EN", "How many times can an E-9 worker change workplaces?"],
+  ["ZH", "申请打工许可一般需要几天？"],
+  ["KO", "체류기간 연장은 언제부터 신청할 수 있나요?"],
 ];
-const ex = document.getElementById("examples");
-EXAMPLES.forEach(t => { const b = document.createElement("button"); b.textContent = t;
-  b.onclick = () => { document.getElementById("q").value = t; }; ex.appendChild(b); });
+const LANG = { ko: "한국어", en: "English", vi: "Tiếng Việt", zh: "中文" };
+const PLATFORM = { reddit: "Reddit", x: "X", threads: "Threads", discord: "Discord", file: "파일", other: "기타" };
+const state = { visa: "", mode: "fast" };
 
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const PLATFORM = { reddit:"Reddit", x:"X", threads:"Threads", discord:"Discord" };
+for (const [l, q] of EXAMPLES) {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button";
+  b.innerHTML = `<span class="lang">${l}</span>${esc(q)}`;
+  b.onclick = () => { $("q").value = q; $("q").focus(); };
+  $("examples").appendChild(b);
+}
+for (const id of ["visa", "mode"]) {
+  $(id).addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $(id).querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    state[id] = b.dataset.v;
+  });
+}
+
+fetch("/api/health").then((r) => r.json()).then((h) => {
+  $("status").innerHTML = `공식 문서 <b>${h.documents}</b> · 커뮤니티 <b>${h.community_snapshots}</b> · 아카이브 <b>${h.archive ?? 0}</b>`;
+}).catch(() => { $("status").textContent = "상태 확인 실패"; });
+
+const STEPS = [
+  ["언어 감지 · 한국어 질의 생성", "translate"],
+  ["AutoRAG 검색", "retrieve"],
+  ["근거 기반 답변 · 인용 검증", "answer"],
+  ["커뮤니티 경험담 요약 · 가명 처리", "community"],
+];
+
+function loading() {
+  const steps = STEPS.map(([n], i) => `<li><span class="dot ${i === 0 ? "run" : "wait"}">${i + 1}</span><div><div class="name">${n}</div></div><span class="t"></span></li>`).join("");
+  $("out").innerHTML = `<div class="results">
+    <section class="card"><div class="answer-head"><span class="badge">검색 중</span></div>
+      <div class="skel" style="width:70%"></div><div class="skel"></div><div class="skel" style="width:85%"></div><div class="skel" style="width:55%"></div></section>
+    <aside class="side"><section class="card"><h2>AutoRAG 실행 과정</h2><ol class="steps" id="livesteps">${steps}</ol></section></aside></div>`;
+  let i = 0;
+  const timer = setInterval(() => {
+    const dots = document.querySelectorAll("#livesteps .dot");
+    if (!dots.length || i >= dots.length - 1) return clearInterval(timer);
+    dots[i].className = "dot"; dots[i].textContent = "✓"; i++; dots[i].className = "dot run";
+  }, state.mode === "agent" ? 12000 : 1800);
+  return timer;
+}
 
 async function ask() {
-  const q = document.getElementById("q").value.trim();
-  if (!q) return;
-  const btn = document.getElementById("go"), out = document.getElementById("out");
-  btn.disabled = true;
-  out.innerHTML = '<div class="card spinner">AutoRAG Agent가 공식 문서와 커뮤니티를 검색하는 중… · Searching official documents and communities…</div>';
+  const q = $("q").value.trim();
+  if (!q) { $("q").focus(); return; }
+  $("go").disabled = true;
+  const timer = loading();
   try {
-    const res = await fetch("/api/ask", { method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({ question:q, visa_type: document.getElementById("visa").value || null }) });
+    const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: q, visa_type: state.visa || null, mode: state.mode }) });
     const d = await res.json();
-    if (!res.ok) { out.innerHTML = `<div class="card">검색 엔진을 사용할 수 없습니다 (${esc(d.error || res.status)}).</div>`; return; }
+    if (!res.ok) throw new Error(d.error === "retrieval_unavailable" ? "검색 엔진을 사용할 수 없습니다" : (d.detail?.[0]?.msg || res.status));
     render(d);
-  } catch (e) { out.innerHTML = `<div class="card">오류: ${esc(e.message)}</div>`; }
-  finally { btn.disabled = false; }
+  } catch (e) {
+    $("out").innerHTML = `<section class="card" style="margin-top:24px"><h2>답변을 만들지 못했습니다</h2><p class="sub">${esc(e.message)} · 잠시 뒤 다시 시도하거나 1345로 문의하세요.</p></section>`;
+  } finally { clearInterval(timer); $("go").disabled = false; }
 }
 
 function render(d) {
-  const statusBadge = { answered:'<span class="badge ok">공식 근거 답변</span>',
-    not_found:'<span class="badge warn">근거 없음</span>', refused:'<span class="badge warn">답변 불가</span>' }[d.status] || "";
-  let html = `<div class="card"><h2>${statusBadge}<span class="badge">${esc(d.lang)}</span></h2>
-    <div class="answer">${esc(d.answer)}</div>`;
-  (d.citations || []).forEach(c => {
-    const page = c.page_start ? ` · p.${c.page_start}${c.page_end && c.page_end !== c.page_start ? "–" + c.page_end : ""}` : "";
-    html += `<div class="cite"><div class="meta">[${c.number}] ${esc(c.title)}${page}${c.section ? " · " + esc(c.section) : ""}
-      ${c.reference_date ? " · 기준일 " + esc(c.reference_date) : ""}</div><div class="ex">${esc((c.excerpt || "").slice(0, 600))}</div></div>`;
-  });
-  html += `<div class="note">${esc(d.disclaimer)}<br>${esc(d.contact)}</div></div>`;
+  const status = { answered: '<span class="badge ok">공식 근거 답변</span>', not_found: '<span class="badge community">공식 근거 없음</span>',
+                   refused: '<span class="badge risk">답변할 수 없는 요청</span>' }[d.status] || "";
+  const answer = esc(d.answer).replace(/\[(\d+)\]/g, '<sup><a href="#" class="cref" data-n="$1">[$1]</a></sup>');
+  const seen = new Set();
+  const cites = (d.citations || []).filter((c) => { const k = c.source + "|" + c.excerpt; if (seen.has(k)) return false; seen.add(k); return true; }).map((c) => {
+    const page = c.page_start ? `p.${c.page_start}${c.page_end && c.page_end !== c.page_start ? "–" + c.page_end : ""}` : "";
+    const meta = [page, c.section, c.reference_date && "기준일 " + c.reference_date].filter(Boolean).map(esc).join(" · ");
+    const ev = c.mirror && c.line_start ? `data-mirror="${esc(c.mirror)}" data-start="${c.line_start}" data-end="${c.line_end || c.line_start}" data-title="${esc(c.title)}" data-meta="${esc([page, c.section, c.reference_date && "기준일 " + c.reference_date].filter(Boolean).join(" · "))}" data-url="${esc(c.url || "")}" data-n="${c.number}" tabindex="0" role="button" aria-label="근거 ${c.number} 원문 미리보기"` : "";
+    return `<div class="cite lift" ${ev}><span class="num">${c.number}</span><div>
+      <div class="doc"><span>${esc(c.title)}</span>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">원문 열기 ↗</a>` : ""}</div>
+      <div class="meta">${meta}</div><div class="ex">${esc((c.excerpt || "").slice(0, 500))}</div>${ev ? '<span class="open-ev">원문에서 근거 위치 보기 →</span>' : ""}</div></div>`;
+  }).join("");
+  const t = d.trace || {}, tm = t.timings_ms || {}, models = t.models || {};
+  const sec = (k) => tm[k] != null ? (tm[k] / 1000).toFixed(1) + "s" : "—";
+  const meta = [models.translate, (t.engine || "").replace("AutoRAG Agent · ", ""), models.answer, models.translate];
+  const steps = STEPS.map(([n, k], i) => {
+    const done = tm[k] != null;
+    return `<li><span class="dot ${done ? "" : "wait"}">${done ? "✓" : i + 1}</span><div><div class="name">${n}</div><div class="meta">${esc(meta[i] || "")}</div></div><span class="t">${sec(k)}</span></li>`;
+  }).join("");
+  const posts = (d.community || []).map((c) => `<div class="post ${c.conflicts_official ? "conflict" : ""}">
+      <div class="meta"><span class="badge plat">${esc(PLATFORM[c.platform] || c.platform)}</span>${esc([c.channel, c.date, c.author].filter(Boolean).join(" · "))}
+      ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">원문 ↗</a>` : ""}</div>
+      <p>${esc(c.summary)}</p>${c.conflicts_official ? '<span class="badge risk">공식 규정과 다름 · 공식 규정이 우선합니다</span>' : ""}</div>`).join("");
+  const communityBody = d.community_status === "unavailable" ? '<p class="empty">지금은 커뮤니티 검색을 쓸 수 없습니다. 공식 답변은 정상입니다.</p>'
+    : posts || '<p class="empty">이 질문과 관련된 경험담이 없습니다.</p>';
 
-  if (d.status !== "refused") {
-    html += `<div class="card"><h2>커뮤니티 경험담 (비공식) · Community experiences (unofficial)</h2>`;
-    if (d.community_status === "unavailable") html += `<div class="note">커뮤니티 검색을 사용할 수 없습니다. 공식 답변은 정상입니다.</div>`;
-    else if (!d.community || !d.community.length) html += `<div class="note">관련 경험담 없음</div>`;
-    (d.community || []).forEach(c => {
-      html += `<div class="com"><div class="meta"><span class="badge">${esc(PLATFORM[c.platform] || c.platform)}</span>
-        ${esc(c.channel)} · ${esc(c.date)} · ${esc(c.author)} <span class="badge warn">비공식</span>
-        ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">원문</a>` : ""}</div>
-        <div>${esc(c.summary)}</div>
-        ${c.conflicts_official ? '<div class="note">⚠ 공식 규정과 다릅니다. 공식 규정이 우선합니다.</div>' : ""}</div>`;
-    });
-    html += `</div>`;
-  }
+  const cmp = d.comparison;
+  const row = (r) => `<li class="${r.is_evidence ? "ev" : ""}"><span class="mk">${r.is_evidence ? "✓" : "·"}</span><div><div class="d">${esc(r.title)}${r.page ? " · p." + r.page : ""}</div><div class="x">${esc(r.excerpt)}</div></div></li>`;
+  const compare = cmp ? `<div class="compare" aria-label="기존 RAG와 K-Stay 비교">
+    <section class="card"><div class="label"><span>기존 RAG · 질문 원문 그대로 검색</span><span class="badge">같은 AutoRAG 색인</span></div>
+      <div class="verdict">${cmp.baseline_hit ? "근거 일부 찾음" : "근거 놓침"}</div>
+      <div class="why ${cmp.baseline_hit ? "" : "bad"}">${cmp.baseline_hit ? "답변 근거가 상위 3건에 있음" : "한국어 공식 문서와 언어가 달라 답변 근거가 상위 3건에 없음"}</div>
+      <div class="q">${esc(cmp.baseline_query)}</div>
+      <ol>${cmp.baseline.map(row).join("") || '<li><span class="mk">·</span><div class="x">공식 문서 결과 없음</div></li>'}</ol>
+      <div class="metric">평가 30문항 recall@5 <b>0.15</b></div></section>
+    <section class="card kstay"><div class="label"><span>K-Stay · Qwen 한국어 행정 질의 + 인용 검증</span><span class="badge official">서비스</span></div>
+      <div class="verdict">${d.status === "answered" ? "근거 " + (d.citations || []).length + "건 인용" : "근거 없음 → 지어내지 않음"}</div>
+      <div class="why good">${d.status === "answered" ? "원문 구절·쪽·기준일까지 확인" : "1345 상담 안내로 전환"}</div>
+      <div class="q">${esc(cmp.kstay_query)}</div>
+      <ol>${cmp.kstay.map(row).join("")}</ol>
+      <div class="metric">평가 30문항 recall@5 <b>0.50</b> (3.3배) · 답변 정확도 <b>0.85</b></div></section></div>` : "";
+  const dates = [...new Map((d.citations || []).filter((c) => c.reference_date).map((c) => [c.reference_date + c.title, c])).values()]
+    .sort((a, b) => a.reference_date.localeCompare(b.reference_date));
+  const timeline = dates.length ? `<div class="evidence-title">근거 기준일</div><div class="timeline">${dates.map((c) => `<div class="tp"><div class="dt">${esc(c.reference_date)}</div><div class="nm">${esc(c.title)}</div></div>`).join("")}</div>` : "";
+  const checks = d.status === "answered" ? `<div class="checks">
+      <span class="check">✓ 원문 인용 검증 ${(d.citations || []).length}건</span>
+      <span class="check ${dates.length ? "" : "off"}">✓ 기준일 확인</span>
+      <span class="check">✓ ${esc(LANG[d.lang] || d.lang)}로만 답변</span>
+      <span class="check ${t.masked ? "" : "off"}">✓ 개인정보 ${t.masked ? "마스킹됨" : "없음"}</span></div>` : "";
 
-  const t = d.trace || {};
-  html += `<div class="card"><details open><summary>AutoRAG Agent trace</summary><pre>${esc(JSON.stringify({
-    engine: "AutoRAG Agent (autorag search)", session: t.autorag_session_id,
-    query_ko: t.search_query_ko, query_en: t.search_query_en, sources_searched: t.sources_searched,
-    models: t.models, timings_ms: t.timings_ms, agent_progress: t.autorag_progress }, null, 2))}</pre></details></div>`;
-  document.getElementById("out").innerHTML = html;
+  $("out").innerHTML = compare + `<div class="results">
+    <section class="card" aria-label="답변">
+      <div class="answer-head">${status}<span class="badge">${esc(LANG[d.lang] || d.lang)}</span>${state.visa ? `<span class="badge official">${esc(state.visa)}</span>` : ""}</div>
+      ${d.key_fact && d.status === "answered" ? `<div class="keyfact">${esc(d.key_fact)}</div>` : ""}
+      <div class="answer-text">${answer}</div>
+      ${checks}
+      ${cites ? `<div class="evidence-title">근거 원문 (한국어 공식 문서)</div>${cites}` : ""}
+      ${timeline}
+      <div class="disclaimer"><div class="d1">${esc(d.disclaimer)}</div><div class="d2">☎ ${esc(d.contact)}</div></div>
+    </section>
+    <aside class="side">
+      <section class="card" aria-label="AutoRAG 실행 과정"><h2>AutoRAG 실행 과정<span class="total">총 ${sec("total")}</span></h2>
+        <ol class="steps">${steps}</ol>
+        <div class="query">검색 질의 <code>${esc(t.search_query_ko || "")}</code>${t.masked ? '<br><span class="badge ai" style="margin-top:6px">개인정보 마스킹됨</span>' : ""}</div>
+      </section>
+      ${d.status === "refused" ? "" : `<section class="card" aria-label="커뮤니티 경험담"><h2>커뮤니티 경험담 <span class="badge community">비공식</span></h2>${communityBody}</section>`}
+    </aside></div>`;
 }
-document.getElementById("go").onclick = ask;
-document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask(); });
+async function openEvidence(el) {
+  const v = $("viewer");
+  $("vTitle").textContent = `[${el.dataset.n}] ${el.dataset.title}`;
+  $("vMeta").textContent = el.dataset.meta;
+  $("vUrl").href = el.dataset.url || "#"; $("vUrl").hidden = !el.dataset.url;
+  $("vDoc").innerHTML = '<div class="skel" style="margin:16px 24px"></div><div class="skel" style="margin:12px 24px;width:70%"></div>';
+  v.classList.add("open"); v.setAttribute("aria-hidden", "false");
+  const excerpt = el.querySelector(".ex")?.textContent || "";
+  try {
+    const r = await fetch(`/api/evidence?mirror=${encodeURIComponent(el.dataset.mirror)}&start=${el.dataset.start}&end=${el.dataset.end}`);
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    const hits = d.lines.filter((l) => l.hit);
+    // Within highlighted lines, also mark key numbers (hours, days, counts) that the answer quotes.
+    const nums = new Set((document.querySelector(".answer-text")?.textContent.match(/(?<![\w-])\d+(?![\w-])/g) || []).filter((x) => x.length <= 3));
+    const mark = (t) => esc(t).replace(/(?<![\w\-~])(\d{1,3})(시간|일|회|년|개월|%)?(?![\w\-~])/g, (m, n, u) => (nums.has(n) && (u || n.length >= 2)) ? `<mark>${m}</mark>` : m);
+    $("vDoc").innerHTML = d.lines.map((l, i) => `<div class="ln ${l.hit ? "hit" : ""} ${l.hit && l === hits[0] ? "first" : ""} ${l.hit && l === hits[hits.length - 1] ? "last" : ""}"><span class="no">${l.n}</span><span>${l.hit ? mark(l.text) : esc(l.text)}</span></div>`).join("");
+    const first = $("vDoc").querySelector(".hit");
+    if (first) first.scrollIntoView({ block: "center" });
+  } catch (e) {
+    $("vDoc").innerHTML = `<p class="empty" style="padding:0 24px">원문 미리보기를 불러오지 못했습니다 (${esc(e.message)}). 아래 발췌를 참고하세요.</p><div class="ln hit"><span class="no"></span><span>${esc(excerpt)}</span></div>`;
+  }
+}
+function closeEvidence() { const v = $("viewer"); v.classList.remove("open"); v.setAttribute("aria-hidden", "true"); }
+$("out").addEventListener("click", (e) => { const r = e.target.closest(".cref"); if (r) { e.preventDefault(); const c = document.querySelector(`.cite[data-n="${r.dataset.n}"]`); if (c) openEvidence(c); return; } });
+$("out").addEventListener("click", (e) => { const c = e.target.closest(".cite[data-mirror]"); if (c && !e.target.closest("a")) openEvidence(c); });
+$("out").addEventListener("keydown", (e) => { const c = e.target.closest(".cite[data-mirror]"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openEvidence(c); } });
+$("viewer").addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeEvidence(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeEvidence(); });
+$("go").onclick = ask;
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask(); });
 </script>
 </body>
 </html>

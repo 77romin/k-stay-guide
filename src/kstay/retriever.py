@@ -7,6 +7,7 @@ envelope. We keep progress text for the demo trace and use the last envelope tha
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import os
 import re
@@ -33,6 +34,9 @@ class Passage:
     page_end: int | None = None
     section: str | None = None
     summary: str = ""
+    mirror: str | None = None  # MinSync mirror path (relative to MIRROR) for the evidence viewer
+    line_start: int | None = None
+    line_end: int | None = None
 
 
 @dataclass
@@ -153,7 +157,9 @@ def to_result(envelope: dict, progress: list[str]) -> SearchResult:
                 text, page = _excerpt(source, loc)
                 if text:
                     passages.append(Passage(0, str(r.get("title") or ""), text, source, page, page,
-                                            loc.get("section"), str(r.get("summary") or "")))
+                                            loc.get("section"), str(r.get("summary") or ""),
+                                            _mirror_rel(source), int(loc.get("lineStart", 0)) or None,
+                                            int(loc.get("lineEnd", 0)) or None))
         elif r.get("summary"):
             passages.append(Passage(0, str(r.get("title") or ""), str(r["summary"]), source,
                                     summary=str(r["summary"])))
@@ -297,8 +303,10 @@ def lite_retrieve(query: str, top_k: int = 8, timeout: int = 30) -> SearchResult
         mpath = meta.get("minsyncPath")
         if mpath and meta.get("lineNumber"):
             page = _page_of(mpath.removeprefix("files/"), int(meta["lineNumber"]))
-        passages.append(Passage(0, Path(source).name, text[:900], source, page, page,
-                                meta.get("section")))
+        line_start = int(meta["lineNumber"]) if meta.get("lineNumber") else None
+        passages.append(Passage(0, Path(source).name, text[:900], source, page, page, meta.get("section"), "",
+                                mpath.removeprefix("files/") if mpath else None, line_start,
+                                int(meta.get("lineEnd") or line_start or 0) or None))
     for n, p in enumerate(passages, start=1):
         p.number = n
     methods = sorted({m for r in data.get("results") or [] for m in (r.get("metadata") or {}).get("retrievalMethods", [])})
@@ -306,3 +314,21 @@ def lite_retrieve(query: str, top_k: int = 8, timeout: int = 30) -> SearchResult
                         progress=[f"autorag lite retrieve · methods={','.join(methods) or 'n/a'} · "
                                   f"{len(passages)} chunks"],
                         elapsed_ms=int((time.monotonic() - t0) * 1000))
+
+
+def evidence_window(mirror: str, start: int, end: int, context: int = 25) -> dict:
+    """Lines around an evidence span in the parsed mirror, for the citation preview (highlighted)."""
+    path = (MIRROR / mirror).resolve()
+    if MIRROR.resolve() not in path.parents or not path.is_file():
+        raise FileNotFoundError(mirror)
+    lines = _mirror_lines(mirror)
+    a, b = max(1, start - context), min(len(lines), end + context)
+    out = []
+    for n in range(a, b + 1):
+        raw = lines[n - 1]
+        text = re.sub(r"</t[dh]>\s*<t[dh][^>]*>", "  ·  ", raw)
+        text = re.sub(r"<br\s*/?>|</tr>", "\n", text)
+        text = html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+        if text:
+            out.append({"n": n, "text": text[:2000], "hit": start <= n <= end})
+    return {"mirror": mirror, "start": start, "end": end, "page": _page_of(mirror, start), "lines": out}

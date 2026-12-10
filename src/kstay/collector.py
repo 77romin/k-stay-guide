@@ -27,6 +27,7 @@ import yaml
 
 from . import guard
 from .community import clean as clean_community
+from .community import parse_front_matter
 from .config import ROOT, get_settings
 from .qwen import chat
 
@@ -364,8 +365,7 @@ def archive_list() -> list[dict]:
         if meta_path.exists():
             meta = yaml.safe_load(meta_path.read_text(encoding="utf-8"))
         elif f.suffix == ".md":
-            m = re.match(r"---\n(.*?)\n---", f.read_text(encoding="utf-8"), re.DOTALL)
-            meta = yaml.safe_load(m.group(1)) if m else {}
+            meta = parse_front_matter(f.read_text(encoding="utf-8"))
         else:
             continue
         rows.append({**{k: meta.get(k) for k in ("id", "source_type", "collected_by", "platform", "title", "url",
@@ -374,8 +374,7 @@ def archive_list() -> list[dict]:
     for f in sorted((ROOT / "data" / "community").rglob("*.md")):
         if f.name == "INDEX.md":
             continue
-        m = re.match(r"---\n(.*?)\n---", f.read_text(encoding="utf-8"), re.DOTALL)
-        meta = (yaml.safe_load(m.group(1)) if m else {}) or {}
+        meta = parse_front_matter(f.read_text(encoding="utf-8"))
         rows.append({"id": f.stem, "source_type": "community", "collected_by": "user",
                      "platform": meta.get("platform"), "title": meta.get("title") or f.stem,
                      "url": None, "date": str(meta.get("date") or ""), "collected_at": str(meta.get("collected_at") or ""),
