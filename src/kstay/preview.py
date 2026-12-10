@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import html
 import re
+from urllib.parse import quote
 from pathlib import Path
 
 from . import retriever
@@ -90,7 +91,7 @@ def preview_path(path: str, start: int | None = None, end: int | None = None, hi
         summary = next((ln for ln in lines if ln.startswith("> 요약:")), "")
         if summary:
             out = build(lines, start, end, summary)
-    raw = f"/api/file?path={rel}" if file.suffix.lower() == ".pdf" else None
+    raw = f"/api/file?path={quote(rel)}" if file.suffix.lower() in (".pdf", ".hwp") else None
     return {"title": title, "path": rel, "platform": meta.get("platform"), "date": str(meta.get("date") or ""),
             "url": None if meta.get("platform") in ("x", "threads") else meta.get("url"), "raw": raw, **out}
 
@@ -116,8 +117,9 @@ def preview_candidate(cand: dict, downloading: bool = False) -> dict:
         elif cand.get("attachments") and not files:
             note = "첨부 문서를 아직 받지 못해 게시글 본문을 보여 줍니다."
     out = build(lines, hint=hint)
-    raw = [{"name": f["name"], "href": f"/api/collect/file/{cand['id']}?n={i}"} for i, f in enumerate(files)
-           if f["file"].endswith(".pdf")]
+    raw = [{"name": f["name"], "href": f"/api/collect/file/{cand['id']}?n={i}",
+            "kind": f["file"].rsplit(".", 1)[-1] if f["file"].endswith((".pdf", ".hwp")) else None}
+           for i, f in enumerate(files)]
     if cand.get("file"):
         raw.append({"name": cand.get("title"), "href": f"/api/collect/file/{cand['id']}"})
     return {"title": cand.get("title"), "path": None, "platform": cand.get("platform"), "date": cand.get("date"),

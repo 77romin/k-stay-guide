@@ -3,6 +3,7 @@
 import asyncio
 import os
 import re
+from urllib.parse import quote
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -148,6 +149,11 @@ def collect_archive():
     return collector.archive_list()
 
 
+def _kind(name: str) -> str | None:
+    ext = name.rsplit(".", 1)[-1].lower()
+    return ext if ext in ("pdf", "hwp") else None
+
+
 @app.get("/api/evidence")
 def evidence(mirror: str, start: int, end: int):
     from .retriever import evidence_window
@@ -163,12 +169,14 @@ def evidence(mirror: str, start: int, end: int):
     cands = []
     for folder in ("data/corpus/official", "data/archive/official"):
         d = ROOT / folder
-        if (d / name).is_file() and name.lower().endswith(".pdf"):
+        if (d / name).is_file() and name.lower().endswith(collector.DOC_EXT):
             cands.append(f"{folder}/{name}")
         m = re.search(r"-([0-9a-f]{12})\.md$", name)
         if m and d.is_dir():
-            cands += [f"{folder}/{f.name}" for f in d.glob(f"*-{m.group(1)}.pdf")]
-    out["files"] = [{"name": c.rsplit("/", 1)[-1], "href": f"/api/file?path={c}"} for c in dict.fromkeys(cands)]
+            cands += [f"{folder}/{f.name}" for f in sorted(d.glob(f"*-{m.group(1)}.*"))
+                      if f.suffix.lower() in collector.DOC_EXT]
+    out["files"] = [{"name": c.rsplit("/", 1)[-1], "href": f"/api/file?path={quote(c)}",
+                     "kind": _kind(c)} for c in dict.fromkeys(cands)]
     return out
 
 

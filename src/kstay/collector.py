@@ -181,6 +181,19 @@ def file_lines(path: Path) -> list[str]:
             lines.append(f"── p.{i} ──")
             lines.extend(ln.strip() for ln in (page.extract_text() or "").splitlines() if ln.strip())
         return lines
+    if path.suffix.lower() == ".hwpx":
+        import zipfile
+
+        lines = []
+        with zipfile.ZipFile(path) as z:
+            for name in sorted(n for n in z.namelist() if re.match(r"Contents/section\d+\.xml$", n)):
+                xml = z.read(name).decode("utf-8", "replace")
+                for para in re.findall(r"<hp:p\b.*?</hp:p>", xml, re.S):
+                    text = "".join(re.findall(r"<hp:t[^>]*>(.*?)</hp:t>", para, re.S))
+                    text = html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+                    if text:
+                        lines.append(text)
+        return lines
     if path.suffix.lower() in (".md", ".txt"):
         return path.read_text(encoding="utf-8", errors="replace").splitlines()
     return []
