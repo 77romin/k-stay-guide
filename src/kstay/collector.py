@@ -27,7 +27,7 @@ import yaml
 
 from . import guard
 from .community import clean as clean_community
-from .community import parse_front_matter
+from .community import parse_front_matter, pseudonymize
 from .config import ROOT, get_settings
 from .qwen import chat
 
@@ -374,9 +374,11 @@ def archive_list() -> list[dict]:
     for f in sorted((ROOT / "data" / "community").rglob("*.md")):
         if f.name == "INDEX.md":
             continue
-        meta = parse_front_matter(f.read_text(encoding="utf-8"))
+        text = f.read_text(encoding="utf-8")
+        meta = parse_front_matter(text)
+        heading = next((ln[2:].strip() for ln in text.splitlines() if ln.startswith("# ")), "")
         rows.append({"id": f.stem, "source_type": "community", "collected_by": "user",
-                     "platform": meta.get("platform"), "title": meta.get("title") or f.stem,
+                     "platform": meta.get("platform"), "title": pseudonymize(str(meta.get("title") or heading or f.stem)),
                      "url": None, "date": str(meta.get("date") or ""), "collected_at": str(meta.get("collected_at") or ""),
                      "topic": meta.get("topic"), "risks": [], "path": str(f.relative_to(ROOT))})
     return rows

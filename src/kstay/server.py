@@ -156,6 +156,36 @@ def evidence(mirror: str, start: int, end: int):
         raise HTTPException(status_code=404, detail="evidence not found") from err
 
 
+@app.get("/api/preview")
+def preview(path: str, start: int | None = None, end: int | None = None, hint: str = ""):
+    from . import preview as pv
+
+    try:
+        return pv.preview_path(path, start, end, hint[:2000])
+    except PermissionError as err:
+        raise HTTPException(status_code=403, detail="not previewable") from err
+    except (FileNotFoundError, OSError) as err:
+        raise HTTPException(status_code=404, detail="not found") from err
+
+
+@app.get("/api/collect/preview/{cid}")
+def collect_preview(cid: str):
+    from . import preview as pv
+
+    cand = next((c for c in collector.inbox()["candidates"] if c["id"] == cid), None)
+    if not cand:
+        raise HTTPException(status_code=404, detail="candidate not found")
+    return pv.preview_candidate(cand)
+
+
+@app.get("/api/collect/file/{cid}")
+def collect_file(cid: str):
+    cand = next((c for c in collector.inbox()["candidates"] if c["id"] == cid and c.get("file")), None)
+    if not cand:
+        raise HTTPException(status_code=404, detail="file not found")
+    return FileResponse(collector.PENDING / cand["file"], content_disposition_type="inline")
+
+
 @app.get("/api/health")
 def health():
     from .config import get_settings

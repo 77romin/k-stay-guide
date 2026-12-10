@@ -46,17 +46,7 @@
 
   <div id="out"></div>
 </main>
-<div class="viewer" id="viewer" aria-hidden="true">
-  <div class="scrim" data-close></div>
-  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="vTitle">
-    <header>
-      <div class="row"><h3 id="vTitle"></h3><button class="btn sm" data-close>닫기</button></div>
-      <div class="meta" id="vMeta"></div>
-      <div class="row" style="align-items:center"><span class="legend"><i></i>답변 근거로 쓰인 구절 (AutoRAG가 찾은 줄 범위)</span><a id="vUrl" target="_blank" rel="noopener">공식 원문 열기 ↗</a></div>
-    </header>
-    <div class="doc" id="vDoc"></div>
-  </aside>
-</div>
+<script src="/static/viewer.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -137,7 +127,7 @@ function render(d) {
     const meta = [page, c.section, c.reference_date && "기준일 " + c.reference_date].filter(Boolean).map(esc).join(" · ");
     const ev = c.mirror && c.line_start ? `data-mirror="${esc(c.mirror)}" data-start="${c.line_start}" data-end="${c.line_end || c.line_start}" data-title="${esc(c.title)}" data-meta="${esc([page, c.section, c.reference_date && "기준일 " + c.reference_date].filter(Boolean).join(" · "))}" data-url="${esc(c.url || "")}" data-n="${c.number}" tabindex="0" role="button" aria-label="근거 ${c.number} 원문 미리보기"` : "";
     return `<div class="cite lift" ${ev}><span class="num">${c.number}</span><div>
-      <div class="doc"><span>${esc(c.title)}</span>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">원문 열기 ↗</a>` : ""}</div>
+      <div class="doc"><span>${esc(c.title)}</span></div>
       <div class="meta">${meta}</div><div class="ex">${esc((c.excerpt || "").slice(0, 500))}</div>${ev ? '<span class="open-ev">원문에서 근거 위치 보기 →</span>' : ""}</div></div>`;
   }).join("");
   const t = d.trace || {}, tm = t.timings_ms || {}, models = t.models || {};
@@ -147,10 +137,10 @@ function render(d) {
     const done = tm[k] != null;
     return `<li><span class="dot ${done ? "" : "wait"}">${done ? "✓" : i + 1}</span><div><div class="name">${n}</div><div class="meta">${esc(meta[i] || "")}</div></div><span class="t">${sec(k)}</span></li>`;
   }).join("");
-  const posts = (d.community || []).map((c) => `<div class="post ${c.conflicts_official ? "conflict" : ""}">
+  const posts = (d.community || []).map((c) => `<div class="post lift ${c.conflicts_official ? "conflict" : ""}" ${c.path ? `data-path="${esc(c.path)}" data-excerpt="${esc(c.excerpt)}" data-meta="${esc([PLATFORM[c.platform] || c.platform, c.date].filter(Boolean).join(" · "))}" tabindex="0" role="button" aria-label="경험담 스냅샷 미리보기"` : ""}>
       <div class="meta"><span class="badge plat">${esc(PLATFORM[c.platform] || c.platform)}</span>${esc([c.channel, c.date, c.author].filter(Boolean).join(" · "))}
-      ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">원문 ↗</a>` : ""}</div>
-      <p>${esc(c.summary)}</p>${c.conflicts_official ? '<span class="badge risk">공식 규정과 다름 · 공식 규정이 우선합니다</span>' : ""}</div>`).join("");
+</div>
+      <p>${esc(c.summary)}</p>${c.path ? '<span class="open-ev">저장된 스냅샷에서 보기 →</span>' : ""}${c.conflicts_official ? '<span class="badge risk">공식 규정과 다름 · 공식 규정이 우선합니다</span>' : ""}</div>`).join("");
   const communityBody = d.community_status === "unavailable" ? '<p class="empty">지금은 커뮤니티 검색을 쓸 수 없습니다. 공식 답변은 정상입니다.</p>'
     : posts || '<p class="empty">이 질문과 관련된 경험담이 없습니다.</p>';
 
@@ -196,35 +186,20 @@ function render(d) {
       ${d.status === "refused" ? "" : `<section class="card" aria-label="커뮤니티 경험담"><h2>커뮤니티 경험담 <span class="badge community">비공식</span></h2>${communityBody}</section>`}
     </aside></div>`;
 }
-async function openEvidence(el) {
-  const v = $("viewer");
-  $("vTitle").textContent = `[${el.dataset.n}] ${el.dataset.title}`;
-  $("vMeta").textContent = el.dataset.meta;
-  $("vUrl").href = el.dataset.url || "#"; $("vUrl").hidden = !el.dataset.url;
-  $("vDoc").innerHTML = '<div class="skel" style="margin:16px 24px"></div><div class="skel" style="margin:12px 24px;width:70%"></div>';
-  v.classList.add("open"); v.setAttribute("aria-hidden", "false");
-  const excerpt = el.querySelector(".ex")?.textContent || "";
-  try {
-    const r = await fetch(`/api/evidence?mirror=${encodeURIComponent(el.dataset.mirror)}&start=${el.dataset.start}&end=${el.dataset.end}`);
-    if (!r.ok) throw new Error(r.status);
-    const d = await r.json();
-    const hits = d.lines.filter((l) => l.hit);
-    // Within highlighted lines, also mark key numbers (hours, days, counts) that the answer quotes.
-    const nums = new Set((document.querySelector(".answer-text")?.textContent.match(/(?<![\w-])\d+(?![\w-])/g) || []).filter((x) => x.length <= 3));
-    const mark = (t) => esc(t).replace(/(?<![\w\-~])(\d{1,3})(시간|일|회|년|개월|%)?(?![\w\-~])/g, (m, n, u) => (nums.has(n) && (u || n.length >= 2)) ? `<mark>${m}</mark>` : m);
-    $("vDoc").innerHTML = d.lines.map((l, i) => `<div class="ln ${l.hit ? "hit" : ""} ${l.hit && l === hits[0] ? "first" : ""} ${l.hit && l === hits[hits.length - 1] ? "last" : ""}"><span class="no">${l.n}</span><span>${l.hit ? mark(l.text) : esc(l.text)}</span></div>`).join("");
-    const first = $("vDoc").querySelector(".hit");
-    if (first) first.scrollIntoView({ block: "center" });
-  } catch (e) {
-    $("vDoc").innerHTML = `<p class="empty" style="padding:0 24px">원문 미리보기를 불러오지 못했습니다 (${esc(e.message)}). 아래 발췌를 참고하세요.</p><div class="ln hit"><span class="no"></span><span>${esc(excerpt)}</span></div>`;
-  }
+function openEvidence(el) {
+  const nums = new Set((document.querySelector(".answer-text")?.textContent.match(/(?<![\w-])\d+(?![\w-])/g) || []).filter((x) => x.length <= 3));
+  openPreview({ url: `/api/evidence?mirror=${encodeURIComponent(el.dataset.mirror)}&start=${el.dataset.start}&end=${el.dataset.end}`,
+    title: `[${el.dataset.n}] ${el.dataset.title}`, keepTitle: true, meta: el.dataset.meta, external: el.dataset.url || null,
+    legend: "답변 근거로 쓰인 구절 (AutoRAG가 찾은 줄 범위)", numbers: nums, fallback: el.querySelector(".ex")?.textContent });
 }
-function closeEvidence() { const v = $("viewer"); v.classList.remove("open"); v.setAttribute("aria-hidden", "true"); }
+function openPost(el) {
+  openPreview({ url: `/api/preview?path=${encodeURIComponent(el.dataset.path)}&hint=${encodeURIComponent(el.dataset.excerpt)}`,
+    meta: el.dataset.meta + " · 저장된 스냅샷 (가명·개인정보 마스킹)", legend: "AutoRAG가 찾은 경험담 구절", fallback: el.dataset.excerpt });
+}
 $("out").addEventListener("click", (e) => { const r = e.target.closest(".cref"); if (r) { e.preventDefault(); const c = document.querySelector(`.cite[data-n="${r.dataset.n}"]`); if (c) openEvidence(c); return; } });
 $("out").addEventListener("click", (e) => { const c = e.target.closest(".cite[data-mirror]"); if (c && !e.target.closest("a")) openEvidence(c); });
 $("out").addEventListener("keydown", (e) => { const c = e.target.closest(".cite[data-mirror]"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openEvidence(c); } });
-$("viewer").addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeEvidence(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeEvidence(); });
+$("out").addEventListener("click", (e) => { const p = e.target.closest(".post[data-path]"); if (p && !e.target.closest("a")) openPost(p); });
 $("go").onclick = ask;
 $("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask(); });
 </script>

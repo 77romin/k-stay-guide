@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "다국어 체류 Q&A 서비스",
+ "primary": "질문해 보기",
+ "rounds": 3,
+ "start": "2026-12-10T06:28:00.101Z",
+ "by": "gate.mjs --start"
+}

@@ -251,3 +251,8 @@ textarea.field { min-height: 96px; resize: vertical; }
 .viewer .ln.hit.first { margin-top: 6px; } .viewer .ln.hit.last { margin-bottom: 6px; }
 .viewer .legend { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
 .viewer .legend i { width: 14px; height: 14px; background: #fff4c2; box-shadow: inset 3px 0 0 #e0a800; display: inline-block; border-radius: 2px; }
+
+.linkish { border: 0; background: none; padding: 0; text-align: left; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; }
+.linkish:hover { text-decoration: underline; text-underline-offset: 3px; }
+.post[data-path] { cursor: pointer; border-radius: 0 10px 10px 0; padding-right: 8px; }
+.post[data-path]:hover { background: #fffaf2; }

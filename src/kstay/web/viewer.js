@@ -1,0 +1,55 @@
+// Shared preview panel: every title/citation opens the copy we hold (not the live site), with
+// the evidence lines highlighted. Response shape: {title, lines:[{n,text,hit}], url?, file?, hits?}
+(function () {
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const root = document.createElement("div");
+  root.className = "viewer"; root.id = "viewer"; root.setAttribute("aria-hidden", "true");
+  root.innerHTML = `<div class="scrim" data-close></div>
+    <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+      <header>
+        <div class="row"><h3 id="vTitle"></h3><button class="btn sm" data-close>닫기</button></div>
+        <div class="meta" id="vMeta"></div>
+        <div class="row" style="align-items:center"><span class="legend"><i></i><span id="vLegend"></span></span><a id="vUrl" target="_blank" rel="noopener">외부 원문 ↗</a></div>
+      </header>
+      <div class="doc" id="vDoc"></div>
+    </aside>`;
+  document.body.appendChild(root);
+  const $ = (id) => document.getElementById(id);
+  let lastFocus = null;
+  function close() { root.classList.remove("open"); root.setAttribute("aria-hidden", "true"); lastFocus?.focus?.(); }
+  root.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("open")) close(); });
+
+  // opts: {url (fetch), title, meta, legend, numbers:Set<string>, fallback}
+  window.openPreview = async function (opts) {
+    lastFocus = document.activeElement;
+    $("vTitle").textContent = opts.title || "미리보기";
+    $("vMeta").textContent = opts.meta || "";
+    $("vLegend").textContent = opts.legend || "관련 구절";
+    $("vUrl").hidden = true;
+    $("vDoc").innerHTML = '<div class="skel" style="margin:16px 24px"></div><div class="skel" style="margin:12px 24px;width:70%"></div>';
+    root.classList.add("open"); root.setAttribute("aria-hidden", "false");
+    root.querySelector("[data-close]").focus?.();
+    try {
+      const r = await fetch(opts.url);
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      if (d.title && !opts.keepTitle) $("vTitle").textContent = d.title;
+      if (d.url || opts.external) { $("vUrl").href = d.url || opts.external; $("vUrl").hidden = false; }
+      const nums = opts.numbers || new Set();
+      const mark = (t) => esc(t).replace(/(?<![\w\-~])(\d{1,3})(시간|일|회|년|개월|%)?(?![\w\-~])/g,
+        (m, n, u) => (nums.has(n) && (u || n.length >= 2)) ? `<mark>${m}</mark>` : m);
+      const hits = (d.lines || []).filter((l) => l.hit);
+      let html = "";
+      if (d.file) html += `<iframe src="${esc(d.file)}" title="첨부 파일" style="width:100%;height:70vh;border:0"></iframe>`;
+      html += (d.lines || []).map((l) => `<div class="ln ${l.hit ? "hit" : ""} ${l.hit && l === hits[0] ? "first" : ""} ${l.hit && l === hits[hits.length - 1] ? "last" : ""}"><span class="no">${l.n}</span><span>${l.hit ? mark(l.text) : esc(l.text)}</span></div>`).join("");
+      $("vDoc").innerHTML = html || '<p class="empty" style="padding:0 24px">표시할 본문이 없습니다.</p>';
+      if (!hits.length && !d.file) $("vLegend").textContent = "하이라이트할 구절을 찾지 못했습니다 (전문 표시)";
+      const first = $("vDoc").querySelector(".hit");
+      if (first) first.scrollIntoView({ block: "center" });
+    } catch (e) {
+      $("vDoc").innerHTML = `<p class="empty" style="padding:0 24px">미리보기를 불러오지 못했습니다 (${esc(e.message)}).</p>` +
+        (opts.fallback ? `<div class="ln hit"><span class="no"></span><span>${esc(opts.fallback)}</span></div>` : "");
+    }
+  };
+})();

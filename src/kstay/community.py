@@ -27,6 +27,8 @@ class Snippet:
     summary: str
     conflicts_official: bool
     link: str | None
+    path: str = ""  # local snapshot path: opened in the preview, never an external page
+    excerpt: str = ""  # the passage AutoRAG matched, highlighted in the preview
 
 
 ARCHIVE_COMMUNITY = "data/archive/community/"
@@ -133,6 +135,8 @@ def summarize(passages: list[Passage], question: str, lang: str, official_answer
             summary=clean(str(out.get("summary", ""))),
             conflicts_official=bool(out.get("conflicts_official")),
             link=link,
+            path=p.source if not p.source.startswith("/discord/") else "",
+            excerpt=p.excerpt[:400],
         )
 
     seen: set[str] = set()
