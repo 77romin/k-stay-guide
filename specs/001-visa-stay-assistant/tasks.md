@@ -64,7 +64,7 @@ collected by a separate session) indexed by AutoRAG as a second local search pat
 - [X] T014 [US1] Implement `src/kstay/server.py` FastAPI app: `GET /` serves `src/kstay/web/index.html`, `POST /api/ask` (pydantic request/response per contracts/http-api.md, 422 on invalid body, 503 `retrieval_unavailable`), `GET /api/health`
 - [X] T015 [US1] Build `src/kstay/web/index.html` (vanilla JS): question box, visa selector, answer card with numbered citation cards (excerpt, document, page, reference date), collapsible "AutoRAG Agent trace" panel showing session id, ko/en queries, models, timings
 - [X] T016 [P] [US1] Smoke test `tests/smoke/test_api_ask.py`: monkeypatch `retriever.search` and `qwen.chat`, assert `answered` response has same `lang`, ≥1 citation, valid `[n]`
-- [ ] T017 [US1] Run quickstart scenarios 1–3 manually against the real stack; commit and push (`feat: US1 multilingual grounded answers`)
+- [X] T017 [US1] Run quickstart scenarios 1–3 manually against the real stack; commit and push (`feat: US1 multilingual grounded answers`)
 
 **Checkpoint**: MVP demoable.
 
@@ -80,7 +80,7 @@ collected by a separate session) indexed by AutoRAG as a second local search pat
 - [X] T019 [P] [US2] Add localized fixed texts in `src/kstay/messages.py` for ko/en/vi/zh: disclaimer, not-found, refusal, contact "1345 / www.hikorea.go.kr" (data-model.md `Answer.disclaimer`, `Answer.contact`); other languages fall back to English with a note
 - [X] T020 [US2] Wire guard + messages into `src/kstay/pipeline.py`: mask before any Qwen/AutoRAG call; `refused` path skips retrieval; `found=false` or no valid citation → `not_found`; always attach disclaimer and reference dates
 - [X] T021 [P] [US2] Unit tests `tests/unit/test_guard.py` for masking patterns and refusal keywords
-- [ ] T022 [US2] Render `not_found` / `refused` states and disclaimer in `src/kstay/web/index.html`; run quickstart 4, 5, 7; commit and push
+- [X] T022 [US2] Render `not_found` / `refused` states and disclaimer in `src/kstay/web/index.html`; run quickstart 4, 5, 7; commit and push
 
 ---
 
@@ -88,9 +88,9 @@ collected by a separate session) indexed by AutoRAG as a second local search pat
 
 **Goal**: E0/E1 numbers for README and video.
 
-- [ ] T023 Create `data/eval/qa.jsonl` with ≥20 in-scope items across ko/en/vi/zh and ≥5 out-of-scope items and ≥5 `community_expected` items, per data-model.md `EvalItem.id/lang/visa_type/question/in_scope/community_expected/expected_answer/gold`
-- [ ] T024 Implement `scripts/eval.py --run <E0|E1|E2> [--smoke]`: E0 searches with the original-language question, E1 with the Korean translation, E2 regenerates config with remote `text-embedding-v4` embedder; computes recall@5 and MRR (gold match rule in data-model.md `EvalItem.gold`), answer correctness via `qwen3.8-max` judge, refusal rate, community relevance, median latency; writes `results/<run_id>/{config.json,items.jsonl,metrics.json}` per data-model.md RunResult; runs items with 4 workers
-- [ ] T025 Run E0 (smoke then full) and E1; append results table to `experiments/LOG.md`; commit and push
+- [X] T023 Create `data/eval/qa.jsonl` with ≥20 in-scope items across ko/en/vi/zh and ≥5 out-of-scope items and ≥5 `community_expected` items, per data-model.md `EvalItem.id/lang/visa_type/question/in_scope/community_expected/expected_answer/gold`
+- [X] T024 Implement `scripts/eval.py --run <E0|E1|E2> [--smoke]`: E0 searches with the original-language question, E1 with the Korean translation, E2 regenerates config with remote `text-embedding-v4` embedder; computes recall@5 and MRR (gold match rule in data-model.md `EvalItem.gold`), answer correctness via `qwen3.8-max` judge, refusal rate, community relevance, median latency; writes `results/<run_id>/{config.json,items.jsonl,metrics.json}` per data-model.md RunResult; runs items with 4 workers
+- [X] T025 Run E0 (smoke then full) and E1; append results table to `experiments/LOG.md`; commit and push
 
 ---
 
@@ -106,10 +106,10 @@ collected by a separate session) indexed by AutoRAG as a second local search pat
 - [X] T027 [US4] In `src/kstay/community.py` add `summarize(snippets, question, lang)`: one `qwen3.8-flash` JSON call per snippet on masked excerpt (≤1,500 chars) returning `{relevant, reveals_status_violation, promotes_illegal, conflicts_official, summary}`; drop risky/irrelevant ones (data-model.md `CommunitySnippet.summary`, `CommunitySnippet.conflicts_official`)
 - [X] T028 [US4] Extend `src/kstay/pipeline.py`: run official (ko query) and community (en query, plus original question if not ko/en) searches in parallel threads; community failure → `community_status: "unavailable"` without affecting the official answer (data-model.md `Answer.community`, `Answer.community_status`); add `sources_searched` to trace
 - [X] T029 [US4] Render community cards in `src/kstay/web/index.html` (platform badge, channel, date, pseudonym, summary, "비공식" badge, "공식 규정 우선" note, link for Reddit/X/Threads)
-- [ ] T030 [P] [US4] Implement `scripts/privacy_check.py`: scan `results/<run_id>/items.jsonl` community outputs for PII regexes and original handles from snapshot files; print leak count (SC-007 target 0)
+- [X] T030 [P] [US4] Implement `scripts/privacy_check.py`: scan `results/<run_id>/items.jsonl` community outputs for PII regexes and original handles from snapshot files; print leak count (SC-007 target 0)
 - [X] T031 [P] [US4] Unit tests `tests/unit/test_community.py` for pseudonymization, masking, classification
 - [ ] T032 [US4] Optional, only if `discrawl` installed and `data/community.yaml` has an allow-listed public server: enable Discord datasource via T007, `autorag refresh --method datasources`, verify `/discord/` results appear; else skip and note in README
-- [ ] T033 [US4] Run quickstart 8–10 and `scripts/privacy_check.py` on an eval run; commit and push
+- [X] T033 [US4] Run quickstart 8–10 and `scripts/privacy_check.py` on an eval run; commit and push
 
 ---
 
@@ -119,17 +119,17 @@ collected by a separate session) indexed by AutoRAG as a second local search pat
 
 **Independent Test**: quickstart scenario 6.
 
-- [ ] T034 [US3] In `src/kstay/pipeline.py` prepend the selected visa code to the Korean query and rerank passages whose source has matching data-model.md `SourceDocument.visa_types` first (`Query.visa_type`); when none selected and the answer depends on visa, instruct `answer.py` to split by visa
-- [ ] T035 [US3] Run quickstart 6; commit and push
+- [X] T034 [US3] In `src/kstay/pipeline.py` prepend the selected visa code to the Korean query and rerank passages whose source has matching data-model.md `SourceDocument.visa_types` first (`Query.visa_type`); when none selected and the answer depends on visa, instruct `answer.py` to split by visa
+- [X] T035 [US3] Run quickstart 6; commit and push
 
 ---
 
 ## Phase 8: Polish & Submission (freeze 16:30)
 
-- [ ] T036 [P] Write `README.md`: problem, target users, demo GIF/screens, how to run (quickstart), models + one-line purpose each, **where AutoRAG Agent is used** (`src/kstay/retriever.py`, config generator, community federation), eval table E0→E1(→E2), privacy design, Reddit API/RSS closure note and user-approved snapshot policy (snapshots not redistributed), disclaimer
+- [X] T036 [P] Write `README.md`: problem, target users, demo GIF/screens, how to run (quickstart), models + one-line purpose each, **where AutoRAG Agent is used** (`src/kstay/retriever.py`, config generator, community federation), eval table E0→E1(→E2), privacy design, Reddit API/RSS closure note and user-approved snapshot policy (snapshots not redistributed), disclaimer
 - [ ] T037 [P] Run `uv run ruff format . && uv run ruff check . && uv run pytest -q`; fix failures
 - [ ] T038 Secret scan before final push: `git grep -nE "sk-ws-[A-Za-z0-9]{6,}|maas\.aliyuncs" -- . ':!*.example'` must be empty; confirm `data/raw`, `data/community`, `.autorag`, `results` untracked
-- [ ] T039 Demo video script (≤3 min) in `specs/001-visa-stay-assistant/demo-script.md`: problem → vi question → citations → trace panel (AutoRAG Agent + Qwen calls) → community cards → out-of-scope refusal → eval numbers
+- [X] T039 Demo video script (≤3 min) in `specs/001-visa-stay-assistant/demo-script.md`: problem → vi question → citations → trace panel (AutoRAG Agent + Qwen calls) → community cards → out-of-scope refusal → eval numbers
 - [ ] T040 Final commit/push before 17:20; submit form by 17:40 (manual, user)
 
 ---
