@@ -1,4 +1,4 @@
-# AutoRAG Hackathon Constitution
+# K-Stay Guide Constitution (AutoRAG Hackathon 2026)
 
 ## Core Principles
 
