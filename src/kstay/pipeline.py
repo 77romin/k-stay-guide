@@ -81,10 +81,25 @@ def _comparison(baseline, ours: list, cited: list, raw_q: str, ko_q: str) -> dic
             "baseline_community": len([p for p in baseline.passages if not _is_official(p.source)])}
 
 
+_READABLE = re.compile(r"[가-힣A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u4e00-\u9fff0-9]")
+_OTHER = re.compile(r"[\s!-/:-@\[-`{-~·•|#*>\-]")
+
+
+def _readable(text: str) -> float:
+    """Share of characters in scripts our answer languages use (ko/en/vi/zh). Multilingual leaflets
+    otherwise flood the top-k with Khmer/Burmese/Sinhala pages of the same document."""
+    body = re.sub(r"files/\S+", "", text or "")
+    total = len(body) - len(_OTHER.findall(body))
+    return 1.0 if total <= 0 else len(_READABLE.findall(body)) / total
+
+
 def _retrieve(query: str, mode: str):
     if mode == "agent":
         return retriever.search(query, 5)
-    return retriever.lite_retrieve(query, 8)
+    result = retriever.lite_retrieve(query, 16)
+    keep = [p for p in result.passages if _readable(p.excerpt) >= 0.6]
+    result.passages = (keep or result.passages)[:8]
+    return result
 
 
 def ask(question: str, visa_type: str | None = None, with_community: bool = True,
@@ -130,7 +145,7 @@ def ask(question: str, visa_type: str | None = None, with_community: bool = True
         f_off = pool.submit(_retrieve, ko_query, mode)
         # Baseline for the side-by-side view: the same AutoRAG index searched with the question as typed.
         f_base = pool.submit(retriever.lite_retrieve, masked_q, 8) if prep["lang"] != "ko" else None
-        f_com = pool.submit(retriever.lite_retrieve, prep["en"], 8) if with_community else None
+        f_com = pool.submit(retriever.lite_retrieve, prep["en"], 16) if with_community else None
         official = f_off.result()  # RetrievalUnavailable propagates → 503
         com_result, com_error = None, False
         if f_com is not None:
@@ -144,7 +159,13 @@ def ask(question: str, visa_type: str | None = None, with_community: bool = True
             baseline = None
     timings["retrieve"] = int((time.monotonic() - t1) * 1000)
 
-    off_passages = _visa_rank([p for p in official.passages if _is_official(p.source)], visa_type)
+    off_list = [p for p in official.passages if _is_official(p.source)]
+    if com_result is not None:  # English query also hits translated pages of multilingual official leaflets
+        seen = {(p.source, p.line_start) for p in off_list}
+        extra = [p for p in com_result.passages if _is_official(p.source) and _readable(p.excerpt) >= 0.6
+                 and (p.source, p.line_start) not in seen]
+        off_list = off_list[:5] + extra[:3] + off_list[5:]
+    off_passages = _visa_rank(off_list, visa_type)
     for n, p in enumerate(off_passages, start=1):
         p.number = n
     trace.update(

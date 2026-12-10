@@ -16,6 +16,8 @@ import re
 import subprocess
 import threading
 import time
+import http.cookiejar
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
@@ -120,6 +122,131 @@ def page_text(doc: str) -> str:
     return "\n".join(ln for ln in lines if len(ln) > 1)
 
 
+# ---------- attachments (the actual rules usually live in the attached PDF/HWP) ----------
+
+DOC_EXT = (".pdf", ".hwp", ".hwpx", ".docx")
+
+
+def find_attachments(url: str, doc: str) -> list[dict]:
+    """Attachment descriptors from a notice detail page (HiKorea JS downloads, plain download links)."""
+    out: list[dict] = []
+    for args in re.findall(r"fnNewFileDownLoad\(([^)]*)\)", doc):
+        a = [x.strip().strip("'\"") for x in args.split(",")]
+        if len(a) >= 9 and a[3].lower().endswith(DOC_EXT):
+            out.append({"name": a[3], "method": "POST", "url": urljoin(url, "/fileNewExistsChkAjax.pt"),
+                        "data": {"spec": a[0], "dir": a[1], "apndFileNm": a[2], "oriFileNm": a[3],
+                                 "NTCCTT_SEQ": a[4], "BBS_SEQ": a[5], "BBS_GB_CD": a[6], "APND_SEQ": a[7],
+                                 "BBS_SKIN": a[8]}})
+    for href, label in re.findall(r'<a[^>]+href="([^"]*(?:download|fileDown|atchFile)[^"]*)"[^>]*>(.*?)</a>', doc, re.I | re.S):
+        name = _strip(label)
+        if name.lower().endswith(DOC_EXT):
+            out.append({"name": name, "method": "GET", "url": urljoin(url, html.unescape(href)), "data": None})
+    pdf_stems = {Path(a["name"]).stem for a in out if a["name"].lower().endswith(".pdf")}
+    out = [a for a in out if a["name"].lower().endswith(".pdf") or Path(a["name"]).stem not in pdf_stems]
+    seen, uniq = set(), []
+    for a in out:
+        if a["name"] not in seen:
+            seen.add(a["name"])
+            uniq.append(a)
+    return uniq[:3]
+
+
+def download_attachment(att: dict, referer: str, dest: Path, timeout: int = 300) -> Path:
+    """Download with the notice page's session cookie and referer (the boards refuse bare requests)."""
+    if not (_allowed(referer) and _allowed(att["url"])):
+        raise PermissionError("robots.txt disallows attachment download")
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    opener.addheaders = [("User-Agent", UA)]
+    opener.open(referer, timeout=30).read()
+    data = urllib.parse.urlencode(att["data"]).encode() if att.get("data") else None
+    req = urllib.request.Request(att["url"], data=data, headers={"Referer": referer})
+    raw = opener.open(req, timeout=timeout).read()
+    ext = Path(att["name"]).suffix.lower()
+    if ext == ".pdf" and not raw.startswith(b"%PDF"):
+        raise ValueError("server did not return the file")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    tmp.write_bytes(raw)
+    tmp.replace(dest)
+    return dest
+
+
+def file_lines(path: Path) -> list[str]:
+    """Plain text lines of a stored document, with page markers for PDFs."""
+    if path.suffix.lower() == ".pdf":
+        from pypdf import PdfReader
+
+        lines: list[str] = []
+        for i, page in enumerate(PdfReader(str(path)).pages, start=1):
+            lines.append(f"── p.{i} ──")
+            lines.extend(ln.strip() for ln in (page.extract_text() or "").splitlines() if ln.strip())
+        return lines
+    if path.suffix.lower() in (".md", ".txt"):
+        return path.read_text(encoding="utf-8", errors="replace").splitlines()
+    return []
+
+
+_READABLE = re.compile(r"[가-힣A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u4e00-\u9fff0-9]")
+
+
+def attachment_excerpt(c: dict, max_lines: int = 160) -> str:
+    """Verbatim text of a candidate's attachments, keeping pages in scripts our users read (ko/en/vi/zh)."""
+    out: list[str] = []
+    for f in c.get("files") or []:
+        try:
+            lines = file_lines(PENDING / f["file"])
+        except Exception:
+            continue
+        out.append(f"## 첨부: {f['name']}")
+        for ln in lines:
+            body = re.sub(r"[\s\W_]", "", ln)
+            if ln.startswith("── p.") or (body and len(_READABLE.findall(ln)) / len(body) >= 0.9):
+                out.append(ln.replace("── p.", "### p.").replace(" ──", ""))
+    return "\n".join(out[:max_lines]) if len(out) > 1 else ""
+
+
+_downloading: set[str] = set()
+
+
+def fetch_candidate_files(cid: str) -> None:
+    """Download a candidate's attachments into the staging area (not indexed until approved)."""
+    with _lock:
+        cand = next((c for c in _load()["candidates"] if c["id"] == cid), None)
+        if not cand or not cand.get("attachments") or cid in _downloading:
+            return
+        _downloading.add(cid)
+    files, errors = [], []
+    try:
+        for n, att in enumerate(cand["attachments"]):
+            dest = PENDING / f"{cid}-{n}{Path(att['name']).suffix.lower()}"
+            try:
+                if not dest.exists():
+                    download_attachment(att, cand["url"], dest)
+                files.append({"name": att["name"], "file": dest.name})
+            except Exception as err:
+                errors.append(f"{att['name']}: {str(err)[:80]}")
+    finally:
+        _downloading.discard(cid)
+    with _lock:
+        st = _load()
+        for c in st["candidates"]:
+            if c["id"] == cid:
+                c["files"] = files
+                c["file_errors"] = errors
+        _save(st)
+
+
+def start_fetch_files(cids: list[str]) -> None:
+    def run():
+        for cid in cids:
+            fetch_candidate_files(cid)
+    threading.Thread(target=run, daemon=True).start()
+
+
+def candidate_status(cid: str) -> str:
+    return "downloading" if cid in _downloading else "idle"
+
+
 # ---------- board parsers ----------
 
 def parse_board(board: dict, doc: str) -> list[dict]:
@@ -184,10 +311,12 @@ def _triage(items: list[dict]) -> list[dict]:
 
 def _summarize_official(item: dict) -> dict:
     try:
-        body = page_text(fetch_text(item["url"]))
-        body = body[:6000]
+        doc = fetch_text(item["url"])
+        body = page_text(doc)[:6000]
+        atts = find_attachments(item["url"], doc)
     except Exception as err:  # keep the candidate; reviewer can still open the link
         return {**item, "summary": "", "body": "", "fetch_error": str(err)[:120]}
+    item = {**item, "attachments": atts}
     s = get_settings()
     out = chat(s.fast_model, [{"role": "system", "content": SUMMARIZE},
                               {"role": "user", "content": f"제목: {item['title']}\n\n{body[:4000]}"}], json_mode=True)
@@ -225,13 +354,15 @@ def scan(limit_per_board: int = 15) -> dict:
               "board": it["board"], "publisher": it["publisher"], "title": it["title"], "url": it["url"],
               "date": it["date"], "effective_date": it.get("effective_date"), "topic": it["topic"],
               "visa_types": it["visa_types"], "summary": it["summary"], "risks": [],
-              "body": it.get("body", ""), "fetch_error": it.get("fetch_error"), "proposed_at": now}
+              "body": it.get("body", ""), "fetch_error": it.get("fetch_error"), "proposed_at": now,
+              "attachments": it.get("attachments", [])}
              for it in fresh]
     with _lock:
         st = _load()
         st["candidates"] = cands + st["candidates"]
         st["last_scan"] = {"at": now, "boards": report}
         _save(st)
+    start_fetch_files([c["id"] for c in cands if c["attachments"]])
     return {"added": len(cands), "boards": report}
 
 
@@ -323,12 +454,23 @@ def _write_item(c: dict) -> Path:
         (folder / (dest.name + ".meta.yaml")).write_text(yaml.safe_dump(meta, allow_unicode=True), encoding="utf-8")
         return dest
     body = c.get("body") or c.get("summary") or ""
+    attached = attachment_excerpt(c)
+    if attached:  # the notice page is mostly site chrome; the rules are in the attachment (verbatim text)
+        body = attached
     if c["source_type"] == "community":
         body, _ = guard.mask_pii(body)  # stored masked (FR-014)
     dest = folder / f"{day}-{_slug(c['title'])}-{c['id']}.md"
     head = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False)
     summary = f"\n> 요약: {c['summary']}\n" if c.get("summary") else ""
     dest.write_text(f"---\n{head}---\n\n# {c['title']}\n{summary}\n{body}\n", encoding="utf-8")
+    for f in c.get("files") or []:  # the attached rules document itself is what AutoRAG must search
+        src = PENDING / f["file"]
+        if src.exists():
+            att = folder / f"{day}-{_slug(Path(f['name']).stem)}-{c['id']}{src.suffix}"
+            src.replace(att)
+            (folder / (att.name + ".meta.yaml")).write_text(
+                yaml.safe_dump({**meta, "title": Path(f["name"]).stem, "notice": dest.name}, allow_unicode=True),
+                encoding="utf-8")
     return dest
 
 

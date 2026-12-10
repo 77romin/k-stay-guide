@@ -41,10 +41,13 @@
         (m, n, u) => (nums.has(n) && (u || n.length >= 2)) ? `<mark>${m}</mark>` : m);
       const hits = (d.lines || []).filter((l) => l.hit);
       let html = "";
-      if (d.file) html += `<iframe src="${esc(d.file)}" title="첨부 파일" style="width:100%;height:70vh;border:0"></iframe>`;
+      const files = d.files || (d.raw ? [{ name: "원본 PDF", href: d.raw }] : []);
+      if (files.length) html += `<div class="vfiles">${files.map((f) => `<a class="btn sm" href="${esc(f.href)}" target="_blank" rel="noopener">📎 ${esc(f.name)} 원본 열기</a>`).join("")}</div>`;
+      if (d.note) html += `<p class="vnote">${esc(d.note)}</p>`;
       html += (d.lines || []).map((l) => `<div class="ln ${l.hit ? "hit" : ""} ${l.hit && l === hits[0] ? "first" : ""} ${l.hit && l === hits[hits.length - 1] ? "last" : ""}"><span class="no">${l.n}</span><span>${l.hit ? mark(l.text) : esc(l.text)}</span></div>`).join("");
+      html = html.replace(/<span>(── p\.(\d+) ──)<\/span>/g, '<span class="pg">p.$2</span>');
       $("vDoc").innerHTML = html || '<p class="empty" style="padding:0 24px">표시할 본문이 없습니다.</p>';
-      if (!hits.length && !d.file) $("vLegend").textContent = "하이라이트할 구절을 찾지 못했습니다 (전문 표시)";
+      if (!hits.length) $("vLegend").textContent = "하이라이트할 구절을 찾지 못했습니다 (전문 표시)";
       const first = $("vDoc").querySelector(".hit");
       if (first) first.scrollIntoView({ block: "center" });
     } catch (e) {

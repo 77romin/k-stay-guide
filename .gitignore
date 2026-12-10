@@ -41,3 +41,7 @@ data/corpus/
 # Collection inbox and approved archive (third-party content, never published)
 data/archive/
 data/collect_inbox/
+
+# Design-tool working files (taste-skill checks, browser profiles)
+.taste-skill/
+**/.taste-skill/

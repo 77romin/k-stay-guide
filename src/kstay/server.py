@@ -2,6 +2,7 @@
 
 import asyncio
 import os
+import re
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -13,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 from . import collector, pipeline
+from .config import ROOT
 from .retriever import RetrievalUnavailable
 
 
@@ -42,6 +44,8 @@ async def lifespan(_app):
 app = FastAPI(title="K-Stay Guide", lifespan=lifespan)
 WEB = Path(__file__).parent / "web"
 app.mount("/static", StaticFiles(directory=WEB), name="static")
+if (WEB / "landing" / "assets").is_dir():
+    app.mount("/assets", StaticFiles(directory=WEB / "landing" / "assets"), name="landing-assets")
 
 
 class AskRequest(BaseModel):
@@ -151,9 +155,21 @@ def evidence(mirror: str, start: int, end: int):
     if not mirror.split("/", 1)[0].startswith("official") or ".." in mirror:
         raise HTTPException(status_code=403, detail="only official evidence can be previewed")
     try:
-        return evidence_window(mirror, start, max(start, end))
+        out = evidence_window(mirror, start, max(start, end))
     except FileNotFoundError as err:
         raise HTTPException(status_code=404, detail="evidence not found") from err
+    # link the original document we hold: the PDF itself, or the attachment saved with an archived notice
+    name = mirror.rsplit("/", 1)[-1].removesuffix(".md")
+    cands = []
+    for folder in ("data/corpus/official", "data/archive/official"):
+        d = ROOT / folder
+        if (d / name).is_file() and name.lower().endswith(".pdf"):
+            cands.append(f"{folder}/{name}")
+        m = re.search(r"-([0-9a-f]{12})\.md$", name)
+        if m and d.is_dir():
+            cands += [f"{folder}/{f.name}" for f in d.glob(f"*-{m.group(1)}.pdf")]
+    out["files"] = [{"name": c.rsplit("/", 1)[-1], "href": f"/api/file?path={c}"} for c in dict.fromkeys(cands)]
+    return out
 
 
 @app.get("/api/preview")
@@ -175,20 +191,36 @@ def collect_preview(cid: str):
     cand = next((c for c in collector.inbox()["candidates"] if c["id"] == cid), None)
     if not cand:
         raise HTTPException(status_code=404, detail="candidate not found")
-    return pv.preview_candidate(cand)
+    if cand.get("attachments") and not cand.get("files"):
+        collector.start_fetch_files([cid])
+    return pv.preview_candidate(cand, collector.candidate_status(cid) == "downloading")
 
 
 @app.get("/api/collect/file/{cid}")
-def collect_file(cid: str):
-    cand = next((c for c in collector.inbox()["candidates"] if c["id"] == cid and c.get("file")), None)
-    if not cand:
+def collect_file(cid: str, n: int | None = None):
+    cand = next((c for c in collector.inbox()["candidates"] if c["id"] == cid), None)
+    files = (cand or {}).get("files") or []
+    name = files[n]["file"] if (cand and n is not None and 0 <= n < len(files)) else (cand or {}).get("file")
+    if not name or not (collector.PENDING / name).exists():
         raise HTTPException(status_code=404, detail="file not found")
-    return FileResponse(collector.PENDING / cand["file"], content_disposition_type="inline")
+    return FileResponse(collector.PENDING / name, content_disposition_type="inline")
+
+
+@app.get("/api/file")
+def stored_file(path: str):
+    """Serve a stored official document inline (corpus or approved archive), never community files."""
+    rel = path.lstrip("/")
+    if ".." in rel or not rel.startswith(("data/corpus/official/", "data/archive/official/")):
+        raise HTTPException(status_code=403, detail="not served")
+    f = ROOT / rel
+    if not f.is_file():
+        raise HTTPException(status_code=404, detail="not found")
+    return FileResponse(f, content_disposition_type="inline")
 
 
 @app.get("/api/health")
 def health():
-    from .config import get_settings
+    from .config import ROOT, get_settings
 
     s = get_settings()
     docs = len(list(s.official_dir.glob("*"))) if s.official_dir.exists() else 0

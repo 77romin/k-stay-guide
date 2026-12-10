@@ -63,6 +63,10 @@ def preview_path(path: str, start: int | None = None, end: int | None = None, hi
     if rel.startswith("data/corpus/official/") or file.suffix.lower() in (".pdf", ".hwp", ".hwpx", ".docx"):
         mirror = retriever._mirror_rel(rel)
         lines = retriever._mirror_lines(mirror) if mirror else []
+        if not lines:
+            from .collector import file_lines
+
+            lines = file_lines(file)
         side = file.with_name(file.name + ".meta.yaml")
         if side.exists():
             import yaml
@@ -86,16 +90,36 @@ def preview_path(path: str, start: int | None = None, end: int | None = None, hi
         summary = next((ln for ln in lines if ln.startswith("> 요약:")), "")
         if summary:
             out = build(lines, start, end, summary)
+    raw = f"/api/file?path={rel}" if file.suffix.lower() == ".pdf" else None
     return {"title": title, "path": rel, "platform": meta.get("platform"), "date": str(meta.get("date") or ""),
-            "url": None if meta.get("platform") in ("x", "threads") else meta.get("url"), **out}
+            "url": None if meta.get("platform") in ("x", "threads") else meta.get("url"), "raw": raw, **out}
 
 
-def preview_candidate(cand: dict) -> dict:
-    body = cand.get("body") or ""
-    if cand.get("source_type") == "community":
-        body = clean_community(body)
-    hint = " ".join([cand.get("summary") or "", cand.get("topic") or ""])
-    out = build(body.splitlines() or [cand.get("summary") or ""], hint=hint)
+def preview_candidate(cand: dict, downloading: bool = False) -> dict:
+    """Unapproved candidate: show the attached document (the real rules) when we have it, else the notice text."""
+    from .collector import PENDING, file_lines
+
+    hint = " ".join([cand.get("title") or "", cand.get("summary") or "", cand.get("topic") or ""])
+    lines: list[str] = []
+    files = cand.get("files") or []
+    for f in files:
+        lines.append(f"📎 {f['name']}")
+        lines.extend(file_lines(PENDING / f["file"]))
+    note = None
+    if not lines:
+        body = cand.get("body") or ""
+        if cand.get("source_type") == "community":
+            body = clean_community(body)
+        lines = body.splitlines() or [cand.get("summary") or ""]
+        if downloading:
+            note = "첨부 문서를 내려받는 중입니다. 잠시 뒤 다시 열면 첨부 본문이 보입니다."
+        elif cand.get("attachments") and not files:
+            note = "첨부 문서를 아직 받지 못해 게시글 본문을 보여 줍니다."
+    out = build(lines, hint=hint)
+    raw = [{"name": f["name"], "href": f"/api/collect/file/{cand['id']}?n={i}"} for i, f in enumerate(files)
+           if f["file"].endswith(".pdf")]
+    if cand.get("file"):
+        raw.append({"name": cand.get("title"), "href": f"/api/collect/file/{cand['id']}"})
     return {"title": cand.get("title"), "path": None, "platform": cand.get("platform"), "date": cand.get("date"),
             "url": None if cand.get("platform") in ("x", "threads") else cand.get("url"),
-            "file": f"/api/collect/file/{cand['id']}" if cand.get("file") else None, **out}
+            "files": raw, "note": note, **out}

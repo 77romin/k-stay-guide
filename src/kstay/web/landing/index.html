@@ -71,30 +71,41 @@
   @media (max-width: 639px) { .appwin { --win-h: 300px; } }
   /* the four steps */
   .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); margin-top: var(--s-7); }
-  .flow__step { background: #fff; border-radius: 16px; padding: var(--s-6) var(--s-5); min-height: clamp(260px, calc(100svh - 440px), 480px); display: flex; flex-direction: column; gap: var(--s-3); position: relative; }
+  .flow__step { background: #fff; border-radius: 16px; padding: var(--s-6) var(--s-5);  display: flex; flex-direction: column; gap: var(--s-3); position: relative; }
   .flow__step em { font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--p-accent); }
   .flow__step h3 { font-size: clamp(20px, 1.6vw, 26px); letter-spacing: -.02em; }
   .flow__step em { font-size: 13px; }
   .flow__step p { color: var(--p-muted); font-size: var(--t-small); }
-  .flow__step code { margin-top: auto; font-family: var(--font-mono); font-size: 12px; background: var(--p-surface); border-radius: 8px; padding: 6px 8px; }
+  .flow__out { margin-top: var(--s-3); background: var(--p-bg); border-radius: 12px; padding: var(--s-4); min-height: 150px; display: grid; align-content: start; gap: 8px; font-size: 13px; }
+  .flow__out span { font-family: var(--font-mono); font-size: 11px; color: #3f4550; }
+  .flow__out b { font-weight: 500; }
+  .flow__out .hl { color: var(--p-ink); font-style: normal; background: #fff3b0; border-radius: 4px; padding: 2px 4px; }
+  .flow__step code { font-family: var(--font-mono); font-size: 12px; background: var(--p-surface); border-radius: 8px; padding: 6px 8px; }
   @media (max-width: 1023px) { .flow { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 639px) { .flow { grid-template-columns: 1fr; } .flow__step { min-height: 0; } }
+  @media (max-width: 639px) { .flow { grid-template-columns: 1fr; } }
   /* evaluation figures on the dark band */
-  .figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-8) var(--s-5); margin-top: var(--s-8); }
+  .figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6) var(--s-5); margin-top: var(--s-6); }
+  .recall { margin: 0; align-self: end; } .recall svg { width: 100%; height: auto; display: block; }
+  .bars { margin-top: var(--s-6); display: grid; gap: var(--s-4); }
+  .bars__row { display: grid; grid-template-columns: minmax(120px, 220px) 1fr 56px; gap: var(--s-4); align-items: center; font-size: var(--t-small); }
+  .bars__track { height: 14px; border-radius: 99px; background: rgba(238,240,243,.1); overflow: hidden; }
+  .bars__track i { display: block; height: 100%; width: var(--v); border-radius: 99px; background: #8e8f92; }
+  .bars__row--k .bars__track i { background: var(--p-accent); }
+  .bars__row b { font-family: var(--font-mono); font-weight: 400; text-align: right; }
+  @media (max-width: 639px) { .bars__row { grid-template-columns: 1fr 48px; } .bars__track { grid-column: 1 / -1; grid-row: 2; } }
   .figs div { border-top: 1px solid rgba(238,240,243,.18); padding-top: var(--s-4); }
   .figs dt { font-size: var(--t-small); color: var(--muted); }
-  .figs dd { margin: 6px 0 0; font-size: clamp(40px, 5vw, 80px); letter-spacing: -.03em; line-height: 1.05; }
+  .figs dd { margin: 6px 0 0; font-size: var(--t-h2); letter-spacing: -.03em; line-height: 1.05; }
   .figs dd small { display: block; font-size: var(--t-small); letter-spacing: 0; color: var(--muted); margin-top: 6px; }
   @media (max-width: 639px) { .figs { grid-template-columns: 1fr 1fr; } }
-  .shot { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -30px rgba(11,12,14,.35); height: var(--shot-h, clamp(420px, calc(100svh - 220px), 680px)); }
+  .shot { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -30px rgba(11,12,14,.35); height: var(--shot-h, clamp(400px, calc(100svh - 320px), 600px)); }
   .shot img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 0 0); transition: transform .5s ease; }
   .shot:hover img { transform: scale(1.02); }
   @media (max-width: 1023px) { .shot { --shot-h: 380px; } }
   #why .wrap { min-height: calc(100svh - 200px); display: flex; flex-direction: column; justify-content: center; }
   #why .mo-wh__text { font-size: clamp(30px, 3.6vw, 56px); line-height: 1.25; max-width: 24ch; }
   .ticks { display: grid; gap: var(--s-3); margin-top: var(--s-5); padding: 0; list-style: none; }
-  .ticks li { padding-left: 22px; position: relative; }
-  .ticks li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--p-accent); }
+  .ticks li { padding-top: var(--s-3); border-top: 1px solid rgba(11,12,14,.12); }
 </style>
 </head>
 <body>
@@ -180,10 +191,10 @@
     <div class="wrap">
       <div class="grid">
         <div class="span-5"><h2 id="product-h">답변 화면. <span class="muted">결론 한 줄 아래에 근거 구절, 쪽수, 기준일이 붙습니다.</span></h2></div>
-        <p class="span-5 start-8 muted">같은 질문을 원문 그대로 검색하면 근거를 놓칩니다. Qwen이 만든 한국어 행정 질의로 검색하면 공식 문서의 해당 쪽을 찾습니다. 답변은 질문한 언어로만 나옵니다.</p>
+        <p class="span-7 start-6 t-lead">같은 질문을 원문 그대로 검색하면 근거를 놓칩니다. Qwen이 만든 한국어 행정 질의로 검색하면 공식 문서의 해당 쪽을 찾습니다. 답변은 질문한 언어로만 나옵니다.</p>
       </div>
       <div class="appwin" style="margin-top: var(--s-6)">
-        <div class="appwin__bar"><i></i><i></i><i></i><span>/app</span></div>
+        <div class="appwin__bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="appwin__view"><img src="assets/shots/qa-answer.png" alt="베트남어 질문에 20-30 giờ/tuần로 답하고 체류민원 매뉴얼 인용 4건을 단 K-Stay Guide 답변 화면" loading="lazy"></div>
       </div>
     </div>
@@ -193,10 +204,10 @@
     <div class="wrap">
       <div class="section-head"><h2 id="how-h">질문에서 근거 답변까지 네 단계. <span class="muted">단계마다 맡은 모델이 다릅니다.</span></h2></div>
       <div class="flow">
-        <article class="flow__step"><em>01</em><h3>언어 감지와 한국어 질의</h3><p>베트남어, 영어, 중국어, 한국어 질문을 한국 행정 용어로 바꿉니다.</p><code>qwen3.8-flash</code></article>
-        <article class="flow__step"><em>02</em><h3>공식 문서 검색</h3><p>매뉴얼 2권, 비자 내비게이터, 법령 6개와 승인된 아카이브를 찾습니다.</p><code>AutoRAG Agent 2.x</code></article>
-        <article class="flow__step"><em>03</em><h3>근거 기반 답변</h3><p>찾은 구절만으로 답하고 인용마다 쪽수와 기준일을 붙입니다.</p><code>qwen3.7-plus</code></article>
-        <article class="flow__step"><em>04</em><h3>경험담 요약</h3><p>커뮤니티 글은 가명과 개인정보 가림을 거쳐 비공식으로 따로 보여 줍니다.</p><code>qwen3.8-flash</code></article>
+        <article class="flow__step"><em>01</em><h3>언어 감지와 한국어 질의</h3><p>베트남어, 영어, 중국어, 한국어 질문을 한국 행정 용어로 바꿉니다.</p><code>qwen3.8-flash</code><div class="panel flow__out"><span>VI</span>Visa D-2 được làm thêm bao nhiêu giờ mỗi tuần?<span>→ KO</span><b>D-2 비자 시간제취업 허용 시간 주당</b></div></article>
+        <article class="flow__step"><em>02</em><h3>공식 문서 검색</h3><p>매뉴얼 2권, 비자 내비게이터, 법령 6개와 승인된 아카이브를 찾습니다.</p><code>AutoRAG Agent 2.x</code><div class="panel flow__out"><span>dense + BM25</span><b>체류민원 자격별 안내 매뉴얼 · p.3</b><b>체류민원 자격별 안내 매뉴얼 · p.15</b><b>체류민원 자격별 안내 매뉴얼 · p.17</b></div></article>
+        <article class="flow__step"><em>03</em><h3>근거 기반 답변</h3><p>찾은 구절만으로 답하고 인용마다 쪽수와 기준일을 붙입니다.</p><code>qwen3.7-plus</code><div class="panel flow__out"><span>Tiếng Việt</span><b style="font-size:22px">20-30 giờ/tuần</b><span>기준일 2026-12-04 · <i class="hl">근거 [2]</i></span></div></article>
+        <article class="flow__step"><em>04</em><h3>경험담 요약</h3><p>커뮤니티 글은 가명과 개인정보 가림을 거쳐 비공식으로 따로 보여 줍니다.</p><code>qwen3.8-flash</code><div class="panel flow__out"><span>Reddit · 참여자 A</span><b>비공식 경험담</b><span>Threads · 참여자 B</span><b>공식 규정이 우선</b></div></article>
       </div>
     </div>
   </section>
@@ -226,9 +237,23 @@
 
   <section class="section ground-inverse" id="eval" aria-labelledby="eval-h" style="--h: 1">
     <div class="wrap">
-      <div class="section-head"><h2 id="eval-h">4개 언어 30문항 평가. <span class="muted">같은 AutoRAG 색인으로 질문 원문 검색과 비교했습니다.</span></h2></div>
+      <div class="grid">
+        <div class="span-5"><h2 id="eval-h">4개 언어 30문항 평가. <span class="muted">같은 AutoRAG 색인으로 질문 원문 검색과 비교했습니다.</span></h2></div>
+        <figure class="span-7 start-6 recall" data-visual>
+          <svg viewBox="0 0 700 220" role="img" aria-label="recall@5 비교: 질문 원문 그대로 검색 0.15, Qwen 한국어 행정 질의 0.50">
+            <text x="0" y="40" fill="#8e8f92" font-size="15">질문 원문 그대로 검색</text>
+            <rect x="0" y="56" width="700" height="28" rx="14" fill="#17181a"/>
+            <rect x="0" y="56" width="105" height="28" rx="14" fill="#8e8f92"/>
+            <text x="700" y="40" fill="#eef0f3" font-size="15" text-anchor="end" font-family="JetBrains Mono, monospace">0.15</text>
+            <text x="0" y="150" fill="#eef0f3" font-size="15">Qwen 한국어 행정 질의</text>
+            <rect x="0" y="166" width="700" height="28" rx="14" fill="#17181a"/>
+            <rect x="0" y="166" width="350" height="28" rx="14" fill="#1f2de6"/>
+            <text x="700" y="150" fill="#eef0f3" font-size="15" text-anchor="end" font-family="JetBrains Mono, monospace">0.50</text>
+          </svg>
+        </figure>
+      </div>
       <dl class="figs">
-        <div><dt>recall@5</dt><dd>0.15 → 0.50<small>Qwen 한국어 질의로 3.3배</small></dd></div>
+        <div><dt>recall@5 개선</dt><dd>3.3배<small>0.15에서 0.50으로</small></dd></div>
         <div><dt>답변 정확도</dt><dd>0.85<small>qwen3.8-max 채점</small></dd></div>
         <div><dt>범위 밖 질문 거절</dt><dd>1.00<small>근거 없으면 1345 안내</small></dd></div>
         <div><dt>같은 언어로 답변</dt><dd>1.00<small>질문 언어 유지</small></dd></div>
@@ -241,8 +266,7 @@
   <section class="section" id="sources" aria-labelledby="sources-h" style="--h: 1">
     <div class="wrap">
       <div class="grid">
-        <div class="span-7"><div class="shot" style="--pos: 0 0"><img src="assets/shots/collect-desktop.png" alt="하이코리아와 법무부 새 공지를 제안하고 승인을 기다리는 K-Stay Guide 수집함 화면" loading="lazy"></div></div>
-        <div class="span-5 start-8">
+        <div class="span-5">
           <h2 id="sources-h">반자동 수집함. <span class="muted">새 공지는 사람이 승인한 뒤에만 색인에 들어갑니다.</span></h2>
           <ul class="ticks">
             <li>매일 08:00 하이코리아와 법무부 새 공지 제안</li>
@@ -251,6 +275,7 @@
             <li>공식 규정과 다르면 공식 규정이 우선</li>
           </ul>
         </div>
+        <div class="span-7 start-6"><div class="shot" style="--pos: 0 0"><img src="assets/shots/collect-desktop.png" alt="하이코리아와 법무부 새 공지를 제안하고 승인을 기다리는 K-Stay Guide 수집함 화면" loading="lazy"></div></div>
       </div>
     </div>
   </section>
@@ -258,7 +283,7 @@
   <section class="section" id="faq" aria-labelledby="faq-h" style="--h: 1">
     <div class="wrap">
       <div class="grid">
-        <div class="span-4"><h2 id="faq-h">자주 묻는 질문</h2></div>
+        <div class="span-5"><h2 id="faq-h">자주 묻는 질문</h2></div>
         <div class="faq span-7 start-6">
           <div class="faq__item"><h3>어떤 언어로 물을 수 있나요?</h3><p>베트남어, 영어, 중국어, 한국어입니다. 답변은 질문한 언어로 나옵니다.</p></div>
           <div class="faq__item"><h3>답변의 근거는 무엇인가요?</h3><p>하이코리아 매뉴얼 2권, 비자 내비게이터, 법령 6개, 그리고 승인된 아카이브 공지입니다.</p></div>
