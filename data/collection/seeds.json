@@ -1,0 +1,704 @@
+[
+  {
+    "id": "hikorea-manual",
+    "title": "체류자격별 통합 안내 매뉴얼 및 수정 이력",
+    "publisher": "법무부 하이코리아",
+    "topic": "visa_and_stay",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "visa_types": [
+      "E-9",
+      "D-2",
+      "common"
+    ],
+    "license": "KOGL-4",
+    "url": "https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1"
+  },
+  {
+    "id": "visa-navigator-ko",
+    "title": "비자 내비게이터 국문 배포 게시물",
+    "publisher": "법무부",
+    "topic": "stay",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "KOGL-4",
+    "url": "https://www.immigration.go.kr/bbs/immigration/47/566047/artclView.do"
+  },
+  {
+    "id": "visa-navigator-en",
+    "title": "비자 내비게이터 영문 배포 파일",
+    "publisher": "법무부",
+    "topic": "stay",
+    "jurisdiction": "KR",
+    "language": "en",
+    "license": "needs_review",
+    "url": "https://www.immigration.go.kr/bbs/moj/182/454077/download.do"
+  },
+  {
+    "id": "manual-catalog",
+    "title": "체류자격별 통합 안내 매뉴얼 공공데이터 메타데이터",
+    "publisher": "법무부 공공데이터포털",
+    "topic": "catalog",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "metadata_only",
+    "url": "https://www.data.go.kr/catalog/15161312/fileData.json"
+  },
+  {
+    "id": "eps-procedures",
+    "title": "고용허가제 절차 안내",
+    "publisher": "고용노동부 EPS",
+    "topic": "employment",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://www.eps.go.kr/eo/process.eo"
+  },
+  {
+    "id": "eps-workplace",
+    "title": "외국인 고용 절차 사업장 변경 안내",
+    "publisher": "고용노동부 EPS",
+    "topic": "employment",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://www.eps.go.kr/eo/EmployJobProc.eo?natNm=kr&tabGb=05"
+  },
+  {
+    "id": "moel-workplace-faq",
+    "title": "사업장변경 절차 FAQ",
+    "publisher": "고용노동부 고객상담센터",
+    "topic": "employment",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://1350.moel.go.kr/home/hp/data/faqView.do?faq_idx=1000000684"
+  },
+  {
+    "id": "moel-workplace-policy",
+    "title": "외국인근로자 사업장 변경제도",
+    "publisher": "고용노동부",
+    "topic": "employment",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://www.moel.go.kr/policyitrd/policyItrdView.do?policy_itrd_sn=248"
+  },
+  {
+    "id": "work24-workplace",
+    "title": "사업장 변경 제도",
+    "publisher": "고용24",
+    "topic": "employment",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000339&systCnntId=CI00002290&systId=SI00000446"
+  },
+  {
+    "id": "study-employment-ko",
+    "title": "외국인유학생 취업관련 정보",
+    "publisher": "국립국제교육원 Study in Korea",
+    "topic": "student_employment",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://www.studyinkorea.go.kr/public/res/guide/employment_ko.pdf"
+  },
+  {
+    "id": "study-employment-alt",
+    "title": "외국인유학생 취업 안내 별도 배포 경로",
+    "publisher": "국립국제교육원 Study in Korea",
+    "topic": "student_employment",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://www.studyinkorea.go.kr/public/new/res/guide/employment.pdf"
+  },
+  {
+    "id": "vn-d2",
+    "title": "유학비자 D-2 D-4 사증 안내",
+    "publisher": "주베트남 대한민국 대사관",
+    "topic": "visa_issuance",
+    "jurisdiction": "VN-Hanoi-consular",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://overseas.mofa.go.kr/vn-ko/brd/m_2198/view.do?page=1&seq=1343485"
+  },
+  {
+    "id": "vn-processing",
+    "title": "사증 심사 소요기간 안내",
+    "publisher": "주베트남 대한민국 대사관",
+    "topic": "visa_issuance",
+    "jurisdiction": "VN-Hanoi-consular",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://overseas.mofa.go.kr/vn-ko/brd/m_2197/view.do?page=1&seq=1345253"
+  },
+  {
+    "id": "np-d2",
+    "title": "유학사증 안내",
+    "publisher": "주네팔 대한민국 대사관",
+    "topic": "visa_issuance",
+    "jurisdiction": "NP-consular",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://overseas.mofa.go.kr/np-ko/brd/m_1730/view.do?seq=1344357"
+  },
+  {
+    "id": "gov24-workplace",
+    "title": "외국인근로자의 사업장 변경신청",
+    "publisher": "정부24 고용노동부",
+    "topic": "employment",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14900000375"
+  },
+  {
+    "id": "easylaw-student",
+    "title": "외국인유학생 생활법령 안내",
+    "publisher": "법제처 생활법령정보",
+    "topic": "legal_explanation",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=3&cciNo=6&cnpClsNo=1&csmSeq=2853"
+  },
+  {
+    "id": "law-api-catalog",
+    "title": "법제처 현행법령 본문 조회 API 안내",
+    "publisher": "법제처 공공데이터포털",
+    "topic": "catalog",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "metadata_only",
+    "url": "https://www.data.go.kr/data/15057358/openapi.do"
+  },
+  {
+    "id": "kogl-terms",
+    "title": "공공누리 유형별 이용조건",
+    "publisher": "한국문화정보원 공공누리",
+    "topic": "license_evidence",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "reference_only",
+    "url": "https://www.kogl.or.kr/info/license.do"
+  },
+  {
+    "id": "immigration-stat-2024",
+    "title": "2024 출입국외국인정책 통계연보",
+    "publisher": "법무부",
+    "topic": "statistics",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://mojhome.moj.go.kr/bbs/immigration/228/484789/download.do"
+  },
+  {
+    "id": "law-immigration",
+    "title": "출입국관리법",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/법령/출입국관리법"
+  },
+  {
+    "id": "law-immigration-decree",
+    "title": "출입국관리법 시행령",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/법령/출입국관리법시행령"
+  },
+  {
+    "id": "law-immigration-rule",
+    "title": "출입국관리법 시행규칙",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/법령/출입국관리법시행규칙"
+  },
+  {
+    "id": "law-employment",
+    "title": "외국인근로자의 고용 등에 관한 법률",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률"
+  },
+  {
+    "id": "law-employment-decree",
+    "title": "외국인근로자의 고용 등에 관한 법률 시행령",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률시행령"
+  },
+  {
+    "id": "law-employment-rule",
+    "title": "외국인근로자의 고용 등에 관한 법률 시행규칙",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률시행규칙"
+  },
+  {
+    "id": "hikorea-manual-attachment-25",
+    "title": "261106 사증민원 자격별 안내 매뉴얼.hwp",
+    "publisher": "법무부 하이코리아",
+    "topic": "visa_and_stay",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "visa_types": [
+      "E-9",
+      "D-2",
+      "common"
+    ],
+    "license": "KOGL-4",
+    "url": "https://www.hikorea.go.kr/fileNewExistsChkAjax.ptspec=pt&dir=ntc&apndFileNm=261106+%EC%82%AC%EC%A6%9D%EB%AF%BC%EC%9B%90+%EC%9E%90%EA%B2%A9%EB%B3%84+%EC%95%88%EB%82%B4+%EB%A7%A4%EB%89%B4%EC%96%BC%5B20261116143311534%5D.hwp&oriFileNm=261106+%EC%82%AC%EC%A6%9D%EB%AF%BC%EC%9B%90+%EC%9E%90%EA%B2%A9%EB%B3%84+%EC%95%88%EB%82%B4+%EB%A7%A4%EB%89%B4%EC%96%BC.hwp&NTCCTT_SEQ=1062&BBS_SEQ=1&BBS_GB_CD=BS10&APND_SEQ=544&BBS_SKIN=NORMAL",
+    "discovered_from": "https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1",
+    "expected_attachment": true
+  },
+  {
+    "id": "hikorea-manual-attachment-26",
+    "title": "261204 체류민원 자격별 안내 매뉴얼.hwp",
+    "publisher": "법무부 하이코리아",
+    "topic": "visa_and_stay",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "visa_types": [
+      "E-9",
+      "D-2",
+      "common"
+    ],
+    "license": "KOGL-4",
+    "url": "https://www.hikorea.go.kr/fileNewExistsChkAjax.ptspec=pt&dir=ntc&apndFileNm=261204+%EC%B2%B4%EB%A5%98%EB%AF%BC%EC%9B%90+%EC%9E%90%EA%B2%A9%EB%B3%84+%EC%95%88%EB%82%B4+%EB%A7%A4%EB%89%B4%EC%96%BC%5B20261204092123806%5D.hwp&oriFileNm=261204+%EC%B2%B4%EB%A5%98%EB%AF%BC%EC%9B%90+%EC%9E%90%EA%B2%A9%EB%B3%84+%EC%95%88%EB%82%B4+%EB%A7%A4%EB%89%B4%EC%96%BC.hwp&NTCCTT_SEQ=1062&BBS_SEQ=1&BBS_GB_CD=BS10&APND_SEQ=546&BBS_SKIN=NORMAL",
+    "discovered_from": "https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1",
+    "expected_attachment": true
+  },
+  {
+    "id": "hikorea-manual-attachment-27",
+    "title": "261204 사증.체류 민원 자격별 안내 매뉴얼 수정 이력.hwp",
+    "publisher": "법무부 하이코리아",
+    "topic": "visa_and_stay",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "visa_types": [
+      "E-9",
+      "D-2",
+      "common"
+    ],
+    "license": "KOGL-4",
+    "url": "https://www.hikorea.go.kr/fileNewExistsChkAjax.ptspec=pt&dir=ntc&apndFileNm=261204+%EC%82%AC%EC%A6%9D.%EC%B2%B4%EB%A5%98+%EB%AF%BC%EC%9B%90+%EC%9E%90%EA%B2%A9%EB%B3%84+%EC%95%88%EB%82%B4+%EB%A7%A4%EB%89%B4%EC%96%BC+%EC%88%98%EC%A0%95+%EC%9D%B4%EB%A0%A5%5B20261204092123807%5D.hwp&oriFileNm=261204+%EC%82%AC%EC%A6%9D.%EC%B2%B4%EB%A5%98+%EB%AF%BC%EC%9B%90+%EC%9E%90%EA%B2%A9%EB%B3%84+%EC%95%88%EB%82%B4+%EB%A7%A4%EB%89%B4%EC%96%BC+%EC%88%98%EC%A0%95+%EC%9D%B4%EB%A0%A5.hwp&NTCCTT_SEQ=1062&BBS_SEQ=1&BBS_GB_CD=BS10&APND_SEQ=547&BBS_SKIN=NORMAL",
+    "discovered_from": "https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1",
+    "expected_attachment": true
+  },
+  {
+    "id": "vn-d2-attachment-28",
+    "title": "1. 유학, 어학연수 비자 신청자 작성자료.pdf",
+    "publisher": "주베트남 대한민국 대사관",
+    "topic": "visa_issuance",
+    "jurisdiction": "VN-Hanoi-consular",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://overseas.mofa.go.kr/vn-ko/brd/m_2198/down.do?brd_id=14995&seq=1343485&data_tp=A&file_seq=1",
+    "discovered_from": "https://overseas.mofa.go.kr/vn-ko/brd/m_2198/view.do?page=1&seq=1343485",
+    "expected_attachment": true
+  },
+  {
+    "id": "vn-d2-attachment-29",
+    "title": "2. 유학비자 구비서류 안내.pdf",
+    "publisher": "주베트남 대한민국 대사관",
+    "topic": "visa_issuance",
+    "jurisdiction": "VN-Hanoi-consular",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://overseas.mofa.go.kr/vn-ko/brd/m_2198/down.do?brd_id=14995&seq=1343485&data_tp=A&file_seq=2",
+    "discovered_from": "https://overseas.mofa.go.kr/vn-ko/brd/m_2198/view.do?page=1&seq=1343485",
+    "expected_attachment": true
+  },
+  {
+    "id": "vn-d2-attachment-30",
+    "title": "3-1. 사증발급신청서(일반) KR-VN.pdf",
+    "publisher": "주베트남 대한민국 대사관",
+    "topic": "visa_issuance",
+    "jurisdiction": "VN-Hanoi-consular",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://overseas.mofa.go.kr/vn-ko/brd/m_2198/down.do?brd_id=14995&seq=1343485&data_tp=A&file_seq=3",
+    "discovered_from": "https://overseas.mofa.go.kr/vn-ko/brd/m_2198/view.do?page=1&seq=1343485",
+    "expected_attachment": true
+  },
+  {
+    "id": "vn-d2-attachment-31",
+    "title": "3-2. 사증발급신청서(일반) KR-VN.docx",
+    "publisher": "주베트남 대한민국 대사관",
+    "topic": "visa_issuance",
+    "jurisdiction": "VN-Hanoi-consular",
+    "language": "ko",
+    "license": "needs_review",
+    "url": "https://overseas.mofa.go.kr/vn-ko/brd/m_2198/down.do?brd_id=14995&seq=1343485&data_tp=A&file_seq=4",
+    "discovered_from": "https://overseas.mofa.go.kr/vn-ko/brd/m_2198/view.do?page=1&seq=1343485",
+    "expected_attachment": true
+  },
+  {
+    "id": "law-immigration-print",
+    "title": "출입국관리법",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?lsiSeq=290729&ancYnChk=0&efGubun=Y&joAllCheck=Y&joEfOutPutYn=off&bylChaChk=N",
+    "discovered_from": "https://www.law.go.kr/법령/출입국관리법"
+  },
+  {
+    "id": "law-immigration-decree-print",
+    "title": "출입국관리법 시행령",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?lsiSeq=292177&ancYnChk=0&efGubun=Y&joAllCheck=Y&joEfOutPutYn=off&bylChaChk=N",
+    "discovered_from": "https://www.law.go.kr/법령/출입국관리법시행령"
+  },
+  {
+    "id": "law-immigration-rule-print",
+    "title": "출입국관리법 시행규칙",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?lsiSeq=291289&ancYnChk=0&efGubun=Y&joAllCheck=Y&joEfOutPutYn=off&bylChaChk=N",
+    "discovered_from": "https://www.law.go.kr/법령/출입국관리법시행규칙"
+  },
+  {
+    "id": "law-employment-print",
+    "title": "외국인근로자의 고용 등에 관한 법률",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?lsiSeq=286817&ancYnChk=0&efGubun=Y&joAllCheck=Y&joEfOutPutYn=off&bylChaChk=N",
+    "discovered_from": "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률"
+  },
+  {
+    "id": "law-employment-decree-print",
+    "title": "외국인근로자의 고용 등에 관한 법률 시행령",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?lsiSeq=244037&ancYnChk=0&efGubun=Y&joAllCheck=Y&joEfOutPutYn=off&bylChaChk=N",
+    "discovered_from": "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률시행령"
+  },
+  {
+    "id": "law-employment-rule-print",
+    "title": "외국인근로자의 고용 등에 관한 법률 시행규칙",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?lsiSeq=271599&ancYnChk=0&efGubun=Y&joAllCheck=Y&joEfOutPutYn=off&bylChaChk=N",
+    "discovered_from": "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률시행규칙"
+  },
+  {
+    "id": "law-immigration-pdf",
+    "title": "출입국관리법",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?lsiSeq=290729&ancYnChk=0&efGubun=Y&efYd=20261002&joAllCheck=Y&joEfOutPutYn=on&bylChaChk=N&mokChaChk=N",
+    "discovered_from": "https://www.law.go.kr/법령/출입국관리법",
+    "source_effective_date": "20261002"
+  },
+  {
+    "id": "law-immigration-decree-pdf",
+    "title": "출입국관리법 시행령",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?lsiSeq=292177&ancYnChk=0&efGubun=Y&efYd=20261203&joAllCheck=Y&joEfOutPutYn=on&bylChaChk=N&mokChaChk=N",
+    "discovered_from": "https://www.law.go.kr/법령/출입국관리법시행령",
+    "source_effective_date": "20261203"
+  },
+  {
+    "id": "law-immigration-rule-pdf",
+    "title": "출입국관리법 시행규칙",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?lsiSeq=291289&ancYnChk=0&efGubun=Y&efYd=20261023&joAllCheck=Y&joEfOutPutYn=on&bylChaChk=N&mokChaChk=N",
+    "discovered_from": "https://www.law.go.kr/법령/출입국관리법시행규칙",
+    "source_effective_date": "20261023"
+  },
+  {
+    "id": "law-employment-pdf",
+    "title": "외국인근로자의 고용 등에 관한 법률",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?lsiSeq=286817&ancYnChk=0&efGubun=Y&efYd=20261210&joAllCheck=Y&joEfOutPutYn=on&bylChaChk=N&mokChaChk=N",
+    "discovered_from": "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률",
+    "source_effective_date": "20261210"
+  },
+  {
+    "id": "law-employment-decree-pdf",
+    "title": "외국인근로자의 고용 등에 관한 법률 시행령",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?lsiSeq=244037&ancYnChk=0&efGubun=Y&efYd=20230203&joAllCheck=Y&joEfOutPutYn=on&bylChaChk=N&mokChaChk=N",
+    "discovered_from": "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률시행령",
+    "source_effective_date": "20230203"
+  },
+  {
+    "id": "law-employment-rule-pdf",
+    "title": "외국인근로자의 고용 등에 관한 법률 시행규칙",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?lsiSeq=271599&ancYnChk=0&efGubun=Y&efYd=20250602&joAllCheck=Y&joEfOutPutYn=on&bylChaChk=N&mokChaChk=N",
+    "discovered_from": "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률시행규칙",
+    "source_effective_date": "20250602"
+  },
+  {
+    "id": "hikorea-manual-attachment-25-post",
+    "title": "261106 사증민원 자격별 안내 매뉴얼.hwp",
+    "publisher": "법무부 하이코리아",
+    "topic": "visa_and_stay",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "visa_types": [
+      "E-9",
+      "D-2",
+      "common"
+    ],
+    "license": "KOGL-4",
+    "url": "https://www.hikorea.go.kr/fileNewExistsChkAjax.pt",
+    "discovered_from": "https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1",
+    "expected_attachment": true,
+    "post_form": {}
+  },
+  {
+    "id": "hikorea-manual-attachment-26-post",
+    "title": "261204 체류민원 자격별 안내 매뉴얼.hwp",
+    "publisher": "법무부 하이코리아",
+    "topic": "visa_and_stay",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "visa_types": [
+      "E-9",
+      "D-2",
+      "common"
+    ],
+    "license": "KOGL-4",
+    "url": "https://www.hikorea.go.kr/fileNewExistsChkAjax.pt",
+    "discovered_from": "https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1",
+    "expected_attachment": true,
+    "post_form": {}
+  },
+  {
+    "id": "hikorea-manual-attachment-27-post",
+    "title": "261204 사증.체류 민원 자격별 안내 매뉴얼 수정 이력.hwp",
+    "publisher": "법무부 하이코리아",
+    "topic": "visa_and_stay",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "visa_types": [
+      "E-9",
+      "D-2",
+      "common"
+    ],
+    "license": "KOGL-4",
+    "url": "https://www.hikorea.go.kr/fileNewExistsChkAjax.pt",
+    "discovered_from": "https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1",
+    "expected_attachment": true,
+    "post_form": {}
+  },
+  {
+    "id": "law-immigration-body",
+    "title": "출입국관리법",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=290729&efYd=20261002&efYn=Y&ancYnChk=0&chrClsCd=010202&nwJoYnInfo=Y",
+    "discovered_from": "https://www.law.go.kr/법령/출입국관리법",
+    "source_effective_date": "20261002"
+  },
+  {
+    "id": "law-immigration-decree-body",
+    "title": "출입국관리법 시행령",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=292177&efYd=20261203&efYn=Y&ancYnChk=0&chrClsCd=010202&nwJoYnInfo=Y",
+    "discovered_from": "https://www.law.go.kr/법령/출입국관리법시행령",
+    "source_effective_date": "20261203"
+  },
+  {
+    "id": "law-immigration-rule-body",
+    "title": "출입국관리법 시행규칙",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=291289&efYd=20261023&efYn=Y&ancYnChk=0&chrClsCd=010202&nwJoYnInfo=Y",
+    "discovered_from": "https://www.law.go.kr/법령/출입국관리법시행규칙",
+    "source_effective_date": "20261023"
+  },
+  {
+    "id": "law-employment-body",
+    "title": "외국인근로자의 고용 등에 관한 법률",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=286817&efYd=20261210&efYn=Y&ancYnChk=0&chrClsCd=010202&nwJoYnInfo=Y",
+    "discovered_from": "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률",
+    "source_effective_date": "20261210"
+  },
+  {
+    "id": "law-employment-decree-body",
+    "title": "외국인근로자의 고용 등에 관한 법률 시행령",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=244037&efYd=20230203&efYn=Y&ancYnChk=0&chrClsCd=010202&nwJoYnInfo=Y",
+    "discovered_from": "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률시행령",
+    "source_effective_date": "20230203"
+  },
+  {
+    "id": "law-employment-rule-body",
+    "title": "외국인근로자의 고용 등에 관한 법률 시행규칙",
+    "publisher": "법제처 국가법령정보센터",
+    "topic": "statute",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "license": "statute_text_article7",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=271599&efYd=20250602&efYn=Y&ancYnChk=0&chrClsCd=010202&nwJoYnInfo=Y",
+    "discovered_from": "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률시행규칙",
+    "source_effective_date": "20250602"
+  },
+  {
+    "id": "hikorea-download-544",
+    "title": "261106 사증민원 자격별 안내 매뉴얼.hwp",
+    "publisher": "법무부 하이코리아",
+    "topic": "visa_and_stay",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "visa_types": [
+      "E-9",
+      "D-2",
+      "common"
+    ],
+    "license": "KOGL-4",
+    "url": "https://www.hikorea.go.kr/fileNewExistsChkAjax.pt",
+    "post_form": {
+      "spec": "pt",
+      "dir": "ntc",
+      "apndFileNm": "261106 사증민원 자격별 안내 매뉴얼[20261116143311534].hwp",
+      "oriFileNm": "261106 사증민원 자격별 안내 매뉴얼.hwp",
+      "NTCCTT_SEQ": "1062",
+      "BBS_SEQ": "1",
+      "BBS_GB_CD": "BS10",
+      "APND_SEQ": "544",
+      "BBS_SKIN": "NORMAL"
+    },
+    "discovered_from": "https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1",
+    "expected_attachment": true
+  },
+  {
+    "id": "hikorea-download-546",
+    "title": "261204 체류민원 자격별 안내 매뉴얼.hwp",
+    "publisher": "법무부 하이코리아",
+    "topic": "visa_and_stay",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "visa_types": [
+      "E-9",
+      "D-2",
+      "common"
+    ],
+    "license": "KOGL-4",
+    "url": "https://www.hikorea.go.kr/fileNewExistsChkAjax.pt",
+    "post_form": {
+      "spec": "pt",
+      "dir": "ntc",
+      "apndFileNm": "261204 체류민원 자격별 안내 매뉴얼[20261204092123806].hwp",
+      "oriFileNm": "261204 체류민원 자격별 안내 매뉴얼.hwp",
+      "NTCCTT_SEQ": "1062",
+      "BBS_SEQ": "1",
+      "BBS_GB_CD": "BS10",
+      "APND_SEQ": "546",
+      "BBS_SKIN": "NORMAL"
+    },
+    "discovered_from": "https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1",
+    "expected_attachment": true
+  },
+  {
+    "id": "hikorea-download-547",
+    "title": "261204 사증.체류 민원 자격별 안내 매뉴얼 수정 이력.hwp",
+    "publisher": "법무부 하이코리아",
+    "topic": "visa_and_stay",
+    "jurisdiction": "KR",
+    "language": "ko",
+    "visa_types": [
+      "E-9",
+      "D-2",
+      "common"
+    ],
+    "license": "KOGL-4",
+    "url": "https://www.hikorea.go.kr/fileNewExistsChkAjax.pt",
+    "post_form": {
+      "spec": "pt",
+      "dir": "ntc",
+      "apndFileNm": "261204 사증.체류 민원 자격별 안내 매뉴얼 수정 이력[20261204092123807].hwp",
+      "oriFileNm": "261204 사증.체류 민원 자격별 안내 매뉴얼 수정 이력.hwp",
+      "NTCCTT_SEQ": "1062",
+      "BBS_SEQ": "1",
+      "BBS_GB_CD": "BS10",
+      "APND_SEQ": "547",
+      "BBS_SKIN": "NORMAL"
+    },
+    "discovered_from": "https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1",
+    "expected_attachment": true
+  }
+]

@@ -29,3 +29,6 @@ chroma/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Community snapshots (third-party content; never publish)
+data/community/
