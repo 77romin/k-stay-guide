@@ -88,6 +88,44 @@ def ask(req: AskRequest):
         return JSONResponse(status_code=503, content={"error": "retrieval_unavailable"})
 
 
+@app.post("/api/ask/stream")
+def ask_stream(req: AskRequest):
+    """Fast answer first (event: draft), then AutoRAG Agent progress, then the refined answer (event: final)."""
+    import json as _json
+    import queue
+    import threading
+
+    q: queue.Queue = queue.Queue()
+
+    def emit(kind: str, data) -> None:
+        q.put(f"event: {kind}\ndata: {_json.dumps(data, ensure_ascii=False)}\n\n")
+
+    def work() -> None:
+        try:
+            draft = pipeline.ask(req.question, req.visa_type, req.with_community, "fast", defer_community=True)
+            emit("draft", draft)
+            if draft.get("status") in ("answered", "not_found") and req.mode != "fast":
+                final = pipeline.refine(req.question, req.visa_type, draft,
+                                        on_event=lambda k, t: emit("progress", {"kind": k, "text": t}))
+                emit("final", final)
+        except RetrievalUnavailable:
+            emit("error", {"error": "retrieval_unavailable"})
+        except Exception as err:  # the fast answer is already on screen; report, do not crash the stream
+            emit("error", {"error": str(err)[:200]})
+        finally:
+            q.put(None)
+
+    threading.Thread(target=work, daemon=True).start()
+
+    def gen():
+        while (item := q.get()) is not None:
+            yield item
+
+    from fastapi.responses import StreamingResponse
+
+    return StreamingResponse(gen(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+
+
 class PasteRequest(BaseModel):
     text: str = Field(min_length=20, max_length=20000)
     url: str | None = Field(default=None, max_length=500)

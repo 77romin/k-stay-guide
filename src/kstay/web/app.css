@@ -273,3 +273,11 @@ textarea.field { min-height: 96px; resize: vertical; }
 .viewer .panel { width: min(920px, 100vw); }
 
 .brand .logo { width: 32px; height: 32px; border-radius: 8px; flex: none; }
+
+.refine { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; padding: 10px 14px; border-radius: 12px; font-size: 14px; }
+.refine.run { background: #eef0ff; color: #1f2de6; }
+.refine.done { background: #e9f7ef; color: #146c43; }
+.refine .ico { width: 16px; height: 16px; flex: none; display: grid; place-items: center; font-weight: 700; }
+.refine.run .ico { border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .refine.run .ico { animation: none; } }

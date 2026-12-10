@@ -103,7 +103,7 @@ def _retrieve(query: str, mode: str):
 
 
 def ask(question: str, visa_type: str | None = None, with_community: bool = True,
-        mode: str = "fast") -> dict:
+        mode: str = "fast", defer_community: bool = False) -> dict:
     t0 = time.monotonic()
     timings: dict[str, int] = {}
     question = (question or "").strip()
@@ -169,6 +169,7 @@ def ask(question: str, visa_type: str | None = None, with_community: bool = True
     for n, p in enumerate(off_passages, start=1):
         p.number = n
     trace.update(
+        search_query_ko_full=ko_query,
         autorag_session_id=official.session_id,
         autorag_progress=official.progress[-8:],
         autorag_answer=official.agent_answer[:600],
@@ -190,6 +191,8 @@ def ask(question: str, visa_type: str | None = None, with_community: bool = True
 
     if com_error:
         base["community_status"] = "unavailable"
+    elif com_result is not None and defer_community:
+        base["community_status"] = "pending"  # summarized by refine() after the fast answer is shown
     elif com_result is not None:
         pool_passages = [p for p in com_result.passages + official.passages if community.is_community(p.source)]
         t3 = time.monotonic()
@@ -207,3 +210,81 @@ def ask(question: str, visa_type: str | None = None, with_community: bool = True
     return {**base, "status": "answered", "answer": ans["answer"], "citations": citations,
             "reference_dates": sorted({c["reference_date"] for c in citations if c["reference_date"]}),
             "trace": trace}
+
+
+def _key(p) -> tuple:
+    return (p.source, p.line_start)
+
+
+def refine(question: str, visa_type: str | None, draft: dict, on_event=None) -> dict:
+    """Second pass after the fast answer: the AutoRAG Agent's full search (preliminary → final curated
+    results), merged with hybrid hits, then a fresh grounded answer and the community summaries."""
+    t0 = time.monotonic()
+    masked_q, _ = guard.mask_pii((question or "").strip())
+    lang = draft.get("lang", "ko")
+    tr = draft.get("trace") or {}
+    ko_query = tr.get("search_query_ko_full") or tr.get("search_query_ko") or masked_q
+    en_query = tr.get("search_query_en") or masked_q
+    timings: dict[str, int] = {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        f_agent = pool.submit(retriever.search, ko_query, 6, None, 60, True, on_event)
+        f_lite = pool.submit(retriever.lite_retrieve, ko_query, 16)
+        f_com = pool.submit(retriever.lite_retrieve, en_query, 16)
+        try:
+            agent = f_agent.result()
+            agent_error = None
+        except retriever.RetrievalUnavailable as err:
+            agent, agent_error = None, str(err)
+        lite, com = f_lite.result(), f_com.result()
+    timings["agent_search"] = int((time.monotonic() - t0) * 1000)
+
+    merged, seen = [], set()
+    pools = [agent.passages if agent else [], lite.passages, com.passages]
+    for src in pools:
+        for p in src:
+            if _is_official(p.source) and _readable(p.excerpt) >= 0.6 and _key(p) not in seen:
+                seen.add(_key(p))
+                merged.append(p)
+    agent_keys = {_key(p) for p in (agent.passages if agent else [])}
+    passages = _visa_rank(merged[:10], visa_type)
+    for n, p in enumerate(passages, start=1):
+        p.number = n
+
+    t1 = time.monotonic()
+    com_passages = [p for p in com.passages + lite.passages if community.is_community(p.source)]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_ans = pool.submit(grounded_answer, masked_q, lang, passages, visa_type)
+        f_snip = pool.submit(community.summarize, com_passages, masked_q, lang, draft.get("answer", "")) \
+            if com_passages else None
+        ans = f_ans.result()
+        snippets = f_snip.result() if f_snip else []
+    timings["answer"] = int((time.monotonic() - t1) * 1000)
+
+    cited = [p for p in passages if p.number in ans["citations"]]
+    citations = []
+    for p in cited:
+        meta = _source_meta(p.source)
+        d = asdict(p)
+        d.update(title=meta.get("title", p.title), reference_date=str(meta.get("reference_date", "")),
+                 url=meta.get("url"), via_agent=_key(p) in agent_keys)
+        citations.append(d)
+    timings["total"] = int((time.monotonic() - t0) * 1000)
+    old_src = {(c.get("source"), c.get("line_start")) for c in draft.get("citations") or []}
+    new_src = {(c["source"], c.get("line_start")) for c in citations}
+    out = {**{k: v for k, v in draft.items() if k not in ("trace",)},
+           "community": snippets, "community_status": "ok" if snippets else "none",
+           "refine": {"agent_ok": agent is not None, "agent_error": agent_error,
+                      "agent_results": len(agent.passages) if agent else 0,
+                      "agent_progress": (agent.progress[-8:] if agent else []),
+                      "agent_answer": (agent.agent_answer[:600] if agent else ""),
+                      "new_evidence": len(new_src - old_src), "kept_evidence": len(new_src & old_src),
+                      "timings_ms": timings},
+           "trace": {**tr, "refined": True}}
+    if ans["found"]:
+        out.update(status="answered", answer=ans["answer"], citations=citations,
+                   key_fact=ans.get("key_fact") or draft.get("key_fact", ""),
+                   reference_dates=sorted({c["reference_date"] for c in citations if c["reference_date"]}))
+        out["refine"]["changed"] = draft.get("status") != "answered" or new_src != old_src
+    else:
+        out["refine"]["changed"] = False  # keep the fast answer when the deep pass finds nothing better
+    return out

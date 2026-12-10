@@ -184,7 +184,7 @@ def parse_lines(lines: list[str]) -> SearchResult:
 
 
 def search(query: str, top_k: int = 5, scope: str | None = None, timeout: int = 90,
-           wait_final: bool = False) -> SearchResult:
+           wait_final: bool = False, on_event=None) -> SearchResult:
     """Run AutoRAG Agent search. Returns as soon as the preliminary (fast) envelope with results
     arrives unless wait_final is set; the agent's verification phase is then stopped."""
     s = get_settings()
@@ -227,8 +227,12 @@ def search(query: str, top_k: int = 5, scope: str | None = None, timeout: int = 
             kind = obj.get("type")
             if kind == "progress":
                 progress.append(str(obj.get("text", ""))[:200])
+                if on_event:
+                    on_event("progress", progress[-1])
             elif isinstance(obj.get("response"), dict) and obj["response"].get("results"):
                 envelope = obj["response"]
+                if on_event:
+                    on_event(kind or "result", f"{len(envelope.get('results') or [])} results")
                 if kind == "preliminary" and not wait_final:
                     break
             elif obj.get("results"):

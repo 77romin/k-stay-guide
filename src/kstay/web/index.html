@@ -38,8 +38,8 @@
         <button type="button" data-v="D-2" aria-pressed="false">D-2 유학생</button>
       </div>
       <div class="seg light" role="group" aria-label="검색 방식" id="mode">
-        <button type="button" data-v="fast" aria-pressed="true">빠른 검색 · 약 8초</button>
-        <button type="button" data-v="agent" aria-pressed="false">Agent 탐색 · 약 50초</button>
+        <button type="button" data-v="agent" aria-pressed="true">빠른 답변 + Agent 정밀 보정</button>
+        <button type="button" data-v="fast" aria-pressed="false">빠른 답변만</button>
       </div>
       <span class="grow"></span>
       <button class="btn primary" id="go" style="height:44px;padding:0 24px;font-size:15px">질문 보내기 →</button>
@@ -61,7 +61,7 @@ const EXAMPLES = [
 ];
 const LANG = { ko: "한국어", en: "English", vi: "Tiếng Việt", zh: "中文" };
 const PLATFORM = { reddit: "Reddit", x: "X", threads: "Threads", discord: "Discord", file: "파일", other: "기타" };
-const state = { visa: "", mode: "fast" };
+const state = { visa: "", mode: "agent" };
 
 for (const [l, q] of EXAMPLES) {
   const b = document.createElement("button");
@@ -100,7 +100,7 @@ function loading() {
     const dots = document.querySelectorAll("#livesteps .dot");
     if (!dots.length || i >= dots.length - 1) return clearInterval(timer);
     dots[i].className = "dot"; dots[i].textContent = "✓"; i++; dots[i].className = "dot run";
-  }, state.mode === "agent" ? 12000 : 1800);
+  }, 1800);
   return timer;
 }
 
@@ -109,15 +109,54 @@ async function ask() {
   if (!q) { $("q").focus(); return; }
   $("go").disabled = true;
   const timer = loading();
+  let draft = null;
+  const t0 = performance.now();
   try {
-    const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+    const res = await fetch("/api/ask/stream", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question: q, visa_type: state.visa || null, mode: state.mode }) });
-    const d = await res.json();
-    if (!res.ok) throw new Error(d.error === "retrieval_unavailable" ? "검색 엔진을 사용할 수 없습니다" : (d.detail?.[0]?.msg || res.status));
-    render(d);
+    if (!res.ok || !res.body) throw new Error(res.status);
+    const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const block = buf.slice(0, i); buf = buf.slice(i + 2);
+        const ev = /^event: (.+)$/m.exec(block)?.[1]; const data = JSON.parse(/^data: (.*)$/m.exec(block)?.[1] || "null");
+        if (ev === "draft") {
+          clearInterval(timer); draft = data; render(data);
+          refineBar(state.mode === "agent" && ["answered", "not_found"].includes(data.status) ? "run" : null, `빠른 답변 ${((performance.now() - t0) / 1000).toFixed(1)}초 · AutoRAG Agent가 정밀 검색 중…`);
+        } else if (ev === "progress") {
+          refineBar("run", `AutoRAG Agent 정밀 검색 중 · ${data.text}`);
+        } else if (ev === "final") {
+          const r = data.refine || {};
+          render({ ...data, comparison: draft?.comparison, trace: { ...(draft?.trace || {}), ...(data.trace || {}) } });
+          const secs = ((performance.now() - t0) / 1000).toFixed(0);
+          refineBar("done", r.changed
+            ? `Agent 정밀 검색으로 답변을 보정했습니다 · 새 근거 ${r.new_evidence}건 · 유지 ${r.kept_evidence}건 · ${secs}초`
+            : `Agent 정밀 검색으로 같은 근거를 다시 확인했습니다 · 근거 ${r.kept_evidence}건 유지 · ${secs}초`);
+        } else if (ev === "error") {
+          if (!draft) throw new Error(data.error === "retrieval_unavailable" ? "검색 엔진을 사용할 수 없습니다" : data.error);
+          refineBar("done", "정밀 보정을 마치지 못했습니다. 빠른 답변을 그대로 보여 드립니다.");
+        }
+      }
+    }
   } catch (e) {
     $("out").innerHTML = `<section class="card" style="margin-top:24px"><h2>답변을 만들지 못했습니다</h2><p class="sub">${esc(e.message)} · 잠시 뒤 다시 시도하거나 1345로 문의하세요.</p></section>`;
   } finally { clearInterval(timer); $("go").disabled = false; }
+}
+
+function refineBar(kind, text) {
+  let bar = document.getElementById("refine");
+  if (!kind) { bar?.remove(); return; }
+  if (!bar) {
+    bar = document.createElement("div"); bar.id = "refine"; bar.setAttribute("role", "status");
+    const head = document.querySelector(".answer-head");
+    head?.parentNode.insertBefore(bar, head.nextSibling);
+  }
+  bar.className = "refine " + kind;
+  bar.innerHTML = `<span class="ico">${kind === "run" ? "" : "✓"}</span><span>${esc(text)}</span>`;
 }
 
 function render(d) {
@@ -144,7 +183,8 @@ function render(d) {
       <div class="meta"><span class="badge plat">${esc(PLATFORM[c.platform] || c.platform)}</span>${esc([c.channel, c.date, c.author].filter(Boolean).join(" · "))}
 </div>
       <p>${esc(c.summary)}</p>${c.path ? '<span class="open-ev">저장된 스냅샷에서 보기 →</span>' : ""}${c.conflicts_official ? '<span class="badge risk">공식 규정과 다름 · 공식 규정이 우선합니다</span>' : ""}</div>`).join("");
-  const communityBody = d.community_status === "unavailable" ? '<p class="empty">지금은 커뮤니티 검색을 쓸 수 없습니다. 공식 답변은 정상입니다.</p>'
+  const communityBody = d.community_status === "pending" ? '<p class="empty">경험담은 정밀 검색과 함께 정리하는 중입니다…</p>'
+    : d.community_status === "unavailable" ? '<p class="empty">지금은 커뮤니티 검색을 쓸 수 없습니다. 공식 답변은 정상입니다.</p>'
     : posts || '<p class="empty">이 질문과 관련된 경험담이 없습니다.</p>';
 
   const cmp = d.comparison;

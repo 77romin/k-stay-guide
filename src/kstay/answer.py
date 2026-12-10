@@ -40,7 +40,8 @@ def grounded_answer(question: str, lang: str, passages: list[Passage], visa_type
         json_mode=True,
     )
     valid = {p.number for p in passages}
-    answer = str(out.get("answer") or "")
+    raw = out.get("answer") or ""
+    answer = "\n".join(str(x) for x in raw) if isinstance(raw, list) else str(raw)
     used = {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
     cited = sorted(({int(c) for c in out.get("citations") or [] if str(c).isdigit()} | used) & valid)
     answer = re.sub(r"\[(\d+)\]", lambda m: m.group(0) if int(m.group(1)) in valid else "", answer)
