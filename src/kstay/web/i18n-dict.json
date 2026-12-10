@@ -1,0 +1,1602 @@
+{
+"(3.3배) · 답변 정확도": [
+"(3.3x) · Answer Accuracy",
+"(3.3 lần) · Độ chính xác câu trả lời",
+"(3.3倍) · 回答准确率"
+],
+"(관련/전체)": [
+"(Related/All)",
+"(Liên quan/Tất cả)",
+"(相关/全部)"
+],
+"0.15에서 0.50으로": [
+"From 0.15 to 0.50",
+"Từ 0.15 đến 0.50",
+"从 0.15 到 0.50"
+],
+"1 제안": [
+"1 Suggestion",
+"1 Đề xuất",
+"1 条建议"
+],
+"11.7초": [
+"11.7s",
+"11.7 giây",
+"11.7秒"
+],
+"1345 상담 안내로 전환": [
+"Switch to 1345 Consultation Guide",
+"Chuyển sang Hướng dẫn Tư vấn 1345",
+"切换至1345咨询指南"
+],
+"1345 외국인종합안내센터": [
+"1345 Foreigner Comprehensive Call Center",
+"Trung tâm Hỗ trợ Toàn diện cho Người nước ngoài 1345",
+"1345 外国人综合咨询中心"
+],
+"2 검토": [
+"2 Review",
+"2 Xem xét",
+"2 审核"
+],
+"3 승인": [
+"3 Approve",
+"3 Phê duyệt",
+"3 批准"
+],
+"3.3배": [
+"3.3x",
+"3.3 lần",
+"3.3倍"
+],
+"30문항 기준": [
+"Based on 30 questions",
+"Dựa trên 30 câu hỏi",
+"基于 30 个问题"
+],
+"4 아카이브": [
+"4 Archive",
+"4 Lưu trữ",
+"4 归档"
+],
+"4개 언어 30문항": [
+"30 questions in 4 languages",
+"30 câu hỏi bằng 4 ngôn ngữ",
+"4 种语言 30 个问题"
+],
+"4개 언어 30문항 평가.": [
+"Evaluated 30 questions in 4 languages.",
+"Đánh giá 30 câu hỏi bằng 4 ngôn ngữ.",
+"评估了 4 种语言的 30 个问题。"
+],
+"5 AutoRAG 재색인": [
+"5 AutoRAG Re-indexing",
+"5 Tái lập chỉ mục AutoRAG",
+"5 AutoRAG 重新索引"
+],
+"AI 자동": [
+"AI Automatic",
+"Tự động AI",
+"AI 自动"
+],
+"AI가 찾은 공식 공지와 내가 찾은 글을 검토하고, 승인한 것만 검색에 씁니다.": [
+"Reviews official notices found by AI and posts found by me, using only approved items for search.",
+"Xem xét thông báo chính thức do AI tìm thấy và bài viết do tôi tìm thấy, chỉ sử dụng những mục đã được phê duyệt cho tìm kiếm.",
+"审查 AI 找到的官方公告和我找到的帖子，仅将批准的项目用于搜索。"
+],
+"Agent 정밀 검색으로 같은 근거를 다시 확인했습니다 · 근거 {0}건 유지 · {1}초": [
+"Re-verified same evidence via Agent precision search · Kept {0} evidence items · {1}s",
+"Đã xác minh lại cùng bằng chứng qua tìm kiếm chính xác của Agent · Giữ nguyên {0} mục bằng chứng · {1} giây",
+"通过 Agent 精确搜索再次确认了相同依据 · 保留 {0} 条依据 · {1}秒"
+],
+"Agent 정밀 검색으로 답변을 보정했습니다 · 새 근거 {0}건 · 유지 {1}건 · {2}초": [
+"Refined answer via Agent precision search · New evidence: {0} items · Kept: {1} items · {2}s",
+"Đã điều chỉnh câu trả lời qua tìm kiếm chính xác của Agent · Bằng chứng mới: {0} mục · Giữ nguyên: {1} mục · {2} giây",
+"通过 Agent 精确搜索修正了回答 · 新增依据 {0} 条 · 保留 {1} 条 · {2}秒"
+],
+"AutoRAG Agent 정밀 검색 중 · {0}": [
+"AutoRAG Agent precision searching · {0}",
+"Đang tìm kiếm chính xác bằng AutoRAG Agent · {0}",
+"AutoRAG Agent 精确搜索中 · {0}"
+],
+"AutoRAG 검색": [
+"AutoRAG Search",
+"Tìm kiếm AutoRAG",
+"AutoRAG 搜索"
+],
+"AutoRAG 실행 과정": [
+"AutoRAG Execution Process",
+"Quy trình thực thi AutoRAG",
+"AutoRAG 执行过程"
+],
+"AutoRAG 재색인 중…": [
+"AutoRAG Re-indexing…",
+"Đang tái lập chỉ mục AutoRAG…",
+"AutoRAG 重新索引中…"
+],
+"AutoRAG가 찾은 경험담 구절": [
+"Experience excerpts found by AutoRAG",
+"Các đoạn trích kinh nghiệm do AutoRAG tìm thấy",
+"AutoRAG 找到的经验分享片段"
+],
+"D-2 비자 시간제취업 허용 시간 주당": [
+"D-2 Visa Part-time Work Allowed Hours per Week",
+"Số giờ làm thêm mỗi tuần được phép với visa D-2",
+"D-2 签证每周允许兼职工作时间"
+],
+"D-2 시간제취업": [
+"D-2 Part-time Work",
+"Làm việc bán thời gian D-2",
+"D-2 兼职工作"
+],
+"D-2 유학생": [
+"D-2 Student",
+"Du học sinh D-2",
+"D-2 留学生"
+],
+"E-9 근로자": [
+"E-9 Worker",
+"Người lao động E-9",
+"E-9 务工人员"
+],
+"E-9 근로자·D-2 유학생 체류 Q&A · Hỏi bằng tiếng Việt · Ask in English · 用中文提问": [
+"E-9 Worker & D-2 Student Stay Q&A · Hỏi bằng tiếng Việt · Ask in English · 用中文提问",
+"Hỏi đáp về lưu trú cho người lao động E-9 & du học sinh D-2 · Hỏi bằng tiếng Việt · Ask in English · 用中文提问",
+"E-9 务工人员与 D-2 留学生居留问答 · Hỏi bằng tiếng Việt · Ask in English · 用中文提问"
+],
+"E-9 근로자와 D-2 유학생을 위한 다국어 체류 Q&A. AutoRAG Agent와 Qwen으로 만들었습니다.": [
+"Multilingual Stay Q&A for E-9 Workers and D-2 Students. Built with AutoRAG Agent and Qwen.",
+"Hỏi đáp đa ngôn ngữ về lưu trú dành cho người lao động E-9 và du học sinh D-2. Được xây dựng bằng AutoRAG Agent và Qwen.",
+"面向 E-9 务工人员和 D-2 留学生的多语言居留问答。基于 AutoRAG Agent 和 Qwen 构建。"
+],
+"E-9 근로자와 D-2 유학생의 체류 Q&A": [
+"Stay Q&A for E-9 Workers and D-2 Students",
+"Hỏi đáp về lưu trú cho người lao động E-9 và du học sinh D-2",
+"E-9 务工人员与 D-2 留学生的居留问答"
+],
+"E-9 근로자와 D-2 유학생이 모국어로 묻고, 한국 공식 문서를 인용한 답을 받는 체류 Q&A": [
+"Stay Q&A where E-9 Workers and D-2 Students ask in their native language and receive answers citing official Korean documents",
+"Hỏi đáp về lưu trú nơi người lao động E-9 và du học sinh D-2 đặt câu hỏi bằng tiếng mẹ đẻ và nhận câu trả lời trích dẫn tài liệu chính thức của Hàn Quốc",
+"E-9 务工人员和 D-2 留学生可用母语提问，并获得引用韩国官方文件的回答的居留问答服务"
+],
+"E-9 사업장 변경": [
+"E-9 Workplace Change",
+"Thay đổi nơi làm việc E-9",
+"E-9 更换工作场所"
+],
+"EN · 질문": [
+"EN · Question",
+"EN · Câu hỏi",
+"EN · 提问"
+],
+"GitHub 보기": [
+"View on GitHub",
+"Xem trên GitHub",
+"查看 GitHub"
+],
+"K-Stay Guide · 수집함": [
+"K-Stay Guide · Collection",
+"K-Stay Guide · Bộ sưu tập",
+"K-Stay Guide · 收藏集"
+],
+"K-Stay Guide · 체류 질문": [
+"K-Stay Guide · Stay Questions",
+"K-Stay Guide · Câu hỏi về lưu trú",
+"K-Stay Guide · 居留提问"
+],
+"K-Stay Guide: E-9 근로자와 D-2 유학생을 위한 체류 Q&A": [
+"K-Stay Guide: Stay Q&A for E-9 Workers and D-2 Students",
+"K-Stay Guide: Hỏi đáp về lưu trú cho người lao động E-9 và du học sinh D-2",
+"K-Stay Guide：面向 E-9 务工人员和 D-2 留学生的居留问答"
+],
+"K-Stay Guide: 모국어로 묻고 공식 근거로 답하는 체류 안내": [
+"K-Stay Guide: Stay guidance asking in native language and answering with official evidence",
+"K-Stay Guide: Hướng dẫn lưu trú, đặt câu hỏi bằng tiếng mẹ đẻ và trả lời dựa trên bằng chứng chính thức",
+"K-Stay Guide：用母语提问并以官方依据作答的居留指南"
+],
+"K-Stay · Qwen 한국어 행정 질의 + 인용 검증": [
+"K-Stay · Qwen Korean Administrative Queries + Citation Verification",
+"K-Stay · Truy vấn hành chính tiếng Hàn Qwen + Xác minh trích dẫn",
+"K-Stay · Qwen 韩语行政查询 + 引用验证"
+],
+"KO · 질문": [
+"KO · Question",
+"KO · Câu hỏi",
+"KO · 提问"
+],
+"Qwen · 한국어 행정 질의": [
+"Qwen · Korean Administrative Queries",
+"Qwen · Truy vấn hành chính tiếng Hàn",
+"Qwen · 韩语行政查询"
+],
+"Qwen 요약과 일치하는 구절": [
+"Excerpts matching Qwen summary",
+"Các đoạn trích khớp với tóm tắt của Qwen",
+"与 Qwen 摘要匹配的片段"
+],
+"Qwen 한국어 행정 질의": [
+"Qwen Korean Administrative Query",
+"Truy vấn Hành chính Tiếng Hàn Qwen",
+"Qwen 韩语行政查询"
+],
+"Reddit · 참여자 A": [
+"Reddit · Participant A",
+"Reddit · Người tham gia A",
+"Reddit · 参与者 A"
+],
+"Threads · 참여자 B": [
+"Threads · Participant B",
+"Threads · Người tham gia B",
+"Threads · 参与者 B"
+],
+"Tiếng Việt · 답변": [
+"Vietnamese · Answer",
+"Tiếng Việt · Câu trả lời",
+"越南语 · 回答"
+],
+"VI · 질문": [
+"VI · Question",
+"VI · Câu hỏi",
+"VI · 问题"
+],
+"X, Threads, Reddit 경험담 48건은 비공식으로 구분": [
+"48 experiences from X, Threads, and Reddit are classified as unofficial",
+"48 trải nghiệm từ X, Threads và Reddit được phân loại là không chính thức",
+"来自 X、Threads 和 Reddit 的 48 条经验被归类为非官方"
+],
+"X·Threads·Reddit은 자동으로 긁어오지 않습니다. 직접 열어 보고 남길 글만 옆에 붙여넣으세요.": [
+"X, Threads, and Reddit are not automatically scraped. Open them manually and paste only the posts you wish to keep.",
+"X, Threads và Reddit không được tự động thu thập. Hãy mở thủ công và chỉ dán những bài viết bạn muốn giữ lại.",
+"不会自动抓取 X、Threads 和 Reddit。请手动打开并仅粘贴您希望保留的帖子。"
+],
+"ZH · 질문": [
+"ZH · Question",
+"ZH · Câu hỏi",
+"ZH · 问题"
+],
+"data-mirror=\"{0}\" data-start=\"{1}\" data-end=\"{2}\" data-title=\"{3}\" data-meta=\"{4}\" data-url=\"{5}\" data-n=\"{6}\" tabindex=\"0\" role=\"button\" aria-label=\"근거 {7} 원문 미리보기\"": [
+"data-mirror=\"{0}\" data-start=\"{1}\" data-end=\"{2}\" data-title=\"{3}\" data-meta=\"{4}\" data-url=\"{5}\" data-n=\"{6}\" tabindex=\"0\" role=\"button\" aria-label=\"Preview source text for evidence {7}\"",
+"data-mirror=\"{0}\" data-start=\"{1}\" data-end=\"{2}\" data-title=\"{3}\" data-meta=\"{4}\" data-url=\"{5}\" data-n=\"{6}\" tabindex=\"0\" role=\"button\" aria-label=\"Xem trước văn bản gốc cho bằng chứng {7}\"",
+"data-mirror=\"{0}\" data-start=\"{1}\" data-end=\"{2}\" data-title=\"{3}\" data-meta=\"{4}\" data-url=\"{5}\" data-n=\"{6}\" tabindex=\"0\" role=\"button\" aria-label=\"预览证据 {7} 的原文\""
+],
+"p.3 · 기준일 2026-12-04": [
+"p.3 · Reference Date 2026-12-04",
+"tr.3 · Ngày tham chiếu 2026-12-04",
+"第3页 · 基准日 2026-12-04"
+],
+"qwen3.8-max 채점": [
+"qwen3.8-max scoring",
+"Chấm điểm qwen3.8-max",
+"qwen3.8-max 评分"
+],
+"recall@5 개선": [
+"recall@5 improvement",
+"Cải thiện recall@5",
+"recall@5 改进"
+],
+"recall@5 비교: 질문 원문 그대로 검색 0.15, Qwen 한국어 행정 질의 0.50": [
+"recall@5 comparison: Search with original question 0.15, Qwen Korean administrative query 0.50",
+"So sánh recall@5: Tìm kiếm với câu hỏi gốc 0.15, Truy vấn hành chính tiếng Hàn Qwen 0.50",
+"recall@5 对比：使用原始问题搜索 0.15，Qwen 韩语行政查询 0.50"
+],
+"{0} · 잠시 뒤 다시 시도하거나 1345로 문의하세요.": [
+"{0} · Please try again later or contact 1345.",
+"{0} · Vui lòng thử lại sau hoặc liên hệ 1345.",
+"{0} · 请稍后重试或联系 1345。"
+],
+"{0} 올리는 중…": [
+"Uploading {0}…",
+"Đang tải lên {0}…",
+"正在上传 {0}…"
+],
+"{0}건 · 공식 {1} · 커뮤니티 {2}": [
+"{0} items · Official {1} · Community {2}",
+"{0} mục · Chính thức {1} · Cộng đồng {2}",
+"{0} 条 · 官方 {1} · 社区 {2}"
+],
+"{0}건 거절 · 다시 제안하지 않습니다": [
+"{0} items rejected · Will not suggest again",
+"{0} mục bị từ chối · Sẽ không đề xuất lại",
+"{0} 条已拒绝 · 不再建议"
+],
+"{0}건 저장 · AutoRAG 재색인 시작": [
+"{0} items saved · Starting AutoRAG re-indexing",
+"{0} mục đã lưu · Bắt đầu lập chỉ mục lại AutoRAG",
+"{0} 条已保存 · 开始 AutoRAG 重新索引"
+],
+"© 2026 K-Stay Guide · 법률 자문이 아닙니다. 공식 확인은 1345 외국인종합안내센터": [
+"© 2026 K-Stay Guide · Not legal advice. For official verification, contact the Foreigner Comprehensive Information Center at 1345.",
+"© 2026 K-Stay Guide · Không phải tư vấn pháp lý. Để xác minh chính thức, hãy liên hệ Trung tâm Thông tin Tổng hợp cho Người nước ngoài qua số 1345.",
+"© 2026 K-Stay Guide · 非法律建议。如需官方确认，请联系 1345 外国人综合信息中心。"
+],
+"· 아카이브": [
+"· Archive",
+"· Lưu trữ",
+"· 存档"
+],
+"· 아카이브 사본": [
+"· Archive Copy",
+"· Bản sao lưu trữ",
+"· 存档副本"
+],
+"· 저장된 스냅샷 (가명·개인정보 마스킹)": [
+"· Saved Snapshot (Pseudonymized · Personal Info Masked)",
+"· Ảnh chụp nhanh đã lưu (Ẩn danh · Che giấu thông tin cá nhân)",
+"· 已保存快照（化名 · 个人信息脱敏）"
+],
+"· 커뮤니티": [
+"· Community",
+"· Cộng đồng",
+"· 社区"
+],
+"☎ 1345 (외국인종합안내센터 / Immigration Contact Center) · www.hikorea.go.kr": [
+"☎ 1345 (Immigration Contact Center) · www.hikorea.go.kr",
+"☎ 1345 (Trung tâm Hỗ trợ Người nước ngoài) · www.hikorea.go.kr",
+"☎ 1345（外国人综合信息中心）· www.hikorea.go.kr"
+],
+"✓ {2}로만 답변": [
+"✓ Answer only in {2}",
+"✓ Chỉ trả lời bằng {2}",
+"✓ 仅用 {2} 回答"
+],
+"✓ 개인정보 {4}": [
+"✓ Personal Info {4}",
+"✓ Thông tin cá nhân {4}",
+"✓ 个人信息 {4}"
+],
+"✓ 기준일 확인": [
+"✓ Reference Date Verified",
+"✓ Đã xác minh ngày tham chiếu",
+"✓ 基准日已确认"
+],
+"✓ 원문 인용 검증 {0}건": [
+"✓ Source Citation Verified: {0} items",
+"✓ Đã xác minh trích dẫn nguồn: {0} mục",
+"✓ 原文引用验证 {0} 条"
+],
+"같은 AutoRAG 색인": [
+"Same AutoRAG Index",
+"Cùng chỉ mục AutoRAG",
+"相同 AutoRAG 索引"
+],
+"같은 AutoRAG 색인으로 질문 원문 검색과 비교했습니다.": [
+"Compared with original question search using the same AutoRAG index.",
+"Đã so sánh với tìm kiếm câu hỏi gốc sử dụng cùng chỉ mục AutoRAG.",
+"使用相同的 AutoRAG 索引与原始问题搜索进行了比较。"
+],
+"같은 언어로 답변": [
+"Answer in the same language",
+"Trả lời bằng cùng ngôn ngữ",
+"用相同语言回答"
+],
+"같은 질문을 원문 그대로 검색하면 근거를 놓칩니다. Qwen이 만든 한국어 행정 질의로 검색하면 공식 문서의 해당 쪽을 찾습니다. 답변은 질문한 언어로만 나옵니다.": [
+"Searching with the original question misses evidence. Searching with Qwen's Korean administrative query finds the relevant page in official documents. Answers appear only in the question's language.",
+"Tìm kiếm với câu hỏi gốc sẽ bỏ sót bằng chứng. Tìm kiếm với truy vấn hành chính tiếng Hàn do Qwen tạo ra sẽ tìm thấy trang liên quan trong tài liệu chính thức. Câu trả lời chỉ hiển thị bằng ngôn ngữ của câu hỏi.",
+"使用原始问题搜索会遗漏证据。使用 Qwen 生成的韩语行政查询可找到官方文档中的相关页面。回答仅以提问语言显示。"
+],
+"개인정보 노출": [
+"Personal Info Exposure",
+"Phơi nhiễm thông tin cá nhân",
+"个人信息泄露"
+],
+"개인정보 마스킹됨": [
+"Personal info masked",
+"Thông tin cá nhân đã được che",
+"个人信息已掩码"
+],
+"개인정보 포함": [
+"Contains Personal Info",
+"Chứa thông tin cá nhân",
+"包含个人信息"
+],
+"개인정보를 가리고 Qwen이 정리하는 중…": [
+"Masking personal info and Qwen is summarizing…",
+"Đang che giấu thông tin cá nhân và Qwen đang tóm tắt…",
+"正在隐藏个人信息并由 Qwen 整理…"
+],
+"개인정보를 가린 뒤 Qwen이 플랫폼·날짜·주제·요약을 정리해 후보로 올립니다.": [
+"After masking personal info, Qwen organizes platform, date, topic, and summary to upload as candidates.",
+"Sau khi che giấu thông tin cá nhân, Qwen sắp xếp nền tảng, ngày tháng, chủ đề và tóm tắt để tải lên làm ứng viên.",
+"隐藏个人信息后，Qwen 整理平台、日期、主题和摘要作为候选项上传。"
+],
+"거절하기": [
+"Reject",
+"Từ chối",
+"拒绝"
+],
+"건 인용": [
+"Cite case",
+"Trích dẫn vụ việc",
+"引用案例"
+],
+"검색 방식": [
+"Search Method",
+"Phương pháp tìm kiếm",
+"搜索方式"
+],
+"검색 엔진을 사용할 수 없습니다": [
+"Search engine unavailable",
+"Không thể sử dụng công cụ tìm kiếm",
+"无法使用搜索引擎"
+],
+"검색 중": [
+"Searching",
+"Đang tìm kiếm",
+"搜索中"
+],
+"검색 질의": [
+"Search Query",
+"Truy vấn tìm kiếm",
+"搜索查询"
+],
+"검토 대기": [
+"Pending Review",
+"Chờ xem xét",
+"待审核"
+],
+"검토할 후보가 없습니다. \"새 공지 찾기\"를 누르거나 직접 추가하세요.": [
+"No candidates to review. Click \"Find New Notice\" or add manually.",
+"Không có ứng viên để xem xét. Nhấn \"Tìm thông báo mới\" hoặc thêm thủ công.",
+"没有待审核候选项。点击“查找新公告”或手动添加。"
+],
+"게시글 본문": [
+"Post Body",
+"Nội dung bài viết",
+"帖子正文"
+],
+"게시글 본문을 붙여넣으세요": [
+"Paste post body here",
+"Dán nội dung bài viết vào đây",
+"请粘贴帖子正文"
+],
+"게시일": [
+"Post Date",
+"Ngày đăng",
+"发布日期"
+],
+"게시판 확인 중… (약 30초)": [
+"Checking board… (approx. 30 sec)",
+"Đang kiểm tra bảng tin… (khoảng 30 giây)",
+"正在检查公告板…（约30秒）"
+],
+"결과": [
+"Results",
+"Kết quả",
+"结果"
+],
+"결론 한 줄 아래에 근거 구절, 쪽수, 기준일이 붙습니다.": [
+"Below the one-line conclusion, you’ll see supporting quotes, page numbers, and reference dates.",
+"Bên dưới kết luận một dòng, bạn sẽ thấy trích dẫn hỗ trợ, số trang và ngày tham chiếu.",
+"在一行结论下方，将显示支持引文、页码和参考日期。"
+],
+"경험담 스냅샷 미리보기": [
+"Experience Snapshot Preview",
+"Xem trước ảnh chụp nhanh trải nghiệm",
+"经验快照预览"
+],
+"경험담 요약": [
+"Experience Summary",
+"Tóm tắt trải nghiệm",
+"经验总结"
+],
+"경험담은": [
+"Experiences are",
+"Các trải nghiệm là",
+"经验是"
+],
+"경험담은 정밀 검색과 함께 정리하는 중입니다…": [
+"Organizing experiences with precise search…",
+"Đang sắp xếp các trải nghiệm với tìm kiếm chính xác…",
+"正在通过精确搜索整理经验…"
+],
+"계절근로자": [
+"Seasonal Worker",
+"Lao động theo mùa vụ",
+"季节性工人"
+],
+"공식": [
+"Official",
+"Chính thức",
+"官方"
+],
+"공식 게시판": [
+"Official Board",
+"Bảng tin chính thức",
+"官方公告板"
+],
+"공식 공지와 커뮤니티 글을 검토하고 승인한 것만 검색에 쓰는 수집함": [
+"A collection used for search, containing only reviewed and approved official notices and community posts.",
+"Bộ sưu tập dùng cho tìm kiếm, chỉ chứa các thông báo chính thức và bài đăng cộng đồng đã được xem xét và phê duyệt.",
+"用于搜索的集合，仅包含经过审查和批准的官方通知和社区帖子。"
+],
+"공식 규정과 다르면 공식 규정이 우선": [
+"If it differs from official regulations, official regulations take precedence.",
+"Nếu khác với quy định chính thức, quy định chính thức được ưu tiên.",
+"若与官方规定不同，以官方规定为准。"
+],
+"공식 규정과 다름 · 공식 규정이 우선합니다": [
+"Differs from official rules · Official rules take precedence",
+"Khác với quy định chính thức · Quy định chính thức được ưu tiên",
+"与官方规定不同 · 以官方规定为准"
+],
+"공식 규정이 우선": [
+"Official regulations take precedence",
+"Quy định chính thức được ưu tiên",
+"官方规定优先"
+],
+"공식 근거": [
+"Official Basis",
+"Cơ sở chính thức",
+"官方依据"
+],
+"공식 근거 답변": [
+"Answer with Official Basis",
+"Câu trả lời dựa trên cơ sở chính thức",
+"基于官方依据的回答"
+],
+"공식 근거 없음": [
+"No Official Basis",
+"Không có cơ sở chính thức",
+"无官方依据"
+],
+"공식 문서": [
+"Official Document",
+"Tài liệu chính thức",
+"官方文件"
+],
+"공식 문서 검색": [
+"Search Official Documents",
+"Tìm kiếm tài liệu chính thức",
+"搜索官方文件"
+],
+"공식 문서 결과 없음": [
+"No official document results",
+"Không có kết quả tài liệu chính thức",
+"无官方文档结果"
+],
+"공식 문서·공지": [
+"Official Documents & Notices",
+"Tài liệu & Thông báo chính thức",
+"官方文件·公告"
+],
+"공식 원문 링크로 바로 이동": [
+"Go directly to official source link",
+"Chuyển ngay đến liên kết nguồn chính thức",
+"直接跳转至官方原文链接"
+],
+"공식 유형은 답변 근거로, 커뮤니티 유형은 \"비공식 경험담\"으로 검색됩니다.": [
+"Official types are searched as answer basis; community types as \"unofficial experiences\".",
+"Loại chính thức được tìm kiếm làm cơ sở câu trả lời; loại cộng đồng là \"trải nghiệm không chính thức\".",
+"官方类型作为回答依据进行搜索；社区类型作为“非官方经验”进行搜索。"
+],
+"관련 구절": [
+"Related Quotes",
+"Trích dẫn liên quan",
+"相关引文"
+],
+"관련성 낮음": [
+"Low Relevance",
+"Độ liên quan thấp",
+"相关性低"
+],
+"근거": [
+"Evidence",
+"Bằng chứng",
+"依据"
+],
+"근거 [2]": [
+"Basis [2]",
+"Cơ sở [2]",
+"依据 [2]"
+],
+"근거 {0}건 인용": [
+"{0} sources cited",
+"Trích dẫn {0} nguồn",
+"引用 {0} 条依据"
+],
+"근거 구절이 노란색으로 강조된 체류민원 매뉴얼 원문 화면": [
+"Screen of original Stay Complaint Manual with supporting quotes highlighted in yellow",
+"Màn hình văn bản gốc của Sổ tay Khiếu nại về Lưu trú với các trích dẫn hỗ trợ được đánh dấu màu vàng",
+"居留投诉手册原文屏幕，支持引文以黄色高亮显示"
+],
+"근거 기반 답변": [
+"Evidence-Based Answer",
+"Câu trả lời dựa trên bằng chứng",
+"基于证据的回答"
+],
+"근거 기반 답변 · 인용 검증": [
+"Evidence-Based Answer · Citation Verification",
+"Câu trả lời dựa trên bằng chứng · Xác minh trích dẫn",
+"基于证据的回答 · 引用验证"
+],
+"근거 기준일": [
+"Reference Date for Basis",
+"Ngày tham chiếu cho cơ sở",
+"依据参考日期"
+],
+"근거 놓침": [
+"Missed evidence",
+"Bỏ sót bằng chứng",
+"遗漏依据"
+],
+"근거 없으면 1345 안내": [
+"If no basis, guide to 1345",
+"Nếu không có cơ sở, hướng dẫn đến 1345",
+"若无依据，引导至1345"
+],
+"근거 없음 → 지어내지 않음": [
+"No evidence → Not fabricated",
+"Không có bằng chứng → Không bịa đặt",
+"无依据 → 未编造"
+],
+"근거 원문 (한국어 공식 문서)": [
+"Source Document (Official Korean Document)",
+"Văn bản gốc (Tài liệu chính thức tiếng Hàn)",
+"来源原文（韩语官方文件）"
+],
+"근거 일부 찾음": [
+"Partial evidence found",
+"Tìm thấy một phần bằng chứng",
+"找到部分依据"
+],
+"근거가 없으면 답을 만들지 않고 1345 안내": [
+"If there is no basis, do not generate an answer; guide to 1345 instead.",
+"Nếu không có cơ sở, không tạo câu trả lời; thay vào đó hãy hướng dẫn đến 1345.",
+"如果没有依据，不生成答案，而是引导至1345。"
+],
+"근거가 없을 때": [
+"When there is no basis",
+"Khi không có cơ sở",
+"当没有依据时"
+],
+"근거를 못 찾으면 어떻게 되나요?": [
+"What happens if I can’t find any basis?",
+"Điều gì xảy ra nếu tôi không thể tìm thấy cơ sở nào?",
+"如果找不到依据怎么办？"
+],
+"기존 RAG · 질문 원문 그대로 검색": [
+"Existing RAG · Search using original question text",
+"RAG hiện có · Tìm kiếm bằng văn bản câu hỏi gốc",
+"现有RAG · 使用原始问题文本搜索"
+],
+"기존 RAG와 K-Stay 비교": [
+"Compare existing RAG with K-Stay",
+"So sánh RAG hiện có với K-Stay",
+"对比现有RAG与K-Stay"
+],
+"기준일": [
+"Reference Date",
+"Ngày tham chiếu",
+"参考日期"
+],
+"기준일 2026-12-04 ·": [
+"Reference Date 2026-12-04 ·",
+"Ngày tham chiếu 2026-12-04 ·",
+"参考日期 2026-12-04 ·"
+],
+"기타": [
+"Other",
+"Khác",
+"其他"
+],
+"꺼짐": [
+"Off",
+"Tắt",
+"关闭"
+],
+"네 단계": [
+"Four Steps",
+"Bốn bước",
+"四个步骤"
+],
+"단계마다 맡은 모델이 다릅니다.": [
+"Different models handle each step.",
+"Mỗi bước do một mô hình khác nhau xử lý.",
+"每个步骤由不同的模型处理。"
+],
+"닫기": [
+"Close",
+"Đóng",
+"关闭"
+],
+"답변": [
+"Answer",
+"Câu trả lời",
+"回答"
+],
+"답변 근거가 상위 3건에 있음": [
+"Answer evidence in top 3 results",
+"Bằng chứng trả lời nằm trong 3 kết quả hàng đầu",
+"回答依据在前3条结果中"
+],
+"답변 근거로 쓰인 구절 (AutoRAG가 찾은 줄 범위)": [
+"Passages used as evidence (line ranges found by AutoRAG)",
+"Đoạn văn dùng làm bằng chứng (phạm vi dòng do AutoRAG tìm thấy)",
+"用作依据的段落（AutoRAG 找到的行范围）"
+],
+"답변 정확도": [
+"Answer Accuracy",
+"Độ chính xác của câu trả lời",
+"回答准确度"
+],
+"답변 화면": [
+"Answer Screen",
+"Màn hình câu trả lời",
+"回答界面"
+],
+"답변 화면.": [
+"Answer screen.",
+"Màn hình câu trả lời.",
+"回答界面。"
+],
+"답변에 쓰인 줄이 노랗게 표시됩니다.": [
+"Lines used in the answer are highlighted in yellow.",
+"Các dòng được sử dụng trong câu trả lời được đánh dấu màu vàng.",
+"回答中使用的行以黄色高亮显示。"
+],
+"답변을 만들지 못했습니다": [
+"Failed to generate an answer",
+"Không thể tạo câu trả lời",
+"无法生成回答"
+],
+"답변의 근거는 무엇인가요?": [
+"What is the basis for this answer?",
+"Cơ sở của câu trả lời này là gì?",
+"回答的依据是什么？"
+],
+"답변할 수 없는 요청": [
+"Unanswerable Request",
+"Yêu cầu không thể trả lời",
+"无法回答的请求"
+],
+"답을 지어내지 않고 1345 외국인종합안내센터에 문의하도록 안내합니다.": [
+"Instead of fabricating an answer, we guide you to contact the 1345 Foreigner Comprehensive Information Center.",
+"Thay vì bịa đặt câu trả lời, chúng tôi hướng dẫn bạn liên hệ Trung tâm Thông tin Tổng hợp cho Người nước ngoài 1345.",
+"我们不编造答案，而是引导您咨询 1345 外国人综合信息中心。"
+],
+"더 보기": [
+"View More",
+"Xem thêm",
+"查看更多"
+],
+"데이터": [
+"Data",
+"Dữ liệu",
+"数据"
+],
+"를 붙입니다.": [
+"is attached.",
+"được đính kèm.",
+"已附加。"
+],
+"를 안내합니다.": [
+"provides guidance on.",
+"cung cấp hướng dẫn về.",
+"提供关于...的指南。"
+],
+"마스킹됨": [
+"Masked",
+"Đã che",
+"已掩码"
+],
+"마지막 탐색": [
+"Last Search",
+"Tìm kiếm cuối cùng",
+"上次搜索"
+],
+"마지막 탐색 {0} · 하이코리아 공지사항 {1}": [
+"Last search {0} · HiKorea Notices {1}",
+"Tìm kiếm cuối {0} · Thông báo HiKorea {1}",
+"上次搜索 {0} · HiKorea 公告 {1}"
+],
+"마지막 탐색 {0} · 하이코리아 공지사항 {1} · 법무부 출입국·외국인정책본부 보도자료 {2}": [
+"Last search {0} · HiKorea Notices {1} · Ministry of Justice Immigration Press Release {2}",
+"Tìm kiếm cuối {0} · Thông báo HiKorea {1} · Thông cáo báo chí Cục Xuất nhập cảnh Bộ Tư pháp {2}",
+"上次搜索 {0} · HiKorea 公告 {1} · 法务部出入境·外国人政策本部新闻稿 {2}"
+],
+"매뉴얼 2권": [
+"2 Manuals",
+"2 Sổ tay",
+"2 本手册"
+],
+"매뉴얼 2권, 비자 내비게이터, 법령 6개와 승인된 아카이브를 찾습니다.": [
+"Searches 2 manuals, Visa Navigator, 6 laws/regulations, and approved archives.",
+"Tìm kiếm trong 2 sổ tay, Trình hướng dẫn Visa, 6 luật/quy định và các kho lưu trữ đã được phê duyệt.",
+"搜索 2 本手册、签证导航器、6 部法律法规及已批准的档案。"
+],
+"매뉴얼 쪽수와 줄 단위 강조": [
+"Highlight by manual page number and line",
+"Đánh dấu theo số trang và dòng trong sổ tay",
+"按手册页码和行高亮显示"
+],
+"매일 08:00 공지 제안": [
+"Daily Notice Suggestions at 08:00",
+"Gợi ý thông báo hàng ngày lúc 08:00",
+"每日 08:00 公告建议"
+],
+"매일 08:00 수집함이 하이코리아와 법무부 새 공지를 제안하고, 사람이 승인하면 AutoRAG Agent가 다시 색인합니다.": [
+"Every day at 08:00, the collector suggests new notices from HiKorea and the Ministry of Justice; upon human approval, the AutoRAG Agent re-indexes them.",
+"Mỗi ngày lúc 08:00, bộ thu thập đề xuất các thông báo mới từ HiKorea và Bộ Tư pháp; sau khi được người phê duyệt, AutoRAG Agent sẽ lập chỉ mục lại.",
+"每天 08:00，收集器会建议 HiKorea 和法务部的最新公告；经人工批准后，AutoRAG Agent 将重新索引。"
+],
+"매일 08:00 하이코리아와 법무부 새 공지 제안": [
+"Daily at 08:00: Suggests new notices from HiKorea and the Ministry of Justice",
+"Hàng ngày lúc 08:00: Đề xuất thông báo mới từ HiKorea và Bộ Tư pháp",
+"每日 08:00：建议 HiKorea 和法务部的最新公告"
+],
+"매일 08:00에 하이코리아·법무부 출입국 게시판의 새 글을 찾아 Qwen이 관련성·주제·요약을 붙여 제안합니다.": [
+"Every day at 08:00, Qwen finds new posts on the HiKorea and Ministry of Justice Immigration boards and suggests them with relevance, topic, and summary tags.",
+"Mỗi ngày lúc 08:00, Qwen tìm các bài viết mới trên diễn đàn Nhập cư của HiKorea và Bộ Tư pháp, sau đó đề xuất kèm theo thẻ mức độ liên quan, chủ đề và tóm tắt.",
+"每天 08:00，Qwen 查找 HiKorea 和法务部出入境留言板的新帖子，并附带相关性、主题和摘要标签进行建议。"
+],
+"메뉴": [
+"Menu",
+"Menu",
+"菜单"
+],
+"모국어로 묻고, 공식 근거로 답합니다": [
+"Ask in your native language, answered with official sources",
+"Hỏi bằng tiếng mẹ đẻ, trả lời dựa trên nguồn chính thức",
+"用母语提问，基于官方依据回答"
+],
+"모국어로 물으면 하이코리아 매뉴얼 2권과 법령 6개에서 근거를 찾아, 쪽수와 기준일을 달아 같은 언어로 답합니다.": [
+"When asked in your native language, we find evidence from 2 HiKorea manuals and 6 laws/regulations, citing page numbers and reference dates, and answer in the same language.",
+"Khi được hỏi bằng tiếng mẹ đẻ, chúng tôi tìm bằng chứng từ 2 sổ tay HiKorea và 6 luật/quy định, trích dẫn số trang và ngày tham chiếu, rồi trả lời bằng cùng ngôn ngữ đó.",
+"当用母语提问时，我们从 2 本 HiKorea 手册和 6 部法律法规中寻找依据，注明页码和基准日期，并用相同语言回答。"
+],
+"모국어로 체류 규칙을 물어보세요": [
+"Ask about stay rules in your native language",
+"Hỏi về quy tắc lưu trú bằng tiếng mẹ đẻ của bạn",
+"用母语咨询居留规定"
+],
+"모두 선택": [
+"Select All",
+"Chọn tất cả",
+"全选"
+],
+"문서 이름, 쪽수, 기준일을 인용마다 표시": [
+"Display document name, page number, and reference date for each citation",
+"Hiển thị tên tài liệu, số trang và ngày tham chiếu cho mỗi trích dẫn",
+"每次引用均显示文档名称、页码和基准日期"
+],
+"문의": [
+"Contact",
+"Liên hệ",
+"咨询"
+],
+"미리보기": [
+"Preview",
+"Xem trước",
+"预览"
+],
+"미리보기 만들기": [
+"Create Preview",
+"Tạo bản xem trước",
+"创建预览"
+],
+"미리보기를 불러오지 못했습니다 ({0}).": [
+"Failed to load preview ({0}).",
+"Không thể tải bản xem trước ({0}).",
+"无法加载预览 ({0})。"
+],
+"미확인 주장": [
+"Unverified Claim",
+"Khẳng định chưa được xác minh",
+"未经证实的主张"
+],
+"반자동 수집함.": [
+"Semi-automated collector.",
+"Bộ thu thập bán tự động.",
+"半自动收集器。"
+],
+"번역, 안전 점검, 경험담 요약은 qwen3.8-flash, 답변은 qwen3.7-plus, 평가 채점은 qwen3.8-max입니다.": [
+"Translation, safety checks, and experience summaries use qwen3.8-flash; answers use qwen3.7-plus; evaluation scoring uses qwen3.8-max.",
+"Dịch thuật, kiểm tra an toàn và tóm tắt trải nghiệm sử dụng qwen3.8-flash; câu trả lời sử dụng qwen3.7-plus; chấm điểm đánh giá sử dụng qwen3.8-max.",
+"翻译、安全检查和经验总结使用 qwen3.8-flash；回答使用 qwen3.7-plus；评估评分使用 qwen3.8-max。"
+],
+"범위 밖 질문 거절": [
+"Reject out-of-scope questions",
+"Từ chối các câu hỏi ngoài phạm vi",
+"拒绝范围外的问题"
+],
+"법령 6개": [
+"6 Laws/Regulations",
+"6 Luật/Quy định",
+"6 部法律法规"
+],
+"법무부": [
+"Ministry of Justice",
+"Bộ Tư pháp",
+"法务部"
+],
+"법무부 출입국·외국인정책본부 보도자료": [
+"Ministry of Justice Immigration Press Release",
+"Thông cáo báo chí Cục Xuất nhập cảnh Bộ Tư pháp",
+"法务部出入境·外国人政策本部新闻稿"
+],
+"법무부 출입국·외국인정책본부 본부 공지": [
+"Ministry of Justice Immigration Headquarters Notice",
+"Thông báo Trụ sở Cục Xuất nhập cảnh Bộ Tư pháp",
+"法务部出入境·外国人政策本部总部公告"
+],
+"베트남어 질문에 20-30 giờ/tuần로 답하고 체류민원 매뉴얼 인용 4건을 단 K-Stay Guide 답변 화면": [
+"K-Stay Guide answer screen responding to a Vietnamese question with '20-30 giờ/tuần' and citing 4 stay service manual entries",
+"Màn hình trả lời của K-Stay Guide phản hồi câu hỏi tiếng Việt với '20-30 giờ/tuần' và trích dẫn 4 mục từ hướng dẫn dịch vụ lưu trú",
+"K-Stay Guide 回答界面，针对越南语问题回复“20-30 giờ/tuần”并引用4条居留服务手册条目"
+],
+"베트남어, 영어, 중국어, 한국어 질문을 한국 행정 용어로 바꿉니다.": [
+"Converts questions in Vietnamese, English, Chinese, and Korean into Korean administrative terms.",
+"Chuyển đổi các câu hỏi bằng tiếng Việt, Anh, Trung và Hàn sang thuật ngữ hành chính Hàn Quốc.",
+"将越南语、英语、中文和韩语问题转换为韩国行政术语。"
+],
+"베트남어, 영어, 중국어, 한국어 질문이 한국어 행정 질의로 바뀌고 공식 문서 인용과 함께 답변되는 화면": [
+"Screen where questions in Vietnamese, English, Chinese, and Korean are converted into Korean administrative queries and answered with official document citations",
+"Màn hình chuyển đổi các câu hỏi tiếng Việt, Anh, Trung, Hàn thành truy vấn hành chính Hàn Quốc và trả lời kèm trích dẫn tài liệu chính thức",
+"将越南语、英语、中文和韩语问题转换为韩国行政查询并附带官方文件引用的回答界面"
+],
+"베트남어, 영어, 중국어, 한국어로 체류 규칙을 물으면 하이코리아 매뉴얼과 법령의 쪽수와 기준일을 인용해 같은 언어로 답합니다.": [
+"When asked about stay rules in Vietnamese, English, Chinese, or Korean, it answers in the same language, citing page numbers and effective dates from HiKorea manuals and laws.",
+"Khi được hỏi về quy định lưu trú bằng tiếng Việt, Anh, Trung hoặc Hàn, hệ thống sẽ trả lời bằng cùng ngôn ngữ, trích dẫn số trang và ngày hiệu lực từ hướng dẫn HiKorea và luật pháp.",
+"当用越南语、英语、中文或韩语询问居留规则时，系统会以相同语言回答，并引用 HiKorea 手册和法律中的页码及基准日期。"
+],
+"베트남어, 영어, 중국어, 한국어입니다. 답변은 질문한 언어로 나옵니다.": [
+"Vietnamese, English, Chinese, and Korean. Answers appear in the language of the question.",
+"Tiếng Việt, Anh, Trung và Hàn. Câu trả lời xuất hiện bằng ngôn ngữ của câu hỏi.",
+"支持越南语、英语、中文和韩语。回答将以提问语言显示。"
+],
+"본문 못 가져옴": [
+"Failed to fetch content",
+"Không thể lấy nội dung",
+"无法获取正文"
+],
+"본문으로 건너뛰기": [
+"Skip to content",
+"Bỏ qua để đến nội dung",
+"跳过至正文"
+],
+"본문을 20자 이상 붙여넣으세요": [
+"Paste at least 20 characters of content",
+"Dán ít nhất 20 ký tự nội dung",
+"请粘贴至少20个字符的正文"
+],
+"불법 권유": [
+"Illegal solicitation",
+"Xúi giục phạm pháp",
+"非法劝诱"
+],
+"블로그": [
+"Blog",
+"Blog",
+"博客"
+],
+"비공식": [
+"Unofficial",
+"Không chính thức",
+"非官方"
+],
+"비공식 경험담": [
+"Unofficial anecdotes",
+"Kinh nghiệm không chính thức",
+"非官方经验谈"
+],
+"비공식으로 따로 표시합니다. 공식 규정과 다르면 공식 규정을 따르세요.": [
+"Marked as unofficial. If it differs from official regulations, follow the official regulations.",
+"Được đánh dấu là không chính thức. Nếu khác với quy định chính thức, hãy tuân theo quy định chính thức.",
+"标记为非官方。若与官方规定不符，请以官方规定为准。"
+],
+"비자 내비게이터": [
+"Visa Navigator",
+"Điều hướng Visa",
+"签证导航"
+],
+"빠른 답변 + Agent 정밀 보정": [
+"Quick Answer + Agent Precision Refinement",
+"Trả lời nhanh + Tinh chỉnh chính xác bởi Agent",
+"快速回答 + Agent 精准校正"
+],
+"빠른 답변 {0}초 · AutoRAG Agent가 정밀 검색 중…": [
+"Quick answer in {0}s · AutoRAG Agent is performing precise search…",
+"Trả lời nhanh trong {0}s · AutoRAG Agent đang tìm kiếm chính xác…",
+"快速回答 {0}秒 · AutoRAG Agent 正在精准搜索…"
+],
+"빠른 답변만": [
+"Quick answer only",
+"Chỉ trả lời nhanh",
+"仅快速回答"
+],
+"사용자 수동": [
+"User manual",
+"Thủ công người dùng",
+"用户手动"
+],
+"상태 확인 실패": [
+"Status check failed",
+"Kiểm tra trạng thái thất bại",
+"状态检查失败"
+],
+"새 공지 찾기": [
+"Find new notices",
+"Tìm thông báo mới",
+"查找新公告"
+],
+"새 공지는 사람이 승인한 뒤에만 색인에 들어갑니다.": [
+"New notices are indexed only after human approval.",
+"Thông báo mới chỉ được lập chỉ mục sau khi được con người phê duyệt.",
+"新公告仅在人工批准后才会被索引。"
+],
+"새 공지는 어떻게 반영되나요?": [
+"How are new notices reflected?",
+"Thông báo mới được phản ánh như thế nào?",
+"如何反映新公告？"
+],
+"새 후보 {0}건": [
+"{0} new candidates",
+"{0} ứng viên mới",
+"{0} 个新候选项"
+],
+"색인 확인 중…": [
+"Checking index…",
+"Đang kiểm tra chỉ mục…",
+"正在检查索引…"
+],
+"서비스": [
+"Service",
+"Dịch vụ",
+"服务"
+],
+"선택 {0}건 승인하기": [
+"Approve {0} selected items",
+"Phê duyệt {0} mục đã chọn",
+"批准选中的 {0} 项"
+],
+"수집": [
+"Collection",
+"Thu thập",
+"采集"
+],
+"수집 단계": [
+"Collection stage",
+"Giai đoạn thu thập",
+"采集阶段"
+],
+"수집 후보 · 승인 전 미리보기": [
+"Collection candidates · Preview before approval",
+"Ứng viên thu thập · Xem trước khi phê duyệt",
+"采集候选项 · 批准前预览"
+],
+"수집일": [
+"Collection date",
+"Ngày thu thập",
+"采集日期"
+],
+"수집함": [
+"Inbox",
+"Hộp thư đến",
+"采集箱"
+],
+"승인하기": [
+"Approve",
+"Phê duyệt",
+"批准"
+],
+"승인하면 AutoRAG Agent가 다시 색인": [
+"Upon approval, AutoRAG Agent re-indexes",
+"Sau khi phê duyệt, AutoRAG Agent sẽ lập chỉ mục lại",
+"批准后，AutoRAG Agent 将重新索引"
+],
+"시간제취업 허가, 사업장 변경, 15일 안의 주소 신고, 체류기간 연장. 이 규칙들은 한국어 매뉴얼과 법령에만 있어서 많은 사람이 틀린 소문에 기댑니다. 그래서 답마다": [
+"Part-time work permit, workplace change, address registration within 15 days, extension of stay. These rules exist only in Korean manuals and laws, so many people rely on incorrect rumors. Therefore, each answer",
+"Giấy phép làm việc bán thời gian, thay đổi nơi làm việc, đăng ký địa chỉ trong vòng 15 ngày, gia hạn thời gian lưu trú. Các quy định này chỉ có trong hướng dẫn và luật pháp tiếng Hàn, nên nhiều người dựa vào tin đồn sai lệch. Vì vậy, mỗi câu trả lời",
+"兼职工作许可、工作场所变更、15天内地址申报、居留期限延长。这些规则仅存在于韩语手册和法律中，因此许多人依赖错误的传闻。所以，每个回答都"
+],
+"실패:": [
+"Failed:",
+"Thất bại:",
+"失败："
+],
+"아직 저장된 자료가 없습니다.": [
+"No saved data yet.",
+"Chưa có dữ liệu đã lưu.",
+"暂无保存的数据。"
+],
+"아카이브": [
+"Archive",
+"Lưu trữ",
+"归档"
+],
+"아카이브 필터": [
+"Archive filter",
+"Bộ lọc lưu trữ",
+"归档筛选"
+],
+"안내": [
+"Guide",
+"Hướng dẫn",
+"指南"
+],
+"어떤 모델을 쓰나요?": [
+"Which model is used?",
+"Mô hình nào được sử dụng?",
+"使用什么模型？"
+],
+"어떤 언어로 물을 수 있나요?": [
+"What languages can I ask in?",
+"Tôi có thể hỏi bằng ngôn ngữ nào?",
+"可以用哪些语言提问？"
+],
+"언어 감지 · 한국어 질의 생성": [
+"Language Detection · Korean Query Generation",
+"Phát hiện ngôn ngữ · Tạo truy vấn tiếng Hàn",
+"语言检测 · 生成韩语查询"
+],
+"언어 감지와 한국어 질의": [
+"Language Detection and Korean Query",
+"Phát hiện ngôn ngữ và truy vấn tiếng Hàn",
+"语言检测与韩语查询"
+],
+"없음": [
+"None",
+"Không có",
+"无"
+],
+"예: Visa D-2 được làm thêm bao nhiêu giờ mỗi tuần?": [
+"Ex: How many hours can I work part-time per week on a D-2 visa?",
+"Ví dụ: Visa D-2 được làm thêm bao nhiêu giờ mỗi tuần?",
+"例：D-2签证每周可以兼职工作多少小时？"
+],
+"예시": [
+"Example",
+"Ví dụ",
+"示例"
+],
+"예시 질문 네 개가 준비되어 있습니다. 근거가 없으면 1345를 안내합니다.": [
+"Four example questions are ready. If no source is found, we guide you to call 1345.",
+"Đã chuẩn bị 4 câu hỏi mẫu. Nếu không có căn cứ, chúng tôi sẽ hướng dẫn gọi 1345.",
+"已准备四个示例问题。如果没有依据，将引导您拨打1345。"
+],
+"오늘의 후보": [
+"Today's Picks",
+"Lựa chọn hôm nay",
+"今日推荐"
+],
+"오류": [
+"Error",
+"Lỗi",
+"错误"
+],
+"왜 만들었나": [
+"Why we built this",
+"Tại sao chúng tôi tạo ra dịch vụ này",
+"开发初衷"
+],
+"외국인등록증(ARC)": [
+"Alien Registration Card (ARC)",
+"Thẻ đăng ký người nước ngoài (ARC)",
+"外国人登记证 (ARC)"
+],
+"외부 원문 ↗": [
+"External Source ↗",
+"Nguồn bên ngoài ↗",
+"外部原文 ↗"
+],
+"요약과 일치하는 구절": [
+"Passages matching the summary",
+"Đoạn văn khớp với tóm tắt",
+"与摘要匹配的段落"
+],
+"원문 URL": [
+"Source URL",
+"URL nguồn",
+"原文URL"
+],
+"원문 URL (선택)": [
+"Source URL (Optional)",
+"URL nguồn (Tùy chọn)",
+"原文URL（可选）"
+],
+"원문 구절·쪽·기준일까지 확인": [
+"Check original passage, page, and cutoff date",
+"Kiểm tra đoạn văn, trang và ngày cắt dữ liệu trong bản gốc",
+"核对原文段落、页码及截止日期"
+],
+"원문 근거": [
+"Source Evidence",
+"Căn cứ nguồn",
+"原文依据"
+],
+"원문 근거 보기": [
+"View Source Evidence",
+"Xem căn cứ nguồn",
+"查看原文依据"
+],
+"원문 인용 검증 4건": [
+"4 Source Citations Verified",
+"Đã xác minh 4 trích dẫn nguồn",
+"已验证4处原文引用"
+],
+"원문에서 근거 위치 보기 →": [
+"View evidence location in original text →",
+"Xem vị trí bằng chứng trong văn bản gốc →",
+"查看原文中的依据位置 →"
+],
+"원본 {0} 위에 근거 {1}곳 표시${res.pages.length ?": [
+"Showing {1} evidence points on original {0}${res.pages.length ?",
+"Hiển thị {1} điểm căn cứ trên bản gốc {0}${res.pages.length ?",
+"在原文{0}上显示{1}处依据${res.pages.length ?"
+],
+"원본 문서": [
+"Original Document",
+"Tài liệu gốc",
+"原始文档"
+],
+"원본에서 같은 문장을 찾지 못했습니다 (추출 텍스트 탭에 표시)": [
+"Could not find the same sentence in the original (shown in Extracted Text tab)",
+"Không tìm thấy câu giống hệt trong bản gốc (hiển thị trong tab Văn bản đã trích xuất)",
+"未在原文中找到相同句子（显示在提取文本标签页中）"
+],
+"원본을 그리지 못했습니다 ({0}). 추출 텍스트를 보여 줍니다.": [
+"Failed to render original ({0}). Showing extracted text.",
+"Không thể hiển thị bản gốc ({0}). Đang hiển thị văn bản đã trích xuất.",
+"无法渲染原文（{0}）。显示提取的文本。"
+],
+"유형": [
+"Type",
+"Loại",
+"类型"
+],
+"유형 필터": [
+"Type Filter",
+"Bộ lọc loại",
+"类型筛选"
+],
+"으로 따로, 가명 처리": [
+"Separately, anonymized",
+"Riêng biệt, ẩn danh",
+"单独处理，匿名化"
+],
+"응답 시간 중앙값": [
+"Median Response Time",
+"Thời gian phản hồi trung vị",
+"响应时间中位数"
+],
+"이 질문과 관련된 경험담이 없습니다.": [
+"No experiences related to this question.",
+"Không có trải nghiệm nào liên quan đến câu hỏi này.",
+"没有与此问题相关的经验分享。"
+],
+"인용을 누르면 원문 강조": [
+"Click citation to highlight source",
+"Nhấp vào trích dẫn để làm nổi bật nguồn",
+"点击引用以高亮原文"
+],
+"인용을 누르면 원문이 열립니다.": [
+"Click citation to open source.",
+"Nhấp vào trích dẫn để mở nguồn.",
+"点击引用以打开原文。"
+],
+"자료 유형": [
+"Data Type",
+"Loại dữ liệu",
+"资料类型"
+],
+"자주 묻는 질문": [
+"FAQ",
+"Câu hỏi thường gặp",
+"常见问题"
+],
+"작동 방식": [
+"How it works",
+"Cách hoạt động",
+"工作原理"
+],
+"재색인 실패": [
+"Reindexing Failed",
+"Tái lập chỉ mục thất bại",
+"重新索引失败"
+],
+"재색인 완료 {0}": [
+"Reindexing Complete {0}",
+"Hoàn tất tái lập chỉ mục {0}",
+"重新索引完成 {0}"
+],
+"저장된 스냅샷에서 보기 →": [
+"View in saved snapshot →",
+"Xem trong ảnh chụp nhanh đã lưu →",
+"在保存的快照中查看 →"
+],
+"전체": [
+"All",
+"Tất cả",
+"全部"
+],
+"정밀 보정을 마치지 못했습니다. 빠른 답변을 그대로 보여 드립니다.": [
+"Fine-tuning incomplete. Showing quick answer as is.",
+"Chưa hoàn tất hiệu chỉnh chính xác. Hiển thị nguyên văn câu trả lời nhanh.",
+"精细校准未完成。直接显示快速回答。"
+],
+"제목": [
+"Title",
+"Tiêu đề",
+"标题"
+],
+"제목 · 요약": [
+"Title · Summary",
+"Tiêu đề · Tóm tắt",
+"标题 · 摘要"
+],
+"제품": [
+"Product",
+"Sản phẩm",
+"产品"
+],
+"주요 메뉴": [
+"Main Menu",
+"Menu chính",
+"主菜单"
+],
+"주제": [
+"Topic",
+"Chủ đề",
+"主题"
+],
+"지금은 커뮤니티 검색을 쓸 수 없습니다. 공식 답변은 정상입니다.": [
+"Community search is currently unavailable. Official answers are working normally.",
+"Tìm kiếm cộng đồng hiện không khả dụng. Câu trả lời chính thức vẫn hoạt động bình thường.",
+"目前无法使用社区搜索。官方回答正常。"
+],
+"지어내지 않고": [
+"No fabrication",
+"Không bịa đặt",
+"不编造"
+],
+"직접 추가": [
+"Add manually",
+"Thêm thủ công",
+"手动添加"
+],
+"질문": [
+"Question",
+"Câu hỏi",
+"问题"
+],
+"질문 (어떤 언어든 · ⌘/Ctrl + Enter로 보내기)": [
+"Question (any language · Send with ⌘/Ctrl + Enter)",
+"Câu hỏi (bất kỳ ngôn ngữ nào · Gửi bằng ⌘/Ctrl + Enter)",
+"问题（任意语言 · 按 ⌘/Ctrl + Enter 发送）"
+],
+"질문 보내기 →": [
+"Send question →",
+"Gửi câu hỏi →",
+"发送问题 →"
+],
+"질문 언어 유지": [
+"Keep question language",
+"Giữ nguyên ngôn ngữ câu hỏi",
+"保持问题语言"
+],
+"질문 원문 그대로 검색": [
+"Search using original question text",
+"Tìm kiếm theo nguyên văn câu hỏi",
+"按问题原文搜索"
+],
+"질문에서 근거 답변까지": [
+"From question to evidence-based answer",
+"Từ câu hỏi đến câu trả lời có căn cứ",
+"从问题到有据回答"
+],
+"질문에서 근거 답변까지 네 단계.": [
+"Four steps from question to evidence-based answer.",
+"Bốn bước từ câu hỏi đến câu trả lời có căn cứ.",
+"从问题到有据回答共四步。"
+],
+"질문은 모국어로, 근거는 한국어 공식 문서에서. 근거가 없으면 1345를 안내합니다.": [
+"Ask in your native language; evidence from official Korean documents. If no evidence, we refer you to 1345.",
+"Hỏi bằng tiếng mẹ đẻ; căn cứ từ tài liệu chính thức của Hàn Quốc. Nếu không có căn cứ, chúng tôi sẽ hướng dẫn bạn gọi 1345.",
+"用母语提问；依据来自韩国官方文件。若无依据，将引导您联系 1345。"
+],
+"질문하기": [
+"Ask a question",
+"Đặt câu hỏi",
+"提问"
+],
+"질문해 보기": [
+"Try asking",
+"Thử đặt câu hỏi",
+"试试提问"
+],
+"쪽수와 기준일이 달린 인용": [
+"Citations with page numbers and reference dates",
+"Trích dẫn kèm số trang và ngày tham chiếu",
+"带页码和基准日期的引用"
+],
+"찾은 구절만으로 답하고 인용마다 쪽수와 기준일을 붙입니다.": [
+"Answer only with found excerpts, adding page numbers and reference dates to each citation.",
+"Chỉ trả lời bằng các đoạn trích tìm được, kèm số trang và ngày tham chiếu cho mỗi trích dẫn.",
+"仅使用找到的段落作答，并为每条引用添加页码和基准日期。"
+],
+"체류 위반 노출": [
+"Stay violation exposure",
+"Phơi nhiễm vi phạm lưu trú",
+"滞留违规曝光"
+],
+"체류기간 연장": [
+"Extend Stay Period",
+"Gia hạn thời gian lưu trú",
+"延长停留期限"
+],
+"체류기간 연장은 언제부터 신청할 수 있나요?": [
+"When can I apply for an extension of stay?",
+"Khi nào tôi có thể nộp đơn gia hạn thời gian lưu trú?",
+"何时可以申请延长停留期限？"
+],
+"체류민원 자격별 안내 매뉴얼": [
+"Stay Inquiry Guide by Status",
+"Sổ tay hướng dẫn theo từng tư cách lưu trú",
+"按居留资格分类的滞留咨询指南手册"
+],
+"체류민원 자격별 안내 매뉴얼 p.3 원문에서 시간제취업 활동 허가 구절이 노란색으로 강조된 화면": [
+"Screen showing the part-time work permission excerpt highlighted in yellow on p.3 of the Stay Inquiry Guide by Status",
+"Màn hình hiển thị đoạn trích về giấy phép hoạt động làm việc bán thời gian được đánh dấu màu vàng trên trang 3 của Sổ tay hướng dẫn theo từng tư cách lưu trú",
+"《按居留资格分类的滞留咨询指南手册》第3页原文中，兼职工作许可段落以黄色高亮显示的屏幕"
+],
+"체류민원 자격별 안내 매뉴얼 · p.15": [
+"Stay Inquiry Guide by Status · p.15",
+"Sổ tay hướng dẫn theo từng tư cách lưu trú · tr.15",
+"按居留资格分类的滞留咨询指南手册 · 第15页"
+],
+"체류민원 자격별 안내 매뉴얼 · p.17": [
+"Stay Inquiry Guide by Status · p.17",
+"Sổ tay hướng dẫn theo từng tư cách lưu trú · tr.17",
+"按居留资格分类的滞留咨询指南手册 · 第17页"
+],
+"체류민원 자격별 안내 매뉴얼 · p.3": [
+"Stay Inquiry Guide by Status · p.3",
+"Sổ tay hướng dẫn theo từng tư cách lưu trú · tr.3",
+"按居留资格分类的滞留咨询指南手册 · 第3页"
+],
+"체류자격": [
+"Status of sojourn",
+"Tư cách lưu trú",
+"居留资格"
+],
+"총 {3}": [
+"Total {3}",
+"Tổng {3}",
+"共 {3}"
+],
+"추출 텍스트": [
+"Extracted text",
+"Văn bản đã trích xuất",
+"提取文本"
+],
+"출처": [
+"Source",
+"Nguồn",
+"来源"
+],
+"커뮤니티": [
+"Community",
+"Cộng đồng",
+"社区"
+],
+"커뮤니티 가명 처리": [
+"Community anonymization",
+"Ẩn danh cộng đồng",
+"社区匿名处理"
+],
+"커뮤니티 검색 바로가기": [
+"Go to community search",
+"Chuyển nhanh đến tìm kiếm cộng đồng",
+"直达社区搜索"
+],
+"커뮤니티 경험담": [
+"Community experiences",
+"Kinh nghiệm từ cộng đồng",
+"社区经验分享"
+],
+"커뮤니티 경험담 요약 · 가명 처리": [
+"Community experience summary · Anonymized",
+"Tóm tắt kinh nghiệm cộng đồng · Đã ẩn danh",
+"社区经验分享摘要 · 已匿名"
+],
+"커뮤니티 경험담은 믿어도 되나요?": [
+"Can I trust community experiences?",
+"Có nên tin vào kinh nghiệm từ cộng đồng không?",
+"可以相信社区经验分享吗？"
+],
+"커뮤니티 글은 가명과 개인정보 가림을 거쳐 비공식으로 따로 보여 줍니다.": [
+"Community posts are shown separately as unofficial content after anonymization and redaction of personal information.",
+"Bài viết cộng đồng được hiển thị riêng là nội dung không chính thức sau khi đã ẩn danh và che thông tin cá nhân.",
+"社区帖子经过匿名和个人信息遮蔽处理后，作为非官方内容单独展示。"
+],
+"코드": [
+"Code",
+"Mã",
+"代码"
+],
+"탐색 실패:": [
+"Navigation failed:",
+"Điều hướng thất bại:",
+"导航失败："
+],
+"파일": [
+"File",
+"Tệp",
+"文件"
+],
+"파일 끌어다 놓기 또는 선택 (PDF·HWP·TXT·MD)": [
+"Drag and drop or select file (PDF·HWP·TXT·MD)",
+"Kéo thả hoặc chọn tệp (PDF·HWP·TXT·MD)",
+"拖放或选择文件（PDF·HWP·TXT·MD）"
+],
+"파일을 후보 표에 추가했습니다": [
+"File added to candidate table",
+"Đã thêm tệp vào bảng ứng viên",
+"已将文件添加到候选表"
+],
+"평가": [
+"Evaluation",
+"Đánh giá",
+"评估"
+],
+"평가 30문항 recall@5": [
+"Evaluation: 30 questions, recall@5",
+"Đánh giá: 30 câu hỏi, recall@5",
+"评估：30题，recall@5"
+],
+"표시": [
+"Display",
+"Hiển thị",
+"显示"
+],
+"표시할 본문이 없습니다.": [
+"No content to display.",
+"Không có nội dung để hiển thị.",
+"无显示内容。"
+],
+"플랫폼": [
+"Platform",
+"Nền tảng",
+"平台"
+],
+"하이라이트할 구절을 찾지 못했습니다 (전문 표시)": [
+"No highlightable passage found (showing full text)",
+"Không tìm thấy đoạn văn để đánh dấu (hiển thị toàn văn)",
+"未找到可高亮段落（显示全文）"
+],
+"하이코리아 공지사항": [
+"HiKorea Notices",
+"Thông báo HiKorea",
+"HiKorea 公告"
+],
+"하이코리아 매뉴얼 2권, 비자 내비게이터, 법령 6개, 그리고 승인된 아카이브 공지입니다.": [
+"HiKorea Manual Vol. 2, Visa Navigator, 6 laws/regulations, and approved archive notices.",
+"Sổ tay HiKorea Tập 2, Điều hướng Visa, 6 luật/quy định và thông báo lưu trữ đã phê duyệt.",
+"HiKorea手册第2卷、签证导航器、6部法律法规及已批准的归档公告。"
+],
+"하이코리아와 법무부 새 공지를 제안하고 승인을 기다리는 K-Stay Guide 수집함 화면": [
+"K-Stay Guide inbox screen proposing new HiKorea and Ministry of Justice notices, awaiting approval",
+"Màn hình hộp thư K-Stay Guide đề xuất thông báo mới từ HiKorea và Bộ Tư pháp, đang chờ phê duyệt",
+"K-Stay Guide收件箱界面，提议新的HiKorea和法务部公告，等待批准"
+],
+"한국어": [
+"Korean",
+"Tiếng Hàn",
+"韩语"
+],
+"한국어 공식 문서와 언어가 달라 답변 근거가 상위 3건에 없음": [
+"Language differs from Korean official docs; no answer evidence in top 3",
+"Ngôn ngữ khác với tài liệu chính thức tiếng Hàn; không có bằng chứng trả lời trong 3 kết quả hàng đầu",
+"语言与韩语官方文档不同；回答依据不在前3条结果中"
+],
+"화면": [
+"Screen",
+"Màn hình",
+"屏幕"
+],
+"후보 표에 추가했습니다. 검토 후 승인하세요": [
+"Added to candidate list. Please review and approve.",
+"Đã thêm vào danh sách ứng viên. Vui lòng xem xét và phê duyệt.",
+"已添加到候选列表。请审核并批准。"
+]
+}

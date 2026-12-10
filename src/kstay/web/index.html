@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Noto+Sans+KR:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/app.css">
+<script src="/static/i18n.js" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -65,7 +66,7 @@ const state = { visa: "", mode: "agent" };
 
 for (const [l, q] of EXAMPLES) {
   const b = document.createElement("button");
-  b.className = "chip"; b.type = "button";
+  b.className = "chip"; b.type = "button"; b.setAttribute("data-no-i18n", "");  // sample questions stay in their own language
   b.innerHTML = `<span class="lang">${l}</span>${esc(q)}`;
   b.onclick = () => { $("q").value = q; $("q").focus(); };
   $("examples").appendChild(b);
@@ -193,13 +194,13 @@ function render(d) {
     <section class="card"><div class="label"><span>기존 RAG · 질문 원문 그대로 검색</span><span class="badge">같은 AutoRAG 색인</span></div>
       <div class="verdict">${cmp.baseline_hit ? "근거 일부 찾음" : "근거 놓침"}</div>
       <div class="why ${cmp.baseline_hit ? "" : "bad"}">${cmp.baseline_hit ? "답변 근거가 상위 3건에 있음" : "한국어 공식 문서와 언어가 달라 답변 근거가 상위 3건에 없음"}</div>
-      <div class="q">${esc(cmp.baseline_query)}</div>
+      <div class="q" data-no-i18n>${esc(cmp.baseline_query)}</div>
       <ol>${cmp.baseline.map(row).join("") || '<li><span class="mk">·</span><div class="x">공식 문서 결과 없음</div></li>'}</ol>
       <div class="metric">평가 30문항 recall@5 <b>0.15</b></div></section>
     <section class="card kstay"><div class="label"><span>K-Stay · Qwen 한국어 행정 질의 + 인용 검증</span><span class="badge official">서비스</span></div>
       <div class="verdict">${d.status === "answered" ? "근거 " + (d.citations || []).length + "건 인용" : "근거 없음 → 지어내지 않음"}</div>
       <div class="why good">${d.status === "answered" ? "원문 구절·쪽·기준일까지 확인" : "1345 상담 안내로 전환"}</div>
-      <div class="q">${esc(cmp.kstay_query)}</div>
+      <div class="q" data-no-i18n>${esc(cmp.kstay_query)}</div>
       <ol>${cmp.kstay.map(row).join("")}</ol>
       <div class="metric">평가 30문항 recall@5 <b>0.50</b> (3.3배) · 답변 정확도 <b>0.85</b></div></section></div>` : "";
   const dates = [...new Map((d.citations || []).filter((c) => c.reference_date).map((c) => [c.reference_date + c.title, c])).values()]
