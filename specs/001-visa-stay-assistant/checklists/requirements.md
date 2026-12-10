@@ -36,3 +36,10 @@
 - SC-001 uses "top 5 search results" as a user-observable retrieval-quality measure required by
   constitution Principle I; no specific technology is named.
 - Validation passed on iteration 1.
+- 2026-12-10 revision: added User Story 4 (community experiences, P3; visa-priority moved to P4),
+  FR-012..FR-018, SC-007..SC-008, community entities and assumptions. Re-validated: all items
+  still pass. "Discord" is named only in Assumptions as the default source platform (scope
+  boundary), not as an implementation choice.
+- Privacy safeguards (pseudonymized authors, PII masking before display and before external
+  model calls, exclusion of status-revealing/illegal content, official-first) are requirements,
+  so the plan must implement them before the community feature is demoed.
