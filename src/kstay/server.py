@@ -102,7 +102,8 @@ def ask_stream(req: AskRequest):
 
     def work() -> None:
         try:
-            draft = pipeline.ask(req.question, req.visa_type, req.with_community, "fast", defer_community=True)
+            draft = pipeline.ask(req.question, req.visa_type, req.with_community, "fast",
+                                 defer_community=req.mode != "fast")  # fast-only: summarize community now
             emit("draft", draft)
             if draft.get("status") in ("answered", "not_found") and req.mode != "fast":
                 final = pipeline.refine(req.question, req.visa_type, draft,

@@ -219,6 +219,7 @@ function render(d) {
       <div class="answer-text">${answer}</div>
       ${checks}
       ${cites ? `<div class="evidence-title">근거 원문 (한국어 공식 문서)</div>${cites}` : ""}
+      ${posts && d.status !== "refused" ? `<div class="evidence-title">커뮤니티 근거 (Reddit·X·Threads · 비공식, 공식 규정이 우선)</div>${posts}` : ""}
       ${timeline}
       <div class="disclaimer"><div class="d1">${esc(d.disclaimer)}</div><div class="d2">☎ ${esc(d.contact)}</div></div>
     </section>
