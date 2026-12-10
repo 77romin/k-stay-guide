@@ -1,0 +1,68 @@
+# Official sources indexed by AutoRAG Agent (copied to data/corpus/official by scripts/build_corpus.py).
+# Only license-clear files: statutes (Copyright Act art. 7, not protected) and KOGL type 4 (attribution,
+# non-commercial, no derivatives: excerpts are quoted verbatim with source).
+# reference_date = collection date (2026-12-10) unless an effective date is known.
+sources:
+  - file: hikorea-download-546.hwp
+    title: 체류민원 자격별 안내 매뉴얼 (2026.12.04)
+    publisher: 법무부 출입국·외국인정책본부 (하이코리아)
+    url: https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1
+    license: KOGL-4
+    reference_date: 2026-12-04
+    visa_types: [E-9, D-2, common]
+  - file: hikorea-download-544.hwp
+    title: 사증민원 자격별 안내 매뉴얼 (2026.11.06)
+    publisher: 법무부 출입국·외국인정책본부 (하이코리아)
+    url: https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1
+    license: KOGL-4
+    reference_date: 2026-11-06
+    visa_types: [E-9, D-2, common]
+  - file: visa-navigator-ko-3d02a15f40.pdf
+    title: 비자 내비게이터 (국문)
+    publisher: 법무부
+    url: https://www.immigration.go.kr/bbs/immigration/47/448373/download.do
+    license: KOGL-4
+    reference_date: 2026-12-10
+    visa_types: [common]
+  - file: law-immigration-pdf.pdf
+    title: 출입국관리법
+    publisher: 법제처 국가법령정보센터
+    url: https://www.law.go.kr
+    license: statute
+    reference_date: 2026-12-10
+    visa_types: [common]
+  - file: law-immigration-decree-pdf.pdf
+    title: 출입국관리법 시행령
+    publisher: 법제처 국가법령정보센터
+    url: https://www.law.go.kr
+    license: statute
+    reference_date: 2026-12-10
+    visa_types: [common]
+  - file: law-immigration-rule-pdf.pdf
+    title: 출입국관리법 시행규칙
+    publisher: 법제처 국가법령정보센터
+    url: https://www.law.go.kr
+    license: statute
+    reference_date: 2026-12-10
+    visa_types: [common]
+  - file: law-employment-pdf.pdf
+    title: 외국인근로자의 고용 등에 관한 법률
+    publisher: 법제처 국가법령정보센터
+    url: https://www.law.go.kr
+    license: statute
+    reference_date: 2026-12-10
+    visa_types: [E-9]
+  - file: law-employment-decree-pdf.pdf
+    title: 외국인근로자의 고용 등에 관한 법률 시행령
+    publisher: 법제처 국가법령정보센터
+    url: https://www.law.go.kr
+    license: statute
+    reference_date: 2026-12-10
+    visa_types: [E-9]
+  - file: law-employment-rule-pdf.pdf
+    title: 외국인근로자의 고용 등에 관한 법률 시행규칙
+    publisher: 법제처 국가법령정보센터
+    url: https://www.law.go.kr
+    license: statute
+    reference_date: 2026-12-10
+    visa_types: [E-9]

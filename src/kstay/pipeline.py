@@ -1,0 +1,137 @@
+"""ask(): guard → translate → AutoRAG (official + community, parallel) → grounded answer."""
+
+from __future__ import annotations
+
+import time
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
+from functools import lru_cache
+
+import yaml
+
+from . import community, guard, messages, retriever
+from . import lang as lang_mod
+from .answer import grounded_answer
+from .config import ROOT, get_settings
+
+
+@lru_cache(maxsize=1)
+def _sources() -> dict[str, dict]:
+    data = yaml.safe_load((ROOT / "data" / "sources.yaml").read_text(encoding="utf-8"))
+    return {s["file"]: s for s in data["sources"]}
+
+
+def _source_meta(source: str) -> dict:
+    return _sources().get(source.rsplit("/", 1)[-1], {})
+
+
+def _is_official(source: str) -> bool:
+    return source.startswith("data/corpus/official/")
+
+
+def _visa_rank(passages, visa_type):
+    if not visa_type:
+        return passages
+    def key(p):
+        types = _source_meta(p.source).get("visa_types", [])
+        return 0 if visa_type in types or visa_type in p.excerpt else 1
+    return sorted(passages, key=key)
+
+
+def _retrieve(query: str, mode: str):
+    if mode == "agent":
+        return retriever.search(query, 5)
+    return retriever.lite_retrieve(query, 8)
+
+
+def ask(question: str, visa_type: str | None = None, with_community: bool = True,
+        mode: str = "fast") -> dict:
+    t0 = time.monotonic()
+    timings: dict[str, int] = {}
+    question = (question or "").strip()
+    masked_q, was_masked = guard.mask_pii(question)
+    s = get_settings()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_prep = pool.submit(lang_mod.prepare, masked_q)
+        f_ill = pool.submit(guard.is_illegal_request, masked_q)
+        prep, illegal = f_prep.result(), f_ill.result()
+    lang = prep["lang"]
+    timings["translate"] = int((time.monotonic() - t0) * 1000)
+    trace = {
+        "search_query_ko": prep["ko"],
+        "search_query_en": prep["en"],
+        "engine": "AutoRAG Agent · " + ("librarian agent loop (autorag search)" if mode == "agent"
+                                         else "hybrid retrieval (autorag lite retrieve)"),
+        "models": {"agent": s.fast_model if mode == "agent" else None, "translate": s.fast_model,
+                   "answer": s.chat_model},
+        "masked": was_masked,
+    }
+    base = {
+        "lang": lang,
+        "disclaimer": messages.text(lang, "disclaimer"),
+        "contact": messages.CONTACT,
+        "citations": [],
+        "community": [],
+        "community_status": "none",
+    }
+
+    if illegal:
+        timings["total"] = int((time.monotonic() - t0) * 1000)
+        return {**base, "status": "refused", "answer": messages.text(lang, "refused"),
+                "trace": {**trace, "timings_ms": timings}}
+
+    ko_query = f"{visa_type} {prep['ko']}" if visa_type and visa_type not in prep["ko"] else prep["ko"]
+    t1 = time.monotonic()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_off = pool.submit(_retrieve, ko_query, mode)
+        f_com = pool.submit(retriever.lite_retrieve, prep["en"], 8) if with_community else None
+        official = f_off.result()  # RetrievalUnavailable propagates → 503
+        com_result, com_error = None, False
+        if f_com is not None:
+            try:
+                com_result = f_com.result()
+            except retriever.RetrievalUnavailable:
+                com_error = True
+    timings["retrieve"] = int((time.monotonic() - t1) * 1000)
+
+    off_passages = _visa_rank([p for p in official.passages if _is_official(p.source)], visa_type)
+    for n, p in enumerate(off_passages, start=1):
+        p.number = n
+    trace.update(
+        autorag_session_id=official.session_id,
+        autorag_progress=official.progress[-8:],
+        autorag_answer=official.agent_answer[:600],
+        sources_searched=["documents", "community"] if with_community else ["documents"],
+    )
+
+    t2 = time.monotonic()
+    ans = grounded_answer(masked_q, lang, off_passages, visa_type)
+    timings["answer"] = int((time.monotonic() - t2) * 1000)
+
+    cited = [p for p in off_passages if p.number in ans["citations"]]
+    citations = []
+    for p in cited:
+        meta = _source_meta(p.source)
+        d = asdict(p)
+        d.update(title=meta.get("title", p.title), reference_date=str(meta.get("reference_date", "")),
+                 url=meta.get("url"))
+        citations.append(d)
+
+    if com_error:
+        base["community_status"] = "unavailable"
+    elif com_result is not None:
+        pool_passages = [p for p in com_result.passages + official.passages if community.is_community(p.source)]
+        t3 = time.monotonic()
+        snippets = community.summarize(pool_passages, masked_q, lang, ans["answer"]) if pool_passages else []
+        timings["community"] = int((time.monotonic() - t3) * 1000)
+        base["community"] = snippets
+        base["community_status"] = "ok" if snippets else "none"
+
+    timings["total"] = int((time.monotonic() - t0) * 1000)
+    trace["timings_ms"] = timings
+    if not ans["found"]:
+        return {**base, "status": "not_found", "answer": messages.text(lang, "not_found"), "trace": trace}
+    return {**base, "status": "answered", "answer": ans["answer"], "citations": citations,
+            "reference_dates": sorted({c["reference_date"] for c in citations if c["reference_date"]}),
+            "trace": trace}

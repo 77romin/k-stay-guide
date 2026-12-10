@@ -32,3 +32,8 @@ chroma/
 
 # Community snapshots (third-party content; never publish)
 data/community/
+
+# Local AutoRAG state, eval results
+.autorag/
+results/
+data/corpus/

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Stay Guide</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#5b6470; --line:#e3e6ea;
+          --accent:#1f5eff; --warn:#b45309; --ok:#0f766e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+         background:var(--bg); color:var(--ink); line-height:1.55; }
+  header { padding:28px 24px 8px; max-width:920px; margin:0 auto; }
+  header h1 { margin:0; font-size:26px; }
+  header p { margin:4px 0 0; color:var(--muted); }
+  main { max-width:920px; margin:0 auto; padding:12px 24px 60px; }
+  .ask { display:flex; gap:8px; flex-wrap:wrap; }
+  .ask textarea { flex:1 1 520px; min-height:64px; padding:12px; font-size:16px; border:1px solid var(--line);
+                  border-radius:10px; resize:vertical; }
+  .ask select, .ask button { padding:10px 14px; font-size:15px; border-radius:10px; border:1px solid var(--line); }
+  .ask button { background:var(--accent); color:#fff; border:none; cursor:pointer; min-width:96px; }
+  .ask button:disabled { opacity:.5; }
+  .examples { margin:8px 0 18px; display:flex; gap:6px; flex-wrap:wrap; }
+  .examples button { font-size:13px; padding:5px 10px; border-radius:999px; border:1px solid var(--line);
+                     background:#fff; cursor:pointer; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:14px 0; }
+  .card h2 { font-size:15px; margin:0 0 10px; color:var(--muted); font-weight:600; }
+  .answer { font-size:17px; white-space:pre-wrap; }
+  .badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; margin-right:6px;
+           border:1px solid var(--line); color:var(--muted); }
+  .badge.ok { color:var(--ok); border-color:#99d5cf; } .badge.warn { color:var(--warn); border-color:#f3c88b; }
+  .cite { border-left:3px solid var(--accent); padding:8px 12px; margin:10px 0; background:#f8faff; border-radius:6px; }
+  .cite .meta { font-size:13px; color:var(--muted); margin-bottom:4px; }
+  .cite .ex { font-size:14px; white-space:pre-wrap; }
+  .com { border-left:3px solid var(--warn); padding:8px 12px; margin:10px 0; background:#fffaf2; border-radius:6px; }
+  .com .meta { font-size:13px; color:var(--muted); }
+  .note { font-size:13px; color:var(--muted); margin-top:10px; }
+  details { font-size:13px; color:var(--muted); }
+  details pre { white-space:pre-wrap; background:#0f172a; color:#d1e7ff; padding:12px; border-radius:8px; font-size:12px; }
+  .spinner { color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>K-Stay Guide</h1>
+  <p>외국인 근로자(E-9)·유학생(D-2)을 위한 모국어 체류 Q&amp;A · Ask in your language — answers cite official Korean manuals</p>
+</header>
+<main>
+  <div class="ask">
+    <textarea id="q" placeholder="Ask in any language · 어떤 언어로든 질문하세요 · Hãy hỏi bằng tiếng Việt · 用中文提问"></textarea>
+    <select id="visa">
+      <option value="">체류자격 선택 안 함</option>
+      <option value="D-2">D-2 (유학)</option>
+      <option value="E-9">E-9 (비전문취업)</option>
+    </select>
+    <button id="go">Ask</button>
+  </div>
+  <div class="examples" id="examples"></div>
+  <div id="out"></div>
+</main>
+<script>
+const EXAMPLES = [
+  "Visa D-2 được làm thêm bao nhiêu giờ mỗi tuần?",
+  "How many times can an E-9 worker change workplaces?",
+  "申请打工许可一般需要几天？",
+  "체류기간 연장은 언제부터 신청할 수 있나요?",
+];
+const ex = document.getElementById("examples");
+EXAMPLES.forEach(t => { const b = document.createElement("button"); b.textContent = t;
+  b.onclick = () => { document.getElementById("q").value = t; }; ex.appendChild(b); });
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PLATFORM = { reddit:"Reddit", x:"X", threads:"Threads", discord:"Discord" };
+
+async function ask() {
+  const q = document.getElementById("q").value.trim();
+  if (!q) return;
+  const btn = document.getElementById("go"), out = document.getElementById("out");
+  btn.disabled = true;
+  out.innerHTML = '<div class="card spinner">AutoRAG Agent가 공식 문서와 커뮤니티를 검색하는 중… · Searching official documents and communities…</div>';
+  try {
+    const res = await fetch("/api/ask", { method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ question:q, visa_type: document.getElementById("visa").value || null }) });
+    const d = await res.json();
+    if (!res.ok) { out.innerHTML = `<div class="card">검색 엔진을 사용할 수 없습니다 (${esc(d.error || res.status)}).</div>`; return; }
+    render(d);
+  } catch (e) { out.innerHTML = `<div class="card">오류: ${esc(e.message)}</div>`; }
+  finally { btn.disabled = false; }
+}
+
+function render(d) {
+  const statusBadge = { answered:'<span class="badge ok">공식 근거 답변</span>',
+    not_found:'<span class="badge warn">근거 없음</span>', refused:'<span class="badge warn">답변 불가</span>' }[d.status] || "";
+  let html = `<div class="card"><h2>${statusBadge}<span class="badge">${esc(d.lang)}</span></h2>
+    <div class="answer">${esc(d.answer)}</div>`;
+  (d.citations || []).forEach(c => {
+    const page = c.page_start ? ` · p.${c.page_start}${c.page_end && c.page_end !== c.page_start ? "–" + c.page_end : ""}` : "";
+    html += `<div class="cite"><div class="meta">[${c.number}] ${esc(c.title)}${page}${c.section ? " · " + esc(c.section) : ""}
+      ${c.reference_date ? " · 기준일 " + esc(c.reference_date) : ""}</div><div class="ex">${esc((c.excerpt || "").slice(0, 600))}</div></div>`;
+  });
+  html += `<div class="note">${esc(d.disclaimer)}<br>${esc(d.contact)}</div></div>`;
+
+  if (d.status !== "refused") {
+    html += `<div class="card"><h2>커뮤니티 경험담 (비공식) · Community experiences (unofficial)</h2>`;
+    if (d.community_status === "unavailable") html += `<div class="note">커뮤니티 검색을 사용할 수 없습니다. 공식 답변은 정상입니다.</div>`;
+    else if (!d.community || !d.community.length) html += `<div class="note">관련 경험담 없음</div>`;
+    (d.community || []).forEach(c => {
+      html += `<div class="com"><div class="meta"><span class="badge">${esc(PLATFORM[c.platform] || c.platform)}</span>
+        ${esc(c.channel)} · ${esc(c.date)} · ${esc(c.author)} <span class="badge warn">비공식</span>
+        ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">원문</a>` : ""}</div>
+        <div>${esc(c.summary)}</div>
+        ${c.conflicts_official ? '<div class="note">⚠ 공식 규정과 다릅니다. 공식 규정이 우선합니다.</div>' : ""}</div>`;
+    });
+    html += `</div>`;
+  }
+
+  const t = d.trace || {};
+  html += `<div class="card"><details open><summary>AutoRAG Agent trace</summary><pre>${esc(JSON.stringify({
+    engine: "AutoRAG Agent (autorag search)", session: t.autorag_session_id,
+    query_ko: t.search_query_ko, query_en: t.search_query_en, sources_searched: t.sources_searched,
+    models: t.models, timings_ms: t.timings_ms, agent_progress: t.autorag_progress }, null, 2))}</pre></details></div>`;
+  document.getElementById("out").innerHTML = html;
+}
+document.getElementById("go").onclick = ask;
+document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask(); });
+</script>
+</body>
+</html>
