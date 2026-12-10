@@ -7,6 +7,16 @@
 >
 > **데모 영상**: https://youtu.be/FD0byvUiD2c
 
+## 사용 흐름
+
+| 1. 랜딩 | 2. 모국어로 질문 → 근거 인용 답변 |
+|---|---|
+| ![랜딩](docs/screenshots/landing-desktop.png) | ![답변](docs/screenshots/qa-answer.png) |
+| **3. 근거 클릭 → 원본 문서 하이라이트** | **4. 커뮤니티 근거(비공식) → 스냅샷 하이라이트** |
+| ![근거 뷰어](docs/screenshots/qa-evidence.png) | ![커뮤니티 근거](docs/screenshots/community-evidence.png) |
+| **5. 화면 4개 언어 전환 (EN 예시)** | **6. 수집함: Qwen 요약 제안 → 승인 → 재색인** |
+| ![영어 UI](docs/screenshots/i18n-en-answer.png) | ![수집함](docs/screenshots/collect-desktop.png) |
+
 ## 기술 스택
 
 ![K-Stay Guide 기술 스택](docs/diagrams/stack.png)
