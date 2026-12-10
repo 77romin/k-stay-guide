@@ -43,3 +43,5 @@
 - Privacy safeguards (pseudonymized authors, PII masking before display and before external
   model calls, exclusion of status-revealing/illegal content, official-first) are requirements,
   so the plan must implement them before the community feature is demoed.
+- 2026-12-10 revision 2: community sources set to Reddit (default, public subreddits) + Discord
+  (secondary, allow-listed public server); X/Threads/Kakao out of scope. Re-validated: pass.

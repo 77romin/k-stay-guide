@@ -2,7 +2,7 @@
 
 **Date**: 2026-12-10 | **Inputs**: spec.md, constitution v1.1.1, AutoRAG repo README and
 docs (`docs/reference/cli.md`, `docs/guide/models.md`, `docs/reference/typescript-api.md`),
-local environment probe.
+local environment probe. Revised 2026-12-10 for community search (Reddit + Discord).
 
 ## R1. What is "AutoRAG Agent" and how does a service call it?
 
@@ -117,3 +117,59 @@ local environment probe.
   reference date, and target visa type for each file.
 - **Rationale**: allowed prep (data collection) under constitution VI; `sources.yaml` supplies
   the "document reference date" (FR-005) without committing the PDFs.
+
+## R10. Community sources inside AutoRAG Agent (in-place federation)
+
+- **Decision**: Register two AutoRAG datasources in the generated project config, so one
+  `autorag search` call federates official PDFs + communities:
+  - **Reddit → builtin `rss` datasource** (no install, no key). Feeds: per-subreddit search RSS
+    (`https://www.reddit.com/r/<sub>/search.rss?q=<term>&restrict_sr=1&sort=new&limit=100`)
+    for terms such as `visa`, `D-2`, `E-9`, `ARC`, `immigration office`, `part-time` over
+    Korea-living/student/work subreddits, listed in committed `data/community.yaml`.
+    Retrieval is BM25 only; chunk store under `.autorag/datasources/rss/` (ignored).
+  - **Discord → builtin `discord` datasource via `discrawl`** (token-free wiretap import from
+    the team member's Discord Desktop cache). `connector.guildId` + `channels.ids` allowlist are
+    **mandatory** so personal DMs/other servers are never searched (spec FR-012).
+- **Rationale**: both are first-class AutoRAG datasources, results come back with source-native
+  ids (`/rss/<instance>/chunks/...`, `/discord/<instance>/chunks/...`), and a failing source
+  degrades to a diagnostic instead of failing the search (FR-018). This is the AutoRAG Agent
+  differentiator the judges (AutoRAG maintainers) will recognize.
+- **Alternatives considered**: X (paid API, no RSS, scraping violates ToS), Threads (keyword
+  search API requires Meta app review), KakaoTalk/Facebook/Zalo (no sanctioned connector) —
+  out of scope.
+- **Risks**: Reddit may return 429/403 to automated fetches → verify on first refresh; keep a
+  few feeds only; fall back to fewer subreddits. `discrawl` is **not installed** on this
+  machine → install in the first hour; if blocked by 15:30, ship Reddit only (Discord is the
+  secondary source).
+
+## R11. Separating official vs community results; queries per source
+
+- **Decision**: The retriever runs **two scoped AutoRAG searches in parallel**:
+  1. Official: Korean query, scope = local documents (`data/raw`).
+  2. Community: English query (plus the original-language question when it is not ko/en),
+     scope = `rss` + `discord` datasources.
+  Results are classified by source id prefix (`/rss/`, `/discord/` → community; otherwise
+  official). Only official passages can be cited for rules (FR-007). If `--scope` cannot express
+  datasource-only narrowing, fall back to one search with both queries joined and classify by
+  source id.
+- **Rationale**: community text is mostly English and indexed lexically (BM25), so a Korean
+  query would miss it; parallel calls keep latency near a single search.
+- **Translation**: one `qwen3.8-flash` JSON call returns `{lang, ko, en}` for the question.
+
+## R12. Community privacy pipeline (FR-013..FR-017, SC-007)
+
+- **Decision**: Every community snippet passes, in order, before it leaves the machine or is
+  displayed:
+  1. **Deterministic masking** (regex): phone numbers (KR/VN/CN/intl), emails, Korean alien
+     registration / resident numbers, passport-like ids, bank account-like digit runs, URLs
+     with user handles, `u/<name>` and `@mention` tokens.
+  2. **Pseudonymization**: author handles → "참여자 A/B/…" (per response), never sent to Qwen.
+  3. **Filter + summarize** (`qwen3.8-flash`, JSON): input is only the masked excerpt (≤ 1,500
+     chars) + question; output `{relevant, reveals_status_violation, promotes_illegal,
+     conflicts_official, summary_in_user_lang}`. Snippets with either risk flag are dropped.
+  4. Output display: summary + platform + channel/subreddit + date + "비공식" badge; no raw text.
+- **Rationale**: masking before the external call satisfies constitution IV and spec FR-015;
+  showing summaries (not verbatim posts) also keeps the demo video free of identifiable text.
+- **Eval**: a privacy check script greps the final community output of the eval run for the
+  regex patterns and original handles (SC-007 target: 0 leaks); relevance judged on ≥ 5
+  community eval items (SC-008).
