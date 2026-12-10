@@ -271,3 +271,5 @@ textarea.field { min-height: 96px; resize: vertical; }
 .hwphost { background: #fff; overflow-x: auto; }
 .hwphost .hlmark { background: rgba(255, 214, 0, .55); outline: 2px solid rgba(224, 168, 0, .9); border-radius: 2px; }
 .viewer .panel { width: min(920px, 100vw); }
+
+.brand .logo { width: 32px; height: 32px; border-radius: 8px; flex: none; }

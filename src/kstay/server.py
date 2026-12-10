@@ -70,6 +70,11 @@ def landing():
     return FileResponse(page if page.exists() else WEB / "index.html")
 
 
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return FileResponse(WEB / "brand" / "icon-32.png", media_type="image/png")
+
+
 @app.get("/app")
 def qa_app():
     return FileResponse(WEB / "index.html")
